@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'Consolas';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Consolas'), url(../font/Consolas.ttf);
+}
+
 /* Primary font used by manuals */
 @font-face {
   font-family: 'Special Elite';
