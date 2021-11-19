@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html onmousedown="h()"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="initial-scale=1">
+    <title>TextField Tomfoolery</title>
+    <link rel="stylesheet" type="text/css" href="./css/font.css">
+    <link rel="stylesheet" type="text/css" href="./css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="./css/main.css">
+    <script src="./js/ktane-utils.js"></script><captcha-widgets></captcha-widgets><script src="./js/jquery.3.1.1.min.js"></script>
+    <style>
+        table {
+            margin: 1em auto;
+        }
+        pre code {
+            background-color: #a0a0a0;
+            border: 1px solid #000000;
+            display: block;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">h</span>
+                <span class="page-header-section-title">*dies*</span>
+            </div>
+            <audio id="lose">
+                <source src="./Audio/Lose.mp3" type="audio/mp3">
+            </audio>
+            <div class="page-content">
+                <img src="./img/Component/hi.png" class="diagram">
+                <h2>Welcome to Depresso's and Lucifer's Collection of TFC Solvers</h2>
+                <p class="flavour-text">Do not fear, for we will not shame you for using them.</p>
+
+                <p>Most of these Text-Field Calculator solvers were made by Eltrick#3002 for fun. Please do not abuse these solvers to do mission bombs or Twitch Plays bombs. Please use responsibly.</p>
+                <h3>The list of current solvers on this page:</h3>
+                <h4>Main Module Solvers:</h4>
+                <ul>
+                    <li><a href="https://nul1.surge.sh/Manuals/Misc/TextField%20Tomfoolery.html#Dreamcipher" onclick="h()">Dreamcipher (TFC-V1)</a></li>
+                    <li><a href="https://nul1.surge.sh/Manuals/Misc/TextField%20Tomfoolery.html#Perceptron" onclick="h()">Perceptron</a></li>
+                    <li><a href="https://nul1.surge.sh/Manuals/Misc/TextField%20Tomfoolery.html#PasswordDestroyer" onclick="h()">Password Destroyer</a></li>
+                    <li><a href="https://nul1.surge.sh/Manuals/Misc/TextField%20Tomfoolery.html#MechanusCipher" onclick="h()">Mechanus Cipher</a></li>
+                    <li><a href="https://nul1.surge.sh/Manuals/Misc/TextField%20Tomfoolery.html#OmegaDestroyer" onclick="h()">OmegaDestroyer</a></li>
+                    <li><a href="https://nul1.surge.sh/Manuals/Misc/TextField%20Tomfoolery.html#UltimateBike" onclick="h()">Ultimate Cycle</a></li>
+                    <li><a href="https://nul1.surge.sh/Manuals/Misc/TextField%20Tomfoolery.html#Soulscream" onclick="h()">Soulscream</a></li>
+                    <li><a href="https://nul1.surge.sh/Manuals/Misc/TextField%20Tomfoolery.html#Soulsong" onclick="h()">Soulsong</a></li>
+                </ul>
+                <h4>Other/Standalone Cipher Solvers:</h4>
+                <ul>
+                    <li><a href="https://nul1.surge.sh/Manuals/Misc/TextField%20Tomfoolery.html#Hill" onclick="h()">Hill</a></li>
+                </ul>
+                <h4>Non-TextField Tomfooleries</h4>
+                <ul>
+                    <li><a href="https://nul1.surge.sh/Manuals/Misc/TextField%20Tomfoolery.html#InfiniteLoop" onclick="h()">Infinite Loop</a></li>
+                </ul>
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+        </div>
+        <div class="page page-bg-02">
+            <div class="page-header">
+                <span class="page-header-doc-title">h</span>
+                <span class="page-header-section-title">*dies*</span>
+            </div>
+            <div class="page-content">
+                <h3 id="Dreamcipher">Dreamcipher</h3>
+                <pre><code>### DREAMCIPHER XOR CALCULATOR
+
+f = ;   # First Digit of Serial Number
+l = ;   # Last Digit of Serial Number
+s = ;   # Sum of digits in Serial Number
+i0 = 0b;
+i1 = bitXor((number(i0) &lt;&lt; (f + 1)), i0) &amp; 0xffff;
+i1 = bitXor((number(i1) &gt;&gt;&gt; number((l + 1))), i1) &amp; 0xffff;
+i1 = bitXor((number(i1) &lt;&lt; (s%15 + 1)), i1) &amp; 0xffff;
+i2 = bitXor((number(i1) &lt;&lt; (f + 1)), i1) &amp; 0xffff;
+i2 = bitXor((number(i2) &gt;&gt;&gt; number((l + 1))), i2) &amp; 0xffff;
+i2 = bitXor((number(i2) &lt;&lt; (s%15 + 1)), i2) &amp; 0xffff;
+i3 = bitXor((number(i2) &lt;&lt; (f + 1)), i2) &amp; 0xffff;
+i3 = bitXor((number(i3) &gt;&gt;&gt; number((l + 1))), i3) &amp; 0xffff;
+i3 = bitXor((number(i3) &lt;&lt; (s%15 + 1)), i3) &amp; 0xffff;
+i4 = bitXor((number(i3) &lt;&lt; (f + 1)), i3) &amp; 0xffff;
+i4 = bitXor((number(i4) &gt;&gt;&gt; number((l + 1))), i4) &amp; 0xffff;
+i4 = bitXor((number(i4) &lt;&lt; (s%15 + 1)), i4) &amp; 0xffff;
+i5 = bitXor((number(i4) &lt;&lt; (f + 1)), i4) &amp; 0xffff;
+i5 = bitXor((number(i5) &gt;&gt;&gt; number((l + 1))), i5) &amp; 0xffff;
+i5 = bitXor((number(i5) &lt;&lt; (s%15 + 1)), i5) &amp; 0xffff;
+i6 = bitXor((number(i5) &lt;&lt; (f + 1)), i5) &amp; 0xffff;
+i6 = bitXor((number(i6) &gt;&gt;&gt; number((l + 1))), i6) &amp; 0xffff;
+i6 = bitXor((number(i6) &lt;&lt; (s%15 + 1)), i6) &amp; 0xffff;
+bin(i1).slice(2, 18)
+bin(i2).slice(2, 18)
+bin(i3).slice(2, 18)
+bin(i4).slice(2, 18)
+bin(i5).slice(2, 18)
+bin(i6).slice(2, 18)</code></pre>
+            </div>
+        </div>
+        <div class="page page-bg-03">
+            <div class="page-header">
+                <span class="page-header-doc-title">h</span>
+                <span class="page-header-section-title">*dies*</span>
+            </div>
+            <div class="page-content">
+                <h3 id="Perceptron">Perceptron</h3>
+                <pre><code>L = [];
+D = [];
+x = *1;
+y = 1*1;
+z = 1*1;
+v = 1*1;
+w = 1*;
+mods = ;
+inds = ;
+
+learnAcc = floor(L[1]*x) + floor(L[2]*y) + floor(L[3]*z) + floor(L[4]*v) + floor(L[5]*w)
+learnTime = mods*(ceil(D[1]*x) + ceil(D[2]*y) + ceil(D[3]*z) + ceil(D[4]*v) + ceil(D[5]*w)) + inds*300</code></pre>
+            <h3 id="PasswordDestroyer">Password Destroyer</h3>
+            <pre><code>Sv = ;
+If = ;
+TFA1 = ;
+TFA2 = ;
+MSN = ;
+BSN = ;
+sC = ;
+uC = ;
+
+t = ;
+floor(((((Sv+(If*t))%10000000)+((TFA1*BSN)+(TFA2*MSN)+t))*(max(floor((sC/uC)*100)/100, 1/100))))%10000000</code></pre>
+            </div>
+        </div>
+        
+        <div class="page page-bg-04">
+            <div class="page-header">
+                <span class="page-header-doc-title">h</span>
+                <span class="page-header-section-title">*dies*</span>
+            </div>
+            <div class="page-content">
+                <h3 id="MechanusCipher">Mechanus Cipher</h3>
+                <pre><code># Welcome to the World of MechAnus Cipher Solver
+
+###########################################################################################################################################################
+
+# Step 0 : Generate Key assuming 7 letters Keyword
+
+English = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+# Generate Raw Key of Length 26 by Concatenate Keyword 4 Times and Get First 26 Letters (Assuming Keyword is 7 Length)
+
+GenerateRawKey(str) = size(str)[1] != 7 ? "ERROR" : concat(str, str, str, str).slice(0, 26);
+
+#Helper Functions for Removing Duplicate Letters
+
+removeDuplicateHelper(x, idx, arr) = arr.indexOf(x) == idx;
+removeDuplicate(str) = str.split("").filter(removeDuplicateHelper).join("");
+
+# Helper Function for Appending Next Unused Character
+
+AppendNext(str, char) = removeDuplicate(concat(str, char, English[English.indexOf(char) + 1 : 26], English[1 : English.indexOf(char) + 1]))[1:size(str)[1] + 1];
+
+# Functions for Generating Complete Key
+
+GenerateKeyHelper(acc, ele, idx, arr) = AppendNext(acc, ele);
+GenerateKey(Keyword) = GenerateRawKey(Keyword).split("").reduce(GenerateKeyHelper);
+
+# Step 1 : Pancake Transposition Cipher
+
+# Single Pancake Transposition Function between two Indices
+
+PancakeSwap(str, index1, index2) = index1 &lt; index2 ? concat(str.substring(0, index1 - 1), str[index1 : index2].split("").reverse().join(""), str.substring(index2, 7)) : concat(str.substring(0, index2 - 1), str[index2 : index1].split("").reverse().join(""), str.substring(index1, 7));
+
+# Helper Function Replacing First Element of an Array without Direct Assignments
+
+replaceFirst(arr, item) = arr.shift() ? arr.unshift(item) : arr.unshift(item);
+
+# Generate Transposed Strings Functions
+
+GenerateTransposedStringHelper(ele, idx, arr) = idx &gt; 6 ? arr[1] : idx == 0 ? replaceFirst(arr, PancakeSwap(arr[1:7].join(""), number(arr[7 + 1]), number(arr[14 + 1]))) : replaceFirst(arr, PancakeSwap(arr[1], number(arr[idx + 7 + 1]), number(arr[idx + 14 + 1])));
+GenerateTransposedString(str, first, second) = concat(str, first.toString(), second.toString()).split("").map(GenerateTransposedStringHelper)[8];
+
+# Step 2 : Binary Gear Cipher
+
+# Convert Alphabets to Binary Number in According to the First Step of Binary Gear Cipher
+
+FindCharacterValueStringHelper(Keyword, firstChar, secondChar, startingValue) = ((Keyword.indexOf(firstChar) - Keyword.indexOf(secondChar)) % 26 + startingValue) % 16;
+
+FindCharacterValueString(arr, Keyword, firstChar, secondChar, startingValue) = replaceFirst(arr,FindCharacterValueStringHelper(Keyword, firstChar, secondChar, startingValue)) ? bin(arr[1] % 16).replace("0b", "").padStart(4, "0") : bin(arr[1] % 16).replace("0b", "").padStart(4, "0");
+
+# Generate Bit String from Keys and Encrypted Word
+
+GenerateBitStringHelper(ele, idx, arr) = idx &lt; 2 | idx &gt; 9 ? "" : idx == 9 ? concat(" ", arr[9], " ", arr[1].toString()) : FindCharacterValueString(arr, arr[10:], arr[idx], arr[idx + 1], number(arr[1]) + (compareText(arr[idx], arr[idx + 1]) == 0 ? 26 : 0));
+GenerateBitString(KeyLetter, KeyString, EncryptedWord) = concat("0", KeyLetter, EncryptedWord, KeyString).split("").map(GenerateBitStringHelper).join("");
+
+# Helper Functions for Transposing Bit String
+
+BitStringTransposeHelper(ele, idx, arr) = idx == 27 ? arr[28] : arr[(idx * 7) % 27 + 1];
+BitStringTranspose(bitStr) = bitStr.split("").map(BitStringTransposeHelper).join("");
+
+TransposeData(str) = concat(BitStringTranspose(str[1:28]), str[29:]);
+
+# Helper Functions for Combining Bit String and Binary Key into 5 Digits Binary Numbers and Convert Them to Decimal
+
+ParseBitStringHelper(ele, idx, arr) = idx &lt; 7 ? number(concat("0b", arr[idx + 1 + 28], arr[idx * 4 + 1 : (idx + 1) * 4].join(""))) : "";
+ParseBitString(str, bitKey) = concat(str[1:28], bitKey).split("").map(ParseBitStringHelper).join(" ").trim().concat(str[29:]);
+
+# Helper Functions Moving Important Data to The Front
+
+ReorganizeStringHelper(arr) = arr[8].concat(arr[9]).concat(" ", arr[1:7].join(" "));
+ReorganizeString(str) = ReorganizeStringHelper(str.split(" "));
+
+# Cycle Character to the Left of The Key by Specified Amount
+
+ShiftLeft(FullKey, start, count) = FullKey[(FullKey.indexOf(start) - count) % 26 + 1];
+
+# Combining All Functions for Binary Gear Decipher
+
+DecryptBinaryGearHelper(ele, idx, arr) = idx == 0 | idx &gt; 7 ? "" : replaceFirst(arr, concat(ShiftLeft(arr[9], ShiftLeft(arr[9], arr[1][1], 1), (arr[idx + 1] &gt; 15 ? 16 : 0) + (arr[idx + 1] % 16 - arr[1][2:] - 1) % 16), (arr[idx + 1] % 16).toString())) ? arr[1][1] : arr[1][1];
+DecryptBinaryGear(KeyLetter, FullKey, EncryptedWord, KeyBits) = (ReorganizeString(ParseBitString(TransposeData(GenerateBitString(KeyLetter, FullKey, EncryptedWord)), KeyBits)).concat(" ").concat(FullKey)).split(" ").map(DecryptBinaryGearHelper).join("");
+ 
+# Step 3 : Strangely Elusive Letter Cipher
+
+# Functions to Find Positions of Letters on 3 by 3 cube
+
+FindX(Key, Letter) = (Key.indexOf(Letter) % 3) + 1;
+FindY(Key, Letter) = floor(Key.indexOf(Letter) / 3) % 3 + 1;
+FindZ(Key, Letter) = floor(Key.indexOf(Letter) / 9) + 1;
+
+# Functions to Decrypt a Letter from Strangely Elusive Letter Cipher
+ 
+DecryptStrangelyElusiveCipherByLetterHelper2(EncryptedLetter, FullKeyStringWithHash, index) = index == 27 ?  EncryptedLetter : FullKeyStringWithHash[index];
+DecryptStrangelyElusiveCipherByLetterHelper(EncryptedLetter, FullKeyStringWithHash, X1, Y1, Z1, X2, Y2, Z2) = DecryptStrangelyElusiveCipherByLetterHelper2(EncryptedLetter, FullKeyStringWithHash, (((Z1 == Z2) ? Z1 : 6 - Z1 - Z2) - 1) * 9 + (((Y1 == Y2) ? Y1 : 6 - Y1 - Y2) - 1) * 3 + ((X1 == X2) ? X1 : 6 - X1 - X2));
+DecryptStrangelyElusiveCipherByLetter(EncryptedLetter, KeyLetter, FullKeyString) = DecryptStrangelyElusiveCipherByLetterHelper(EncryptedLetter, concat(FullKeyString, "#"), FindX(FullKeyString, KeyLetter), FindY(FullKeyString, KeyLetter), FindZ(FullKeyString, KeyLetter), FindX(FullKeyString, EncryptedLetter), FindY(FullKeyString, EncryptedLetter), FindZ(FullKeyString, EncryptedLetter));
+
+# Functions iterating through all Letters to Decrypt the Word
+
+StrangelyElusiveCipherHelper(ele, idx, arr) = idx &lt; 7 ? DecryptStrangelyElusiveCipherByLetter(arr[idx + 1], arr[idx + 1 + 7], arr[15:].join("")) : "";
+StrangelyElusiveCipher(EncryptedWord, Keyword, FullKey) = concat(EncryptedWord, Keyword, FullKey).split("").map(StrangelyElusiveCipherHelper).join("");
+
+# Final MechAnus Cipher Solver
+
+MechAnusSolverHelper(EncryptedWord, NumString1, NumString2, FullKey, KeyLetter, BitString, BottomKeyString) = StrangelyElusiveCipher(DecryptBinaryGear(KeyLetter, FullKey, GenerateTransposedString(EncryptedWord, NumString1, NumString2), BitString), BottomKeyString, FullKey);
+
+MechAnusSolver(EncryptedWord, NumString1, NumString2, TopKeyString, KeyLetter, BitString, BottomKeyString) = MechAnusSolverHelper(EncryptedWord, NumString1, NumString2, GenerateKey(TopKeyString), KeyLetter, BitString, BottomKeyString);
+
+###########################################################################################################################################################
+
+MechAnusSolver("ERFOOYQ", 4735373, 2361225, "LITHIUM", "M", "1101011", "HUMMING")</code></pre>
+            </div>
+        </div>
+        <div class="page page-bg-05">
+            <div class="page-header">
+                <span class="page-header-doc-title">h</span>
+                <span class="page-header-section-title">*dies*</span>
+            </div>
+            <div class="page-content">
+                <h3 id="OmegaDestroyer">OmegaDestroyer</h3>
+                <p>Use with the <a href="https://nul1.surge.sh/Manuals/Misc/OmegaDestroyer%20(interactive).html">interactive</a></p>
+                <pre><code># Values at 215, 220, 225, 230
+a = 
+b = 
+c = 
+d = 
+((c-b)%100000000-(b-a)%100000000)%100000000
+((d-c)%100000000-(c-b)%100000000)%100000000
+α = (((c-b)%100000000-(b-a)%100000000)%100000000)/50
+
+It = [215, 220] # These values *can* be changed according to the time at which value a was acquired, but the strat is usually at 215.
+X = (a - α*It[1]^2)%100000000
+Y = (b - α*It[2]^2)%100000000
+β = ((Y - X)%100000000) / 5
+
+Z = (Y - β*It[2])%100000000
+T = (X - β*It[1])%100000000
+ω = Z
+
+t  = 
+k  = 16*D + 0b
+Cv = 
+Rv = (α*t^2+β*t+ω)%100000000
+Fv = (Cv+α*β+k*t*ω)%100000000
+
+2*210 - 10 + </code></pre>
+            </div>
+        </div>
+        <div class="page page-bg-06">
+            <div class="page-header">
+                <span class="page-header-doc-title">h</span>
+                <span class="page-header-section-title">*dies*</span>
+            </div>
+            <div class="page-content">
+                <h3 id="UltimateBike">Ultimate Cycle</h3>
+                <pre><code># Data Stream
+# Byte 1 - 8 : Your Word
+# Byte 9 - 16 : Dials Rotations
+# Byte 17 - 24 : LED States
+# Byte 25 : Current Dial
+# Byte 26 : Less Than Three Unique Port? 1 if true, 0 if false
+# Byte 27 : Serial sum more than 9? 1 if true, 0 if false
+# Byte 28 : Even number of batteries? 1 if true, 0 if false
+# Byte 29 : More Lit Indicators than Unlit Indicators? 1 if true, 0 if false
+
+# Helper English Alphabets
+
+English = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+# Atbash Logic Cipher
+
+# Logic Component
+
+trueString = "UFZWDBVCLSHIJMNQGXKYTEOPRA";
+falseString = "NVYPWAHOQCMUGFDIRLTXBSKZJE";
+
+LogicFunctionsHelper(idx, X, Y) = [and(X, Y), or(X, Y), xor(X, Y), or(not(X), Y), not(and(X, Y)), not(or(X, Y)), not(xor(X, Y)), or(X, not(Y))][idx];
+LogicFunctions(idx, X, Y) = LogicFunctionsHelper(number(idx), number(X) % 2 == 1, number(Y) % 2 == 1);
+
+## Expected Data : Byte 28 - 35 : Logic Values
+
+LogicDecryptFromTruthValueHelper(ele, idx, arr) = idx &gt; 7 ? ele : arr[idx + 29 + 1] == "1" ? English[trueString.indexOf(ele) + 1] : English [falseString.indexOf(ele) + 1];
+LogicDecryptFromTruthValue(str) = str.split("").map(LogicDecryptFromTruthValueHelper).join("")[1:29];
+
+LogicEncryptFromTruthValueHelper(ele, idx, arr) = idx &gt; 7 ? ele : arr[idx + 29 + 1] == "1" ? trueString[English.indexOf(ele) + 1] : falseString[English.indexOf(ele) + 1];
+LogicEncryptFromTruthValue(str) = str.split("").map(LogicEncryptFromTruthValueHelper).join("")[1:29];
+
+## Expected Data : Standard Data Stream
+
+ParseDialsIndexList = [[1, 2], [3, 4], [5, 6], [7, 8], [1, 3], [5, 7], [2, 4], [6, 8]];
+ParseDialsToBitHelper(ele, idx, arr) = idx == 8 ? "" : number(LogicFunctions(arr[9], arr[ParseDialsIndexList[idx + 1, 1]], arr[ParseDialsIndexList[idx + 1, 2]]));
+
+ParseDialsToBit(str) = str.concat(str[9:16].concat(str[25]).split("").map(ParseDialsToBitHelper).join(""));
+
+# Last Bit is Dial Position
+
+LogicDecrypt(str) = LogicDecryptFromTruthValue(ParseDialsToBit(str));
+LogicEncrypt(str) = LogicEncryptFromTruthValue(ParseDialsToBit(str));
+
+# Atbash Component
+
+AtbashHelper(ele, idx, arr) = English[27 - (English.indexOf(ele) + 1)];
+Atbash(str) = str[1:8].split("").map(AtbashHelper).join("").concat(str[9:]);
+
+# Atbash + Logic
+
+AtbashLogicDecrypt(str) = str[16 + number(str[25])] == "1" ? Atbash(LogicDecrypt(str)) : LogicDecrypt(Atbash(str));
+AtbashLogicEncrypt(str) = str[16 + number(str[25])] == "1" ?  LogicEncrypt(Atbash(str)) : Atbash(LogicEncrypt(str));
+
+# Caesar Cipher
+
+CaesarOneByte(char, offset) = English[(English.indexOf(char) + offset) % 26 + 1];
+
+# Expected Data : Byte 1 to 16 : Byte 1 to 16 of Standard Data Stream
+#                 Byte 17 : Byte 25 of Standard Data Stream
+#                 Byte 18 : LED Stat
+#                 Byte 19 : Encrypt (1) or Decrypt(0)
+
+CaesarCipherHelper(ele, idx, arr) = idx &gt; 7 ? ele : arr[19] == 1 ? CaesarOneByte(ele, +(number(arr[idx + 1 + 8]) + number((arr[18] == "1" ? arr[17] : -arr[17])))) : CaesarOneByte(ele, -(number(arr[idx + 1 + 8]) + number((arr[18] == "1" ? arr[17] : -arr[17]))));
+CaesarCipherEncrypt(str) = str[1:16].concat(str[25]).concat(str[16 + number(str[25])]).concat("1").split("").map(CaesarCipherHelper).join("")[1:8].concat(str[9:]);
+CaesarCipherDecrypt(str) = str[1:16].concat(str[25]).concat(str[16 + number(str[25])]).concat("0").split("").map(CaesarCipherHelper).join("")[1:8].concat(str[9:]);
+
+# Playfair Cipher
+
+RemoveDuplicateHelper(x, idx, arr) = arr.indexOf(x) == idx;
+RemoveDuplicate(str) = str.split("").filter(RemoveDuplicateHelper).join("");
+RemoveDuplicateAndOneLetter(str, char) = RemoveDuplicate(str).replaceAll(char, "");
+
+# Key B then Key A
+
+PlayfairKeywords = [["WANDERLUST", "VANQUISHED", "ULTRASONIC", "SCRAMBLING", "PRECAUTION", "OSTRACIZED", "METHODICAL", "MAGNITUDES"], ["ALGORITHMS", "AUTHORIZED", "BLUEPRINTS", "DESPICABLY", "FORMIDABLE", "HYPERBOLIC", "IMPORTANCE", "LABYRINTHS"]];
+
+PlayfairKeyGenerator(lessThanThreeUniquePorts, idx, LED) = RemoveDuplicateAndOneLetter((number(LED) == 1 ? PlayfairKeywords[number(lessThanThreeUniquePorts) + 1, number(idx)].split("").reverse().join("") : PlayfairKeywords[number(lessThanThreeUniquePorts) + 1, number(idx)]).concat(English), "X");
+
+RemoveEmptyEntry(ele, idx, arr) = ele;
+SplitPairHelper(ele, idx, arr) = or(idx &gt;= size(arr)[1], idx % 2 == 1) ? "" : idx + 1 &lt; size(arr)[1] ? arr[idx + 1: idx + 2].join("") : arr[idx + 1];
+SplitPair(str) = str.split("").map(SplitPairHelper).filter(RemoveEmptyEntry).join(" ");
+
+GetX(char, FullPlayfairKey) = FullPlayfairKey.indexOf(char) % 5;
+GetY(char, FullPlayfairKey) = floor(FullPlayfairKey.indexOf(char) / 5);
+
+EncryptPairHelper(firstX, firstY, secondX, secondY, FullPlayfairKey) = and(firstX == secondX, firstY == secondY) ? concat(FullPlayfairKey[25 - firstX - firstY * 5], FullPlayfairKey[25 - firstX - firstY * 5]) : firstX == secondX ? concat(FullPlayfairKey[firstX + ((firstY + 1) % 5) * 5 + 1], FullPlayfairKey[secondX + ((secondY + 1) % 5) * 5 + 1]) : firstY == secondY ? concat(FullPlayfairKey[(firstX + 1) % 5 + firstY * 5 + 1], FullPlayfairKey[(secondX + 1) % 5 + secondY * 5 + 1]) : concat(FullPlayfairKey[secondX + firstY * 5 + 1], FullPlayfairKey[firstX + secondY * 5 + 1]);
+
+EncryptPairOverwrite(firstChar, secondChar, FullPlayfairKey) = and(compareText(firstChar, "X") == 0, compareText(secondChar, "X") == 0) ? "XX" : compareText(firstChar, "X") == 0 ? ("X").concat(EncryptPairHelper(GetX(secondChar, FullPlayfairKey), GetY(secondChar, FullPlayfairKey), GetX(secondChar, FullPlayfairKey), GetY(secondChar, FullPlayfairKey), FullPlayfairKey)[2]) : compareText(secondChar, "X") == 0 ? EncryptPairHelper(GetX(firstChar, FullPlayfairKey), GetY(firstChar, FullPlayfairKey), GetX(firstChar, FullPlayfairKey), GetY(firstChar, FullPlayfairKey), FullPlayfairKey)[1].concat("X") : EncryptPairHelper(GetX(firstChar, FullPlayfairKey), GetY(firstChar, FullPlayfairKey), GetX(secondChar, FullPlayfairKey), GetY(secondChar, FullPlayfairKey), FullPlayfairKey);
+
+DecryptPairHelper(firstX, firstY, secondX, secondY, FullPlayfairKey) = and(firstX == secondX, firstY == secondY) ? concat(FullPlayfairKey[25 - firstX - firstY * 5], FullPlayfairKey[25 - firstX - firstY * 5]) : firstX == secondX ? concat(FullPlayfairKey[firstX + ((firstY - 1) % 5) * 5 + 1], FullPlayfairKey[secondX + ((secondY - 1) % 5) * 5 + 1]) : firstY == secondY ? concat(FullPlayfairKey[(firstX - 1) % 5 + firstY * 5 + 1], FullPlayfairKey[(secondX - 1) % 5 + secondY * 5 + 1]) : concat(FullPlayfairKey[secondX + firstY * 5 + 1], FullPlayfairKey[firstX + secondY * 5 + 1]);
+
+DecryptPairOverwrite(firstChar, secondChar, FullPlayfairKey) = and(compareText(firstChar, "X") == 0, compareText(secondChar, "X") == 0) ? "XX" : compareText(firstChar, "X") == 0 ? firstChar.concat(DecryptPairHelper(GetX(secondChar, FullPlayfairKey), GetY(secondChar, FullPlayfairKey), GetX(secondChar, FullPlayfairKey), GetY(secondChar, FullPlayfairKey), FullPlayfairKey)[2]) : compareText(secondChar, "X") == 0 ? DecryptPairHelper(GetX(firstChar, FullPlayfairKey), GetY(firstChar, FullPlayfairKey), GetX(firstChar, FullPlayfairKey), GetY(firstChar, FullPlayfairKey), FullPlayfairKey)[1].concat("X") : DecryptPairHelper(GetX(firstChar, FullPlayfairKey), GetY(firstChar, FullPlayfairKey), GetX(secondChar, FullPlayfairKey), GetY(secondChar, FullPlayfairKey), FullPlayfairKey);
+
+# Expected Data : Byte 1 - 8 : Encrypted Word
+#                 Byte 9 - 33 : Playfair Keysquare
+
+PlayfairEncryptHelper(ele, idx, arr) = idx &gt; 3 ? "" : EncryptPairOverwrite(ele[1], ele[2], arr[5]);
+PlayfairEncrypt(str) = SplitPair(str[1:8]).concat(" ", PlayfairKeyGenerator(str[26], str[number(str[25]) % 8 + 1 + 8] + 1, str[number(str[25]) + 16])).split(" ").map(PlayfairEncryptHelper).join("").concat(str[9:]);
+
+PlayfairDecryptHelper(ele, idx, arr) = idx &gt; 3 ? "" : DecryptPairOverwrite(ele[1], ele[2], arr[5]);
+PlayfairDecrypt(str) = SplitPair(str[1:8]).concat(" ", PlayfairKeyGenerator(str[26], str[number(str[25]) % 8 + 1 + 8] + 1, str[number(str[25]) + 16])).split(" ").map(PlayfairDecryptHelper).join("").concat(str[9:]);
+
+# Pigpen Cipher
+
+PigpenKeys = ["ASCUIVGTBKFOHQDMJWLYRZPXEN", "ASEWQYMUCDKLOPGHBTFXRZNVIJ"];
+
+PigpenOneByte(str, char, count) = str[1:8].includes(char) ? str[1:8][(str[1:8].indexOf(char) + count) % 8 + 1] : str[9:16].includes(char) ? str[9:16][(str[9:16].indexOf(char) + count) % 8 + 1] : str[17:24].includes(char) ? str[17:24][(str[17:24].indexOf(char) + count) % 8 + 1] : str[25:26][(str[25:26].indexOf(char) + count) % 2 + 1];
+
+# Expected Data : Byte 1 - 8 : Encrypted Word
+#                 Byte 9 - 16 : Dials Rotations
+#                 Byte 17 - 42 : Pigpen Key
+#                 Byte 43 : Encrypt (1) or Decrypt (0)
+
+PigpenHelper(ele, idx, arr) = idx &gt; 7 ? "" : PigpenOneByte(arr[17:42].join(""), ele, number(arr[43]) == 1 ? arr[idx + 8 + 1] : -arr[idx + 8 + 1]);
+PigpenDecrypt(str) = str[1:16].concat(PigpenKeys[number(str[number(str[25]) + 16]) + 1]).concat("0").split("").map(PigpenHelper).join("").concat(str[9:]);
+PigpenEncrypt(str) = str[1:16].concat(PigpenKeys[number(str[number(str[25]) + 16]) + 1]).concat("1").split("").map(PigpenHelper).join("").concat(str[9:]);
+
+# Chaocipher
+
+# List A then List B
+
+ChaocipherKeys = [["AFTERSHOCK", "DESTROYING", "DUPLICATES", "FARSIGHTED", "GRACIOUSLY", "INFAMOUSLY", "NIGHTMARES", "PALINDROME"], ["DOWNSTREAM", "EMORDNILAP", "FLASHPOINT", "INTRODUCES", "PATHFINDER", "QUADRICEPS", "TRAPEZOIDS", "WAVERINGLY"]];
+
+ChaocipherBaseKeyGenerator(serialSumMoreThanNine, dialPosition, previousDialRotations) = number(serialSumMoreThanNine) == 1 ? RemoveDuplicate(ChaocipherKeys[1, number(dialPosition)].concat(English)).concat(RemoveDuplicate(ChaocipherKeys[2, number(previousDialRotations + 1)].concat(English))) : RemoveDuplicate(ChaocipherKeys[1, number(previousDialRotations + 1)].concat(English)).concat(RemoveDuplicate(ChaocipherKeys[2, number(dialPosition)].concat(English)));
+
+CycleStringLeftHelper(str, count) = count == 0 ? str : str[count + 1:].concat(str[1:count]);
+CycleStringLeft(str, count) = CycleStringLeftHelper(str, count % size(str)[1]);
+
+# Expected Data : Byte 1 : Base Key
+#                 Byte 2 - 9 : Dials Rotations
+#                 Byte 10 - 17 : LEDs
+#                 Byte 18 : Current Dial
+
+replaceFirst(arr, item) = arr.shift() ? (arr.unshift(item) ? item : item) : arr.unshift(item) ? item : item;
+
+GenerateFullChaocipherKeyHelper(ele, idx, arr) = idx == 0 | idx &gt; 8 ? "" : number(arr[number(arr[18]) + 9]) == number(arr[idx + 9]) ? replaceFirst(arr, arr[1][1:26].concat(CycleStringLeft(arr[1][27:52], number(arr[1 + idx])))) : replaceFirst(arr, CycleStringLeft(arr[1][1:26], number(arr[1 + idx])).concat(arr[1][27:52]));
+
+GenerateFullChaocipherKey(str) = ChaocipherBaseKeyGenerator(str[27], str[25], str[(number(str[25]) - 2) % 8 + 9]).concat(" ").concat((str[9:25].split("").join(" "))).split(" ").map(GenerateFullChaocipherKeyHelper).join(" ");
+
+ChaocipherEncryptByte(keyA, keyB, char) = keyB[keyA.indexOf(char) + 1];
+ChaocipherDecryptByte(keyA, keyB, char) = keyA[keyB.indexOf(char) + 1];
+
+ChaocipherEncryptHelper(ele, idx, arr) = idx &gt; 7 ? "" : ChaocipherEncryptByte(arr[idx + 9][1:26], arr[idx + 9][27:52], ele);
+ChaocipherEncrypt(str) = str[1:8].split("").join(" ").concat(GenerateFullChaocipherKey(str)).split(" ").map(ChaocipherEncryptHelper).join("").concat(str[9:]);
+
+ChaocipherDecryptHelper(ele, idx, arr) = idx &gt; 7 ? "" : ChaocipherDecryptByte(arr[idx + 9][1:26], arr[idx + 9][27:52], ele);
+ChaocipherDecrypt(str) = str[1:8].split("").join(" ").concat(GenerateFullChaocipherKey(str)).split(" ").map(ChaocipherDecryptHelper).join("").concat(str[9:]);
+
+# Monoalphabetic Substitution Cipher
+
+MonoalphabeticSubstitutionKeys = ["DOCUMENTARILY", "FLAMETHROWING", "FLOWCHARTINGS", "HYDROMAGNETIC", "METALWORKINGS", "MULTIBRANCHED", "TROUBLEMAKING", "UNPREDICTABLY"];
+
+GenerateMonoOtherHalf(Keyword, LED) = number(LED) == 0 ? RemoveDuplicate(Keyword.concat(English))[14:] : RemoveDuplicate(Keyword.concat(English))[14:].split("").reverse().join("");
+GenerateFullMonoKey(Keyword, evenNumberOfBatteries, LED) = number(evenNumberOfBatteries) == 1 ? Keyword.concat(GenerateMonoOtherHalf(Keyword, LED)) : GenerateMonoOtherHalf(Keyword, LED).concat(Keyword);
+
+# Expected Data : Byte 1 - 8 : Encrypted Word
+#                 Byte 9 - 34 : MonoalphabeticSubstitutionKey
+
+MonoalphabeticSubstitutionEncryptHelper(ele, idx, arr) = idx &gt; 7 ? "" : arr[9:].join("")[English.indexOf(ele) + 1];
+MonoalphabeticSubstitutionEncrypt(str) = str[1:8].concat(GenerateFullMonoKey(MonoalphabeticSubstitutionKeys[number(str[25])], str[28], str[number(str[25]) + 16])).split("").map(MonoalphabeticSubstitutionEncryptHelper).join("").concat(str[9:]);
+
+MonoalphabeticSubstitutionDecryptHelper(ele, idx, arr) = idx &gt; 7 ? "" : English[arr[9:].join("").indexOf(ele) + 1];
+MonoalphabeticSubstitutionDecrypt(str) = str[1:8].concat(GenerateFullMonoKey(MonoalphabeticSubstitutionKeys[number(str[25])], str[28], str[number(str[25]) + 16])).split("").map(MonoalphabeticSubstitutionDecryptHelper).join("").concat(str[9:]);
+
+# Hill Cipher
+
+HillCipherKeys = [["BOMB", "BUSY", "DICE", "FAUX", "HUSK", "JUKE", "LIMA", "LOCI", "NAME", "PUSH", "RISE", "TASK", "VOID", "XYST", "ZOOM"], ["AEON", "COPY", "EACH", "GOOD", "IOTA", "KILO", "MARK", "ONCE", "QUIT", "RIOT", "SYNC", "UNDO", "WORK", "YEAR", "ZEAL"]];
+
+ModularInverseHelper(ele, idx, arr) = idx == size(arr)[1] - 1 | ((idx + 1) * arr[size(arr)[1]]) % (size(arr)[1] - 1) != 1 ? "" : idx + 1;
+ModularInverse(num, remainder) = number(("").padStart(remainder &lt;= 0 ? 1 : remainder, "X").split("").concat(num).map(ModularInverseHelper).join(""));
+
+adjugateMatrix(mat) = [[mat[2,2], -mat[1,2]],[-mat[2,1], mat[1,1]]];
+InverseMatrix(mat) = ModularInverse(det(mat), 26) * adjugateMatrix(mat) % 26;
+
+HillCipherCheckTranspose(str, LED) = number(LED) == 1 ? str[1].concat(str[3]).concat(str[2]).concat(str[4]) : str;
+
+HillKeyToMatrix(key) = [[(English.indexOf(key[1]) + 1) % 26, (English.indexOf(key[2]) + 1) % 26], [(English.indexOf(key[3]) + 1) % 26, (English.indexOf(key[4]) + 1) % 26]];
+
+MapHillNumberToEnglish(ele, idx, arr) = English[(ele - 1) % 26 + 1];
+MatrixToHillKey(mat) = mat.toArray().map(MapHillNumberToEnglish).join("");
+
+GenerateInverseHillKey(key) = MatrixToHillKey(InverseMatrix(HillKeyToMatrix(key)));
+
+HillCipherPairOperation(key, pair) = flatten(HillKeyToMatrix(key) * [[(English.indexOf(pair[1]) + 1) % 26],[(English.indexOf(pair[2]) + 1) % 26]] % 26).toArray().map(MapHillNumberToEnglish).join("");
+
+GenerateHillCipherKey(str) = HillCipherCheckTranspose(HillCipherKeys[number(str[29]) + 1, str[25] == "1" ? 7 + number(str[10]) : str[25] == "8" ? 7 + number(str[15]) : number(str[number(str[25]) + 7]) + number(str[number(str[25]) + 9]) + 1], str[number(str[25]) + 16]);
+
+# Expected Data : Byte 1 - 8 : Encrypted Word
+#                 Byte 9 : Hill Keyword
+
+HillCipherHelper(ele, idx, arr) = idx &gt; 3 ? "" : HillCipherPairOperation(arr[5], ele);
+
+HillCipherEncrypt(str) = SplitPair(str[1:8]).split(" ").concat(GenerateHillCipherKey(str)).map(HillCipherHelper).join("").concat(str[9:]);
+HillCipherDecrypt(str) = SplitPair(str[1:8]).split(" ").concat(GenerateInverseHillKey(GenerateHillCipherKey(str))).map(HillCipherHelper).join("").concat(str[9:]);
+
+# Bitshift Cipher
+
+NumToThreeBitsBin(number) = bin(number % 8).replace("0b", "").padStart(3, "0");
+
+GenerateBitshiftBinaryHelper(ele, idx, arr) = idx &gt; 7 ? "" : NumToThreeBitsBin(number(arr[idx + 9]) == 1 ? 7 - number(ele) : number(ele));
+GenerateBitshiftBinaryKey(str) = ("0").concat(str.split("").map(GenerateBitshiftBinaryHelper).join("")).concat("1");
+
+GenerateBitshiftKeyFromBinaryHelper(ele, idx, arr) = ele == "0" ? English[idx + 1] : "";
+GenerateBitshiftKeyFromBinary(key) = key.split("").map(GenerateBitshiftKeyFromBinaryHelper).join("");
+
+GenerateFullBitshiftKey(str) = str.concat(" ").concat(RemoveDuplicate(str.concat(English))[size(str)[1] + 1:]);
+
+# Negative count : Cycle left
+# Positive count : Cycle right
+
+CycleCharHelper(keyArr, char, count) = keyArr[1].includes(char) ? keyArr[1][(keyArr[1].indexOf(char) + count) % size(keyArr[1])[1] + 1] : keyArr[2][(keyArr[2].indexOf(char) + count) % size(keyArr[2])[1] + 1];
+CycleChar(key, char, count) = CycleCharHelper(key.split(" "), char, count);
+
+# Expected Data : Byte 1 - 8 : Encrypted Word
+#                 Byte 9 : Dial Position
+#                 Byte 10 : LED
+#                 Byte 11 : Keyword
+
+BitshiftEncryptHelper(ele, idx, arr) = idx &gt; 7 ? "" : CycleChar(arr[11], ele, number(arr[10]) == 1 ? number(arr[9]) : -number(arr[9]));
+BitshiftEncrypt(str) = str[1:8].split("").concat(str[25]).concat(str[number(str[25]) + 16]).concat(GenerateFullBitshiftKey(GenerateBitshiftKeyFromBinary(GenerateBitshiftBinaryKey(str[9:24])))).map(BitshiftEncryptHelper).join("").concat(str[9:]);
+
+BitshiftDecryptHelper(ele, idx, arr) = idx &gt; 7 ? "" : CycleChar(arr[11], ele, number(arr[10]) == 1 ? -number(arr[9]) : number(arr[9]));
+BitshiftDecrypt(str) = str[1:8].split("").concat(str[25]).concat(str[number(str[25]) + 16]).concat(GenerateFullBitshiftKey(GenerateBitshiftKeyFromBinary(GenerateBitshiftBinaryKey(str[9:24])))).map(BitshiftDecryptHelper).join("").concat(str[9:]);
+
+# Word Dictionary
+
+WordDict = { "ADVANCED" : "PROGRESS", "ADVERTED" : "ZYGOTENE", "ADVOCATE" : "QUARTICS", "ADDITION" : "LINKAGES", "ALLOCATE" : "QUICKEST", "ALLOTYPE" : "ORDERING",  "ALLOTTED" : "UNDOINGS", "ALTERING" : "ZUGZWANG", "BINARIES" : "YOKOZUNA", "BINORMAL" : "COMMANDO", "BINOMIAL" : "GLOOMING", "BILLIONS" : "TRICKIER", "BULKHEAD" : "GATEWAYS", "BULLHORN" : "INCOMING",  "BULLETED" : "ZYGOMATA", "BULWARKS" : "FORMULAE", "CIPHERED" : "BULKHEAD", "CIRCUITS" : "RELATION", "CONNECTS" : "LINKWORK", "CONQUERS" : "NANOTUBE", "COMMANDO" : "MONOTONE", "COMPILER" : "YIELDING",  "COMPUTER" : "ILLUMINE", "CONTINUE" : "KILOBYTE", "DECRYPTS" : "NANOBOTS", "DECEIVED" : "QUINTICS", "DECIMATE" : "ZIGZAGGY", "DIVISION" : "MONOMIAL", "DISCOVER" : "ULTERIOR", "DISCRETE" : "KNUCKLED",  "DISPATCH" : "UNDERWAY", "DISPOSAL" : "ULTRARED", "ENCIPHER" : "JUNKYARD", "ENCRYPTS" : "QUADRANT", "ENCODING" : "TRIANGLE", "ENTRANCE" : "RELAYING", "EQUALISE" : "NANOGRAM", "EQUATORS" : "CONNECTS",  "EQUATION" : "INDICATE", "EQUIPPED" : "BINORMAL", "FINALISE" : "DISCRETE", "FINISHED" : "JUNCTION", "FINDINGS" : "KILOWATT", "FINNICKY" : "ROTATION", "FORMULAE" : "POSITRON", "FORTUNES" : "DISPATCH",  "FORTRESS" : "ENCIPHER", "FORWARDS" : "STANDOUT", "GARRISON" : "STOCKADE", "GARNERED" : "FINDINGS", "GATEPOST" : "ADVANCED", "GATEWAYS" : "JOURNEYS", "GAUNTLET" : "STOPPING", "GAMBLING" : "LANDMARK",  "GATHERED" : "EQUATORS", "GLOOMING" : "VICELESS", "HAZARDED" : "DISCOVER", "HAZINESS" : "JUNCTURE", "HOTLINKS" : "TOGETHER", "HOTHEADS" : "GARRISON", "HUNDREDS" : "WHATNOTS", "HUNKERED" : "DIVISION",  "HUNTSMAN" : "TOGGLING", "HUNTRESS" : "YEASAYER", "INCOMING" : "VENOMOUS", "INDICATE" : "FORTUNES", "INDIRECT" : "OBSERVED", "INDIGOES" : "QUITTERS", "ILLUDING" : "HUNKERED", "ILLUSION" : "HOTHEADS",  "ILLUSORY" : "TOMOGRAM", "ILLUMINE" : "KNOWABLE", "JIGSAWED" : "YEARNING", "JIMMYING" : "TRIGONAL", "JOURNEYS" : "VOLITION", "JOUSTING" : "DECRYPTS", "JUNCTION" : "LABELING", "JUNCTURE" : "STARTING",  "JUNKYARD" : "OCTUPLES", "JUDGMENT" : "ROTATORS", "KILOWATT" : "POSITIVE", "KILOVOLT" : "BILLIONS", "KILOBYTE" : "WHATEVER", "KINETICS" : "FINALISE", "KNOCKING" : "ENCRYPTS", "KNOCKOUT" : "OBSTACLE",  "KNOWABLE" : "ENCODING", "KNUCKLED" : "ADVOCATE", "LANGUAGE" : "CONQUERS", "LANDMARK" : "EQUATION", "LIMITING" : "GATEPOST", "LINEARLY" : "ILLUSION", "LINGERED" : "QUIRKISH", "LINKAGES" : "NUMERATE",  "LINKWORK" : "STANDARD", "LABELING" : "POSTSYNC", "MONOGRAM" : "HUNTRESS", "MONOLITH" : "WINNABLE", "MONOMIAL" : "ZYMOLOGY", "MONOTONE" : "ILLUSORY", "MULTITON" : "VOLATILE", "MULTIPLY" : "TOMAHAWK",  "MULCTING" : "OCTANGLE", "MULLIGAN" : "ADVERTED", "NANOBOTS" : "ZIPPERED", "NANOGRAM" : "STOCCATA", "NANOWATT" : "VENDETTA", "NANOTUBE" : "LINGERED", "NUMBERED" : "FINNICKY", "NUMEROUS" : "JUDGMENT",  "NUMERALS" : "HUNDREDS", "NUMERATE" : "ILLUDING", "OCTANGLE" : "KNOCKING", "OCTUPLES" : "WINGDING", "ORDERING" : "UNDERLIE", "ORDINALS" : "LINEARLY", "OBSERVED" : "TRIGGERS", "OBSCURED" : "PROJECTS",  "OBSTRUCT" : "ALLOTYPE", "OBSTACLE" : "YIELDERS", "PROGRESS" : "JIGSAWED", "PROJECTS" : "KILOVOLT", "PROPHASE" : "ALLOTTED", "PROPHECY" : "RELATIVE", "POSTSYNC" : "PROPHASE", "POSSIBLE" : "COMPILER",  "POSITRON" : "LIMITING", "POSITIVE" : "NANOWATT", "QUADRANT" : "YELLOWED", "QUADRICS" : "MULCTING", "QUARTILE" : "GATHERED", "QUARTICS" : "WEAKENED", "QUICKEST" : "WHATNESS", "QUIRKISH" : "HAZINESS",  "QUINTICS" : "REVOLVED", "QUITTERS" : "ENTRANCE", "REVERSED" : "FORTRESS", "REVOLVED" : "WHATSITS", "REVEALED" : "BULLHORN", "ROTATION" : "GARNERED", "ROTATORS" : "INDIGOES", "RELATION" : "LANGUAGE",  "RELATIVE" : "CIRCUITS", "RELAYING" : "VOLTAGES", "STARTING" : "REVERSED", "STANDARD" : "JIMMYING", "STANDOUT" : "DECEIVED", "STANZAIC" : "QUARTILE", "STOCCATA" : "GAUNTLET", "STOCKADE" : "HAZARDED",  "STOPPING" : "MULTIPLY", "STOPWORD" : "ZYMOGRAM", "TRICKIER" : "MULLIGAN", "TRIGONAL" : "ZIGGURAT", "TRIGGERS" : "ALLOCATE", "TRIANGLE" : "NUMERALS", "TOMOGRAM" : "BULWARKS", "TOMAHAWK" : "BINARIES",  "TOGGLING" : "INDIRECT", "TOGETHER" : "REVEALED", "UNDERRUN" : "JOUSTING", "UNDERWAY" : "VICINITY", "UNDERLIE" : "QUADRICS", "UNDOINGS" : "MONOLITH", "ULTERIOR" : "ORDINALS", "ULTIMATE" : "KNOCKOUT",  "ULTRARED" : "NUMEROUS", "ULTRAHOT" : "STOPWORD", "VENOMOUS" : "UNDERRUN", "VENDETTA" : "DISPOSAL", "VICINITY" : "WEAPONED", "VICELESS" : "HUNTSMAN", "VOLITION" : "BULLETED", "VOLTAGES" : "ALTERING",  "VOLATILE" : "MONOGRAM", "VOLUMING" : "POSSIBLE", "WEAKENED" : "EQUALISE", "WEAPONED" : "OBSTRUCT", "WINGDING" : "COMPUTER", "WINNABLE" : "STANZAIC", "WHATEVER" : "DECIMATE", "WHATNESS" : "EQUIPPED",  "WHATNOTS" : "BINOMIAL", "WHATSITS" : "YEARLONG", "YELLOWED" : "CIPHERED", "YEARLONG" : "CONTINUE", "YEARNING" : "KINETICS", "YEASAYER" : "FORWARDS", "YIELDING" : "ADDITION", "YIELDERS" : "FINISHED",  "YOKOZUNA" : "GAMBLING", "YOURSELF" : "MULTITON", "ZIPPERED" : "VOLUMING", "ZIGGURAT" : "ULTIMATE", "ZIGZAGGY" : "HOTLINKS", "ZUGZWANG" : "NUMBERED", "ZYGOMATA" : "PROPHECY", "ZYGOTENE" : "YOURSELF",  "ZYMOLOGY" : "ULTRAHOT", "ZYMOGRAM" : "OBSCURED" };
+
+# Map decrypted word to its value
+
+WordMap(str) = WordDict[str[1:8]].concat(str[9:]);
+
+# Decrement / Increment Dials
+
+StringDecrement(str) = str[1:24].concat(number(str[25]) - 1).concat(str[26:]);
+StringIncrement(str) = str[1:24].concat(number(str[25]) + 1).concat(str[26:]);
+
+# Final Integration
+
+# Functions Array
+
+FuncArray = [[AtbashLogicEncrypt, AtbashLogicDecrypt], [CaesarCipherEncrypt, CaesarCipherDecrypt], [PlayfairEncrypt, PlayfairDecrypt], [PigpenEncrypt, PigpenDecrypt], [ChaocipherEncrypt, ChaocipherDecrypt], [MonoalphabeticSubstitutionEncrypt, MonoalphabeticSubstitutionDecrypt], [HillCipherEncrypt, HillCipherDecrypt], [BitshiftEncrypt, BitshiftDecrypt], [StringIncrement, StringDecrement], [WordMap, WordMap]];
+
+# Other Utility Functions 
+
+# Count specific element in array
+
+countElementHelper(ele, idx, arr) = (idx + 1) == size(arr)[1] ? false : compareNatural(ele, arr[size(arr)[1]]) == 0;
+countElement(arr, x) = size(arr.concat(x).filter(countElementHelper))[1];
+
+# Create array with only unique elements
+
+ArrayWithoutDuplicateHelper(ele, idx, arr) = countElement(arr, ele) == 1;
+ArrayWithoutDuplicate(arr) = arr.filter(ArrayWithoutDuplicateHelper);
+
+# Find sum of integers in a string
+
+hasNumericValueHelper(x, _, _) = hasNumericValue(x);
+findSumHelper(strArr) =  size(strArr)[1] == 0 ? 0 : sum(strArr);
+findSum(str) = findSumHelper(str.split("").filter(hasNumericValueHelper));
+
+# Main Decryption
+
+# Convert on LED positions to bitstring
+
+LEDPosToBitStringHelper(ele, idx, arr) = idx &gt; 7 ? "" : arr[9:].join("").includes(idx + 1) ? "1" : "0";
+LEDPosToBitString(arr) = size(arr)[1] == 0 ? "00000000" : ("XXXXXXXX").split("").concat(arr).map(LEDPosToBitStringHelper).join("");
+
+# Generate Function Orders
+
+GenerateFunctionSequence(str) = str[9:16].split("").reverse().join(" 2XX").trim().concat(" 2").split("XX").join("X8 2X").concat("X9 2X").concat(str[9:16].split("").join(" 1XX").trim().concat(" 1").split("XX").join("X8 1X")).split("X");
+
+# Perform encryption and decryption in specified order
+# Expected Array : 8 Dec 7 Dec 6 Dec 5 Dec 4 Dec 3 Dec 2 Dec 1 Map 1 Inc 2 Inc 3 Inc 4 Inc 5 Inc 6 Inc 7 Inc 8
+
+UltimateCycleDecryptEncryptHelper2(str, numArr) = FuncArray[number(numArr[1]) + 1, number(numArr[2])](str);
+UltimateCycleDecryptEncryptHelper(acc, ele, idx, arr) = UltimateCycleDecryptEncryptHelper2(acc, ele.split(" "));
+
+UltimateCycleSolveFromParsedString(str, arr) = (([str]).toArray().concat(arr)).reduce(UltimateCycleDecryptEncryptHelper);
+
+# Parse module and bomb info into a single string and generate function sequence
+
+UltimateCycleSolveHelper(str) = UltimateCycleSolveFromParsedString(str, GenerateFunctionSequence(str));
+UltimateCycleSolve(word, dialMat, onLEDMat, portsMat, serialNumber, batteries, litIndicatorsCount, unlitIndicatorsCount) = UltimateCycleSolveHelper(word.concat(dialMat.toArray().join("")).concat(LEDPosToBitString(onLEDMat.toArray())).concat("8").concat(size(ArrayWithoutDuplicate(portsMat.toArray()))[1] &lt; 3 ? "1" : "0").concat(findSum(serialNumber) &gt; 9 ? "1" : "0").concat(batteries % 2 == 0 ? "1" : "0").concat(litIndicatorsCount &gt; unlitIndicatorsCount ? "1" : "0"))[1:8];
+
+#######################################################################################
+
+UltimateCycleSolve("ZKVPHUZZ", [2, 0, 0, 7, 5, 4, 1, 0], [1, 4, 5, 6], ["Serial"], "W51MB5", 4, 0, 1)
+
+# word, dialMat, onLEDMat, portsMat, serialNumber, batteries, litIndicatorsCount, unlitIndicatorsCount</code></pre>
+            </div>
+        </div>
+        <div class="page page-bg-07">
+            <div class="page-header">
+                <span class="page-header-doc-title">h</span>
+                <span class="page-header-section-title">*dies*</span>
+            </div>
+            <div class="page-content">
+                <h3 id="Soulscream">Soulscream</h3>
+                <pre><code># 001 010 011 100 101 110 111
+# X   A   H   U   E   O   I
+
+# Module number shown
+input = "".split("");
+
+# Start solver
+
+# Mapping numbers to 4-digit binary, and letters to 3-digit binary
+num = "0123456789".split("");
+numToBin = "0000,0001,0010,0011,0100,0101,0110,0111,1000,1001".split(",")
+let = "!XAHUEOI".split("");
+letToBin = "000,001,010,011,100,101,110,111".split(",");
+
+# Mapping input sequence to 20-digit binary
+a = numToBin[num.indexOf(input[1]) + 1];
+b = numToBin[num.indexOf(input[2]) + 1];
+c = numToBin[num.indexOf(input[3]) + 1];
+d = numToBin[num.indexOf(input[4]) + 1];
+e = numToBin[num.indexOf(input[5]) + 1];
+
+# Double sequence length in case of 11-letter answer
+Ans = concat(a, b, c, d, e, a, b, c, d, e);
+
+# Split binary sequence into 3-character substrings
+Ans = [Ans.slice(0, 3), Ans.slice(3, 6), Ans.slice(6, 9), Ans.slice(9, 12), Ans.slice(12, 15), Ans.slice(15, 18), Ans.slice(18, 21), Ans.slice(21, 24), Ans.slice(24, 27), Ans.slice(27, 30), Ans.slice(30, 33)];
+
+# Solution (stop as soon as a '!' is reached)
+
+# Mapping the 3-letter substrings back onto letters
+concat(let[letToBin.indexOf(Ans[1]) + 1], let[letToBin.indexOf(Ans[2]) + 1], let[letToBin.indexOf(Ans[3]) + 1], let[letToBin.indexOf(Ans[4]) + 1], let[letToBin.indexOf(Ans[5]) + 1], let[letToBin.indexOf(Ans[6]) + 1], let[letToBin.indexOf(Ans[7]) + 1], let[letToBin.indexOf(Ans[8]) + 1], let[letToBin.indexOf(Ans[9]) + 1], let[letToBin.indexOf(Ans[10]) + 1], let[letToBin.indexOf(Ans[11]) + 1])</code></pre>
+            </div>
+        </div>
+        <div class="page page-bg-08">
+            <div class="page-header">
+                <span class="page-header-doc-title">h</span>
+                <span class="page-header-section-title">*dies*</span>
+            </div>
+            <div class="page-content">
+                <h3 id="Soulsong">Soulsong</h3>
+                <pre><code>modString = ""; # String shown on module
+
+# Start of Solver
+
+digits = "0123456789".split("");
+ord = "!XAHUEOI".split(""); # Order of characters
+B = "000,001,010,011,100,101,110,111".split(","); # Characters as binary strings
+
+str = concat(B[ord.indexOf(modString[1]) + 1], B[ord.indexOf(modString[2]) + 1], B[ord.indexOf(modString[3]) + 1], B[ord.indexOf(modString[4]) + 1], B[ord.indexOf(modString[5]) + 1], B[ord.indexOf(modString[6]) + 1], B[ord.indexOf(modString[7]) + 1], B[ord.indexOf(modString[8]) + 1]); # Concatenate all characters' binary string representations.
+
+# Helper method sequence to invert binary string
+a = str.replaceAll("1", "-"); # Replace 1 with temporary character
+b = a.replaceAll("0", "1");   # Replace 0 with 1
+c = b.replaceAll("-", "0");   # Replace temporary character (was 1) to 0
+
+Ans = [c.slice(0, 4), c.slice(4, 8), c.slice(8, 12), c.slice(12, 16), c.slice(16, 20), c.slice(20, 24)]; # Splits the answer binary string into 4 character sets
+
+# Method to change binary strings into numbers
+ansToNum = "0000,0001,0010,0011,0100,0101,0110,0111,1000,1001".split(",");
+
+# Solution
+x = ansToNum.indexOf(Ans[1]) &gt; 9 | ansToNum.indexOf(Ans[1]) &lt; 0 ? "ERROR" : digits[ansToNum.indexOf(Ans[1]) + 1];
+y = ansToNum.indexOf(Ans[2]) &gt; 9 | ansToNum.indexOf(Ans[2]) &lt; 0 ? "ERROR" : digits[ansToNum.indexOf(Ans[2]) + 1];
+z = ansToNum.indexOf(Ans[3]) &gt; 9 | ansToNum.indexOf(Ans[3]) &lt; 0 ? "ERROR" : digits[ansToNum.indexOf(Ans[3]) + 1];
+v = ansToNum.indexOf(Ans[4]) &gt; 9 | ansToNum.indexOf(Ans[4]) &lt; 0 ? "ERROR" : digits[ansToNum.indexOf(Ans[4]) + 1];
+u = ansToNum.indexOf(Ans[5]) &gt; 9 | ansToNum.indexOf(Ans[5]) &lt; 0 ? "ERROR" : digits[ansToNum.indexOf(Ans[5]) + 1];
+w = ansToNum.indexOf(Ans[6]) &gt; 9 | ansToNum.indexOf(Ans[6]) &lt; 0 ? "ERROR" : digits[ansToNum.indexOf(Ans[6]) + 1];
+
+# Concatenate all six solution digits
+concat(x, y, z, v, u, w)</code></pre>
+            </div>
+        </div>
+        <div class="page page-bg-09">
+            <div class="page-header">
+                <span class="page-header-doc-title">h</span>
+                <span class="page-header-section-title">*dies*</span>
+            </div>
+            <div class="page-content">
+                <h3 id="Hill">Hill Cipher</h3>
+                <pre><code># The English Alphabet
+English = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!".split("");
+
+# Word shown (8 letters if Bike mod, 6 letters if UCipher)
+W = "".split("");
+
+# a, b, c, d: Key matrix values
+a = 
+b = 
+c = 
+d = 
+
+E = [[a, b], [c, d]]; # Encryption Matrix
+N = ; # Find N so that the evaluation becomes True (IMPORTANT)
+(N*(det(E) % 26)) % 26 == 1
+
+# Making decryption matrix
+D = [[d, -b], [-c, a]]
+D = (N*D) % 26 # Decryption Matrix
+
+# Replace D with E if Encrypting (IMPORTANT: USE E IF INVERT YELLOW)
+p1 = (D*[English.indexOf(W[1]) + 1, English.indexOf(W[2]) + 1])%26
+p2 = (D*[English.indexOf(W[3]) + 1, English.indexOf(W[4]) + 1])%26
+p3 = (D*[English.indexOf(W[5]) + 1, English.indexOf(W[6]) + 1])%26
+p4 = (D*[English.indexOf(W[7]) + 1, English.indexOf(W[8]) + 1])%26
+
+# Bunch of checks to ensure any 0 becomes 26
+p1[1] == 0 ? p1[1] = 26 : null;
+p1[2] == 0 ? p1[2] = 26 : null;
+p2[1] == 0 ? p2[1] = 26 : null;
+p2[2] == 0 ? p2[2] = 26 : null;
+p3[1] == 0 ? p3[1] = 26 : null;
+p3[2] == 0 ? p3[2] = 26 : null;
+p4[1] == 0 ? p4[1] = 26 : null;
+p4[2] == 0 ? p4[2] = 26 : null;
+
+# After calculation
+ans = concat(English[p1[1]],English[p1[2]],English[p2[1]],English[p2[2]],English[p3[1]],English[p3[2]])
+ans = concat(English[p1[1]],English[p1[2]],English[p2[1]],English[p2[2]],English[p3[1]],English[p3[2]],English[p4[1]],English[p4[2]])</code></pre>
+            </div>
+        </div>
+        <div class="page page-bg-10">
+            <div class="page-header">
+                <span class="page-header-doc-title">h</span>
+                <span class="page-header-section-title">*dies*</span>
+            </div>
+            <div class="page-content">
+                <h3 id="InfiniteLoop">Infinite Loop</h3>
+                <p>Each of the words were converted into morse code, spaces removed, and duplicated 3 times.</p>
+                <pre><code>ANCHOR: .--.-.-.....---.-..--.-.-.....---.-..--.-.-.....---.-.
+AXIONS: .--..-..----.....--..-..----.....--..-..----....
+BRUTAL: -....-...--.-.-..-....-...--.-.-..-....-...--.-.-..
+BUNKER: -.....--.-.-..-.-.....--.-.-..-.-.....--.-.-..-.
+CEASED: -.-...-....-..-.-...-....-..-.-...-....-..
+CYPHER: -.-.-.--.--.......-.-.-.-.--.--.......-.-.-.-.--.--.......-.
+DEMOTE: -...------.-...------.-...------.
+DEVOID: -......----..-..-......----..-..-......----..-..
+EJECTS: ..---.-.-.-.....---.-.-.-.....---.-.-.-...
+EXPEND: .-..-.--..-.-...-..-.--..-.-...-..-.--..-.-..
+FIXATE: ..-...-..-.--...-...-..-.--...-...-..-.--.
+FONDLY: ..-.----.-...-..-.--..-.----.-...-..-.--..-.----.-...-..-.--
+GEYSER: --..-.--.....-.--..-.--.....-.--..-.--.....-.
+GUITAR: --...-..-.-.-.--...-..-.-.-.--...-..-.-.-.
+HEXING: .....-..-..-.--......-..-..-.--......-..-..-.--.
+HYBRID: ....-.---....-...-......-.---....-...-......-.---....-...-..
+INCITE: ..-.-.-...-...-.-.-...-...-.-.-...-.
+INJECT: ..-..---.-.-.-..-..---.-.-.-..-..---.-.-.-
+JACKED: .---.--.-.-.-.-...---.--.-.-.-.-...---.--.-.-.-.-..
+JIGSAW: .---..--.....-.--.---..--.....-.--.---..--.....-.--
+KAYAKS: -.-.--.--.--.-...-.-.--.--.--.-...-.-.--.--.--.-...
+KOMODO: -.----------..----.----------..----.----------..---
+LAZULI: .-...---....-.-.....-...---....-.-.....-...---....-.-....
+LOGJAM: .-..-----..---.---.-..-----..---.---.-..-----..---.---
+MAIMED: --.-..--.-..--.-..--.-..--.-..--.-..
+MUSKET: --..-...-.-.---..-...-.-.---..-...-.-.-
+NEBULA: -..-.....-.-...--..-.....-.-...--..-.....-.-...-
+NUKING: -...--.-..-.--.-...--.-..-.--.-...--.-..-.--.
+OBLONG: ----....-..----.--.----....-..----.--.----....-..----.--.
+OVERDO: ---...-..-.-..------...-..-.-..------...-..-.-..---
+PHOTON: .--.....--------..--.....--------..--.....--------.
+PROBED: .--..-.----....-...--..-.----....-...--..-.----....-..
+QUARTZ: --.-..-.-.-.---..--.-..-.-.-.---..--.-..-.-.-.---..
+QUEBEC: --.-..-.-....-.-.--.-..-.-....-.-.--.-..-.-....-.-.
+REFUTE: .-....-...--..-....-...--..-....-...--.
+REGIME: .-..--...--..-..--...--..-..--...--.
+SIERRA: .......-..-..-.......-..-..-.......-..-..-
+SWERVE: ....--..-....-.....--..-....-.....--..-....-.
+TENACY: -.-..--.-.-.---.-..--.-.-.---.-..--.-.-.--
+THYMES: -....-.----....-....-.----....-....-.----....
+ULTIMA: ..-.-..-..--.-..-.-..-..--.-..-.-..-..--.-
+UTOPIA: ..-----.--....-..-----.--....-..-----.--....-
+VALVED: ...-.-.-.....-.-.....-.-.-.....-.-.....-.-.-.....-.-..
+VIABLE: ...-...--....-......-...--....-......-...--....-...
+WITHER: .--..-......-..--..-......-..--..-......-.
+WRENCH: .--.-..-.-.-......--.-..-.-.-......--.-..-.-.-.....
+XENONS: -..-.-.----....-..-.-.----....-..-.-.----....
+XYLOSE: -..--.--.-..---....-..--.--.-..---....-..--.--.-..---....
+YANKED: -.--.--.-.-.-..-.--.--.-.-.-..-.--.--.-.-.-..
+YELLOW: -.--..-...-..---.---.--..-...-..---.---.--..-...-..---.--
+ZIGGED: --....--.--..-..--....--.--..-..--....--.--..-..
+ZODIAC: --..----.....--.-.--..----.....--.-.--..----.....--.-.</code></pre>
+            </div>
+        </div>
+    </div>
+
+<script>
+    localStorage.setItem("correctPasswordEntered", localStorage.getItem("correctPasswordEntered") == null ? "False" : localStorage.getItem("correctPasswordEntered"))
+    const audio = document.getElementById("lose");
+    var played = false;
+    function h() {
+        if(localStorage.getItem("correctPasswordEntered") != "True" && played == false) {
+            played = true;
+            audio.play();
+        }
+    }
+</script>
+<div id="notification" style="display: none;"></div><div id="optionsMenu">
+            <h2>Options (Alt-O)</h2>
+            <div class="option-group">
+                <h3>Highlighter</h3>
+                <div><input type="checkbox" id="highlighter-enabled">&nbsp;<label for="highlighter-enabled" accesskey="h">Enabled</label> (Alt-H)</div>
+                <div>Color:</div>
+                <blockquote>
+                    <div><input type="radio" name="highlighter-color" class="highlighter-color" id="highlighter-color-blue" data-color="0" checked="">&nbsp;<label for="highlighter-color-blue" accesskey="1">Blue</label> (Alt-1)</div>
+                    <div><input type="radio" name="highlighter-color" class="highlighter-color" id="highlighter-color-red" data-color="1">&nbsp;<label for="highlighter-color-red" accesskey="2">Red</label> (Alt-2)</div>
+                    <div><input type="radio" name="highlighter-color" class="highlighter-color" id="highlighter-color-green" data-color="2">&nbsp;<label for="highlighter-color-green" accesskey="3">Green</label> (Alt-3)</div>
+                    <div><input type="radio" name="highlighter-color" class="highlighter-color" id="highlighter-color-yellow" data-color="3">&nbsp;<label for="highlighter-color-yellow" accesskey="4">Yellow</label> (Alt-4)</div>
+                </blockquote>
+            </div>
+            <div class="option-group">
+                <h3>Page layout</h3>
+                <div><input type="radio" name="page-layout" class="page-layout" id="page-layout-vertical">&nbsp;<label for="page-layout-vertical" accesskey="v"><kbd>V</kbd>ertical</label></div>
+                <div><input type="radio" name="page-layout" class="page-layout" id="page-layout-side-by-side">&nbsp;<label for="page-layout-side-by-side" accesskey="s"><kbd>S</kbd>ide by side</label></div>
+            </div>
+        </div></body></html>

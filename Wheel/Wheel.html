@@ -1,0 +1,175 @@
+
+<!-- saved from url=(0038)https://nul1.surge.sh/Wheel/Wheel.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Lucifer's Wheel of Torture</title>
+    <style>
+        body {
+            background: #808080;
+        }
+        #modules {
+            position: absolute;
+            right: .1cm;
+            top: .1cm;
+            width: 5.5cm;
+            height: calc(100vh - .2cm);
+            font-size: 12pt;
+            font-family: 'Trebuchet MS';
+        }
+        #wheel {
+            position: absolute;
+            left: .1cm;
+            top: .1cm;
+            right: 10.2cm;
+            bottom: 5.4cm;
+            text-align: center;
+        }
+        #wheel > svg {
+            height: 100%;
+            display: inline-block;
+        }
+        #name-wrap {
+            position: absolute;
+            left: .1cm;
+            right: 5.75cm;
+            bottom: .1cm;
+            height: 5cm;
+            background: #111;
+            border: 5px solid black;
+        }
+        #name {
+            font-family: 'Trebuchet MS';
+            font-size: 41pt;
+            color: white;
+            text-shadow: 0 0 12px black;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            text-align: center;
+            transform: translate(0, -50%);
+            font-weight: bold;
+        }
+            #name.spinning {
+                color: #555;
+            }
+
+        button {
+            visibility: hidden;
+            position: absolute;
+        }
+    </style>
+<captcha-widgets></captcha-widgets></head>
+<body>
+    <button id="spin" accesskey="s">Spin</button>
+    <div id="wheel">
+                <svg viewBox="-134 -104 268 208">
+                    <defs>
+                        <clippath clipPathUnits="userSpaceOnUse" id="wheel-clip">
+                            <circle cx="0" cy="0" r="100"></circle>
+                        </clippath>
+                        <filter id="shadow" x="-300" y="-300" width="600" height="600">
+                            <fedropshadow dx="0" dy="0" stdDeviation="1" flood-color="rgba(0, 0, 0, .5)"></fedropshadow>
+                        </filter>
+                    </defs>
+                    <g id="main-wheel" transform="rotate(0)" filter="url(#shadow)">
+                        <path clip-path="url(#wheel-clip)" fill="hsl(0, 100%, 70%)" d="M0 0 200 0 200 -4.898587196589413e-14 z"></path><line x1="0" y1="0" x2="100" y2="0" fill="none" stroke="black" stroke-width=".25"></line><text font-size="9" font-weight="bold" x="0" y="3" font-family="Trebuchet MS" transform="rotate(360) translate(-97.5, 0) scale(.7, 1)"></text>
+                        <circle cx="0" cy="0" r="100" fill="none" stroke="#888" stroke-width="1"></circle>
+                        <circle cx="0" cy="0" r="100" fill="none" stroke="black" stroke-width=".75"></circle>
+                        <circle cx="100" cy="0" r="1.5" fill="black" stroke-width=".25" stroke="#ccc"></circle>
+                    </g>
+                    <circle cx="0" cy="0" r="5" fill="black" stroke="none" filter="url(#shadow)"></circle>
+                    <path d="M98 0 118 10 118 -10 z" fill="white" stroke="black" stroke-width=".5" filter="url(#shadow)"></path>
+                </svg>
+            </div>
+    <div id="name-wrap"><div id="name"></div></div>
+    <textarea accesskey="," id="modules"></textarea>
+    <audio id="audio-answer" preload="" src="Answer.ogg"></audio>
+    <audio id="audio-lever" preload="" src="LeverPull.wav"></audio>
+    <audio id="audio-slot" preload="" src="SlotMachineRoll.wav"></audio>
+    <script>
+        let initialAngle = 0;
+
+        let modules = document.getElementById("modules");
+        modules.oninput = refreshModules;
+        function refreshModules()
+        {
+            localStorage.setItem('wheel', modules.value);
+            let svg1 = '', svg2 = '', svg3 = '', svg4 = '';
+            let moduleNames = modules.value.split('\n');
+            for (let i = 0; i < moduleNames.length; i++)
+            {
+                let p1x = 100*Math.cos(i/moduleNames.length * Math.PI*2);
+                let p1y = 100*Math.sin(i/moduleNames.length * Math.PI*2);
+                let p2x = 100*Math.cos((i+1)/moduleNames.length * Math.PI*2);
+                let p2y = 100*Math.sin((i+1)/moduleNames.length * Math.PI*2);
+                svg1 += `<path clip-path="url(#wheel-clip)" fill='hsl(${i/moduleNames.length * 360}, 100%, 70%)' d='M0 0 ${2*p1x} ${2*p1y} ${2*p2x} ${2*p2y} z' />`;
+                svg2 += `<line x1='0' y1='0' x2='${p1x}' y2='${p1y}' fill='none' stroke='black' stroke-width='.25' />`;
+                svg3 += `<text font-size='9' font-weight='bold' x='0' y='3' font-family='Trebuchet MS' transform='rotate(${(i + .5)/moduleNames.length * 360 + 180}) translate(-97.5, 0) scale(.7, 1)'>${moduleNames[i]}</text>`;
+                svg4 += `<circle cx='${p1x}' cy='${p1y}' r='1.5' fill='black' stroke-width='.25' stroke='#ccc' />`;
+            }
+            document.getElementById('wheel').innerHTML = `
+                <svg viewBox='-134 -104 268 208'>
+                    <defs>
+                        <clipPath clipPathUnits="userSpaceOnUse" id="wheel-clip">
+                            <circle cx="0" cy="0" r="100" />
+                        </clipPath>
+                        <filter id='shadow' x='-300' y='-300' width='600' height='600'>
+                            <feDropShadow dx="0" dy="0" stdDeviation="1" flood-color="rgba(0, 0, 0, .5)"/>
+                        </filter>
+                    </defs>
+                    <g id='main-wheel' transform='rotate(${-initialAngle})' filter='url(#shadow)'>
+                        ${svg1}${svg2}${svg3}
+                        <circle cx='0' cy='0' r='100' fill='none' stroke='#888' stroke-width='1' />
+                        <circle cx='0' cy='0' r='100' fill='none' stroke='black' stroke-width='.75' />
+                        ${svg4}
+                    </g>
+                    <circle cx='0' cy='0' r='5' fill='black' stroke='none' filter='url(#shadow)' />
+                    <path d='M98 0 118 10 118 -10 z' fill='white' stroke='black' stroke-width='.5' filter='url(#shadow)' />
+                </svg>
+            `;
+            document.getElementById('name').innerText = '';
+        }
+
+        modules.value = localStorage.getItem('wheel') || '';
+        refreshModules();
+
+        function modulo(n, m) {
+            return ((n % m) + m) % m;
+        }
+
+        document.getElementById('spin').onclick = function()
+        {
+            let moduleNames = modules.value.split('\n');
+            document.getElementById('audio-lever').play();
+            document.getElementById('name').classList.add('spinning');
+            window.setTimeout(function() { document.getElementById('audio-slot').play(); }, 1000);
+            let time = +new Date();
+            let startAngle = (Math.random()*30 + 30);
+            let finalAngle = (Math.random() + 3)*360;
+            let duration1 = 1100;
+            let duration2 = 6250;
+            function roll()
+            {
+                let curTime = ((+new Date())-time) - duration1;
+                let angle = curTime < 0
+                    ? (1 - Math.pow(curTime/duration1, 2)) * -startAngle
+                    : (1 - Math.pow((curTime/duration2-1), 2)) * finalAngle - startAngle;
+                angle = modulo(initialAngle - angle, 360);
+                document.getElementById('main-wheel').setAttribute('transform', `rotate(${-angle})`);
+                document.getElementById('name').innerText = moduleNames [ (((angle|0) % 360) * moduleNames.length / 360)|0 ];
+                if (curTime < duration2)
+                    requestAnimationFrame(roll);
+                else
+                {
+                    document.getElementById('audio-answer').play();
+                    document.getElementById('name').classList.remove('spinning');
+
+                    initialAngle = angle;
+                }
+            }
+            roll();
+        };
+    </script>
+
+</body></html>
