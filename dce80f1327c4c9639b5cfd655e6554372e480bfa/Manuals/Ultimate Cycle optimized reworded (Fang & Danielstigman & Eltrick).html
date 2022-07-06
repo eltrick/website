@@ -211,6 +211,15 @@
                     <img src="img/Pigpen/pigpen1.svg" width="40%">
                     <img src="img/Pigpen/pigpen2.svg" width="40%">
                 </div>
+            </div>
+            <div class="page-footer relative-footer">Page 5 of 13</div>
+        </div>
+        <div class="page page-bg-06">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Ultimate Cycle</span>
+            </div>
+            <div class="page-content">
                 <h4>4/S: Chaocipher</h4>
                 <p>The indexing of the lists starts at zero. For this cipher, the leftmost dial has a position of zero.</p>
                 <ul>
@@ -222,15 +231,6 @@
                         </ul>
                     </li>
                 </ul>
-            </div>
-            <div class="page-footer relative-footer">Page 5 of 13</div>
-        </div>
-        <div class="page page-bg-06">
-            <div class="page-header">
-                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
-                <span class="page-header-section-title">Ultimate Cycle</span>
-            </div>
-            <div class="page-content">
                 <ul>
                     <li>Take the two keywords, and append the remaining unused sixteen letters in alphabetical order to form your Chaocipher.</li>
                     <li>For each letter in the encrypted word, consider the status of the LED below the dial, referenced by its position from left to right:
@@ -343,11 +343,6 @@
                     <li>Turn this back into a letter to get the second letter.</li>
                 </ul>
                 <p><strong>Important:</strong> Because Z has an alphabetic position of 26, its corresponding alphabetical position for this cipher is zero.</p>
-                <h4>7/NW: Bitshift Cipher</h4>
-                <p>Create a string of 24 bits of binary consisting of the 3 bit binary representations of the numbers of 45° clockwise rotations, starting from north, of each dial from left to right. If the LED corresponding to a given dial is <strong>lit</strong>, invert the bits of its respective binary representation.</p>
-                <p>Concatenate all binary representations together, then prepend a zero and append a one.</p>
-                <p>Write the alphabet out in order above the binary string.</p>
-                <p>Split the alphabet into two sets, with each set containing the letters corresponding to the zeros and ones in the 26-bit string, retaining their orders.</p>
             </div>
             <div class="page-footer relative-footer">Page 10 of 13</div>
         </div>
@@ -357,6 +352,11 @@
                 <span class="page-header-section-title">Ultimate Cycle</span>
             </div>
             <div class="page-content">
+                <h4>7/NW: Bitshift Cipher</h4>
+                <p>Create a string of 24 bits of binary consisting of the 3 bit binary representations of the numbers of 45° clockwise rotations, starting from north, of each dial from left to right. If the LED corresponding to a given dial is <strong>lit</strong>, invert the bits of its respective binary representation.</p>
+                <p>Concatenate all binary representations together, then prepend a zero and append a one.</p>
+                <p>Write the alphabet out in order above the binary string.</p>
+                <p>Split the alphabet into two sets, with each set containing the letters corresponding to the zeros and ones in the 26-bit string, retaining their orders.</p>
                 <p>Find the letter in the correct set:</p>
                 <ul>
                     <li>If the LED of the current cipher dial is <strong>lit</strong>, shift the letter to the <strong>right (e)/left (d)</strong> within its set by the position of the current cipher dial from left to right.</li>
