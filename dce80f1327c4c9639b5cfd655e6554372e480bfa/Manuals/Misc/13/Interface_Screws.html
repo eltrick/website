@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Interface Screws — Keep Talking and Nobody Explodes Module</title>
+    <meta name="viewport" content="initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <script src="js/ktane-utils.js"></script>
+	<style>
+	@media screen {
+		.header {
+			animation: 3s ease-in-out infinite alternate wobble;
+			width: 95%;
+		}
+		
+		@keyframes wobble {
+			from {
+				transform: rotate(-2deg);
+			}
+			
+			to {
+				transform: rotate(2deg);
+			}
+		}
+		
+		#table {
+			animation: 5s steps(7, jump-none) infinite alternate slide;
+		}
+		
+		@keyframes slide {
+			from {
+				transform: translate(-50px, 0);
+			}
+			
+			to {
+				transform: translate(50px, 0);
+			}
+		}
+	}
+	
+	.header {
+		transform: translate(0px, -1000px);
+	}
+	</style>
+	<script>
+		//let lastKnownScrollPosition = 0;
+		const header = document.getElementsByClassName('body');
+		let cover = null;
+		
+		window.addEventListener('scroll', function(e) {
+			//window.scrollBy(0, lastKnownScrollPosition, window.srollY);
+			header[0].style.transform = 'translate(0, ' + (window.scrollY * 2 - 1500) + 'px)';
+			cover = document.getElementById('cover');
+			cover.style.transform = 'translate(0, ' + (- window.scrollY - 500) + 'px)';
+			//lastKnownScrollPosition = window.scrollY;
+		});
+		
+		window.addEventListener('mousedown', function(e) {
+			window.scrollBy(0, 50);
+		});
+		
+		document.addEventListener("DOMContentLoaded", function()
+		{
+			header[0].style.transform = 'translate(0, ' + (window.scrollY * 2 - 1500) + 'px)';
+		});
+	</script>
+</head>
+<body class="body">
+    <div class="section header">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Interface Screws</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Shaker.svg" class="diagram">
+                <h2>On the Subject of Interface Screws</h2>
+				<svg class="flavour-text" width="12cm" style="margin-left: -0.25cm; margin-top: 0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 15"><defs><path id="wobble-guide" d="M5 10q5 -3 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#000000"/></defs><text><textPath id="wiggle-text" font-size="6" href="#wobble-guide" startOffset="10%">You're feeling a little bit woozy today. Good thing you're defusing a bomb!<animate attributeName="startOffset" values="0%;25%" dur="10s" repeatCount="indefinite"/></textPath><animateMotion dur="10s" repeatCount="indefinite" path="M0 0h-120"/></text></svg>
+			</div>
+            <div class="page-footer relative-footer">Page 1 of 2</div>
+        </div>
+        <div class="page page-bg-04">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Interface Screws</span>
+            </div>
+            <div class="page-content">
+				<table id="table">
+					<tr>
+						<th>1</th>
+						<th>2</th>
+						<th>3</th>
+						<th>4</th>
+						<th>5</th>
+						<th>6</th>
+						<th>7</th>
+						<th>8</th>
+						<th>9</th>
+						<th>0</th>
+						<th>9</th>
+						<th>8</th>
+						<th>7</th>
+						<th>6</th>
+						<th>5</th>
+						<th>4</th>
+						<th>3</th>
+						<th>2</th>
+						<th>1</th>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+					<tr>
+						<td>A</td>
+						<td>B</td>
+						<td>C</td>
+						<td>D</td>
+						<td>E</td>
+						<td>F</td>
+						<td>G</td>
+						<td>H</td>
+						<td>I</td>
+						<td>J</td>
+						<td>K</td>
+						<td>L</td>
+						<td>M</td>
+						<td>N</td>
+						<td>O</td>
+						<td>P</td>
+						<td>Q</td>
+						<td>R</td>
+						<td>S</td>
+					</tr>
+				</table>
+            </div>
+            <div class="page-footer relative-footer">Page 2 of 2</div>
+        </div>
+    </div>
+	<div id="cover">
+		<svg width="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 3" fill=""><g><rect width="10" height="1" fill="#000000ee" /><animateMotion dur="3s" repeatCount="indefinite" path="M0 0v2v-2"/></g></svg>
+	</div>
+</body>
+</html>

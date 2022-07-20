@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Simon's Ultimate Showdown II — Keep Talking and Nobody Explodes Module</title>
+    <meta name="viewport" content="initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <script src="js/ktane-utils.js"></script>
+    <style>
+        .page-footer::after {
+            content: " of 4";
+        }
+
+        .footnote {
+            text-decoration: underline;
+            font-style: italic;
+            font-size: small;
+        }
+    </style>
+    <script>
+
+    </script>
+</head>
+
+<body class="body">
+    <div class="section header">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Simon's Ultimate Showdown II</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Adventure Game.svg" class="diagram">
+                <h2>On the Subject of Simon's Ultimate Showdown II</h2>
+                <p class="flavour-text">When the showdown is Simon's ultimate.</p>
+                <p class="flavour-text">AKA Frankesimon's Monster.</p>
+
+                <h3>General information:</h3>
+                <ol>
+                    <li>
+                        This module will have one button from six other Simon modules. These modules are:
+                        <ul>
+                            <li>Simon Swindles</li>
+                            <li>Simon Subdivides</li>
+                            <li>Simon Stumbles</li>
+                            <li>Simon Stores</li>
+                            <li>Simon Forgets</li>
+                            <li>Simon Swizzles</li>
+                        </ul>
+                        Additionally, there will be a bulb from Simon Sends.
+                    </li>
+                    <li>These buttons will be flashing the initial sequence of 5 colors.</li>
+                    <li>Note down this sequence and permute it into the submission sequence.</li>
+                    <li>Enter the submission sequence into the module.</li>
+                    <li>At this point, the initial sequence will change.</li>
+                    <li>Repeat steps 2-5 two additional times.</li>
+                    <li>At this point, the module will solve.</li>
+                </ol>
+                <h3>Additional notes:</h3>
+                <ul>
+                    <li>
+                        Each button will be a unique color out of:
+                        <ul>
+                            <li>Red</li>
+                            <li>Green</li>
+                            <li>Blue</li>
+                            <li>Cyan</li>
+                            <li>Magenta</li>
+                            <li>Yellow</li>
+                        </ul>
+                    </li>
+                    <li>Rules under flashes override previous statements.</li>
+                    <li>Apply rules under flashes in the order of the flashes.</li>
+                    <li>Upon an incorrect input, the module will issue a strike and reset to the first initial sequence.
+                        The flashes will not change.</li>
+                </ul>
+            </div>
+            <div class="page-footer relative-footer">Page 1</div>
+        </div>
+        <div class="page page-bg-02">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Simon's Ultimate Showdown II</span>
+            </div>
+            <div class="page-content">
+                <h3>Flashes:</h3>
+                <h4>General:</h4>
+                <ul>
+                    <li>Each flash has an index from 1-5, describing where it is in the sequence.</li>
+                    <li>For each flash in order, follow the rules based on which module it came from.</li>
+                    <li>These rules will translate the previous sequence for that flash into the
+                        modified sequence for that flash.
+                    </li>
+                    <li>For every flash except the first, the previous sequence is a copy of the previous
+                        flash's modified sequence.
+                    </li>
+                    <li>For the first flash, follow the rules below to obtain its previous sequence.</li>
+                </ul>
+                <ul>
+                    <li>
+                        If this is the first initial sequence given by the module:
+                        <ol>
+                            <li>The Simon Sends bulb will be off.</li>
+                            <li>Use a copy of the initial sequence as the previous
+                                sequence.
+                            </li>
+                        </ol>
+                    </li>
+                    <li>
+                        If this is the second initial sequence given by the module:
+                        <ol>
+                            <li>The Simon Sends bulb will be a single color that flashed in the first initial
+                                sequence.</li>
+                            <li>The previous sequence contains no flashes.</li>
+                            <li>Locate the latest occurence of of the bulb's color in the first initial
+                                sequence. Call that flash X.</li>
+                            <li>Locate the flash at the same index as X in the initial sequence. Call
+                                that flash Y.</li>
+                            <li>Add to the previous sequence, in order, Y and every flash following
+                                it.
+                            </li>
+                            <li>Add to the previous sequence all other flashes in order.</li>
+                        </ol>
+                    </li>
+                    <li>
+                        If this is the third initial sequence given by the module:
+                        <ol>
+                            <li>The Simon Sends bulb will cycle between two colors. At least one will have flashed in
+                                the second inital sequence.</li>
+                            <li>Use a copy of the initial sequence as the previous
+                                sequence.
+                            </li>
+                            <li>Locate the latest occurence of of the bulb's colors in the second initial
+                                sequence. Call that flash X.</li>
+                            <li>Locate the flash at the same index as X in the previous sequence. Call
+                                that flash Y.</li>
+                            <li>Change flash Y such that the module it came from is the one whose button's color matches
+                                the unused bulb color.</li>
+                        </ol>
+                    </li>
+                </ul>
+            </div>
+            <div class="page-footer relative-footer">Page 2</div>
+        </div>
+        <div class="page page-bg-03">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Simon's Ultimate Showdown II</span>
+            </div>
+            <div class="page-content">
+                <h3>Flashes (cont.):</h3>
+                <h4>Simon Swindles:</h4>
+                <ul>
+                    <li>Simon has a secret swindle series.</li>
+                    <li>When the module starts, or when the module strikes, the secret swindle series is red repeated
+                        five times.</li>
+                    <li>The secret swindle series does not otherwise reset.</li>
+                    <li>Treat every color as being made up of red, green, and blue. Cyan is green and blue mixed,
+                        magenta is red and blue mixed, and yellow is red and green mixed.</li>
+                    <li>Follow the instructions below:</li>
+                </ul>
+                <ol>
+                    <li>
+                        For each flash in the previous sequence, modify the secret swindle series:
+                        <ol>
+                            <li>
+                                Take the color in the secret swindle series with the same index as the flash, as well as
+                                the two after it. Call these colors S1, S2, and S3. This wraps from the end to the
+                                start.
+                            </li>
+                            <li>
+                                Apply the following instrutions to S1, S2, and S3 based on the flash's color:
+                                <ul><strong>Red</strong>: Invert* the red channel.</ul>
+                                <ul><strong>Green</strong>: Invert* the green channel.</ul>
+                                <ul><strong>Blue</strong>: Invert* the blue channel.</ul>
+                                <ul><strong>Cyan</strong>: S1 becomes S2, S2 becomes S3, and S3 becomes S1.</ul>
+                                <ul><strong>Magenta</strong>: S1 becomes S3, S2 becomes S1, and S3 becomes S2.</ul>
+                                <ul><strong>Yellow</strong>: Invert* all three channels.</ul>
+                                <span class="footnote">*Present becomes absent, and vice versa. If this would leave 0 or
+                                    3 channels active, invert the other 2 as well. When modifying a flash, only modify its color.</span>
+                            </li>
+                        </ol>
+                    </li>
+                    <li>
+                        For each color in the secret swindle series, modify the previous sequence:
+                        <ol>
+                            <li>
+                                Take the flash in the previous sequence with the same index as the color, as well as
+                                the two after it. Call these flashes S1, S2, and S3. This wraps from the end to the
+                                start.
+                            </li>
+                            <li>
+                                Apply the above instrutions to S1, S2, and S3 based on the color.
+                            </li>
+                        </ol>
+                    </li>
+                    <li>The modified sequence is the previous sequence.</li>
+                </ol>
+            </div>
+            <div class="page-footer relative-footer">Page 3</div>
+        </div>
+        <div class="page page-bg-04">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Simon's Ultimate Showdown II</span>
+            </div>
+            <div class="page-content">
+
+            </div>
+            <div class="page-footer relative-footer">Page 4</div>
+        </div>
+    </div>
+</body>
+
+</html>

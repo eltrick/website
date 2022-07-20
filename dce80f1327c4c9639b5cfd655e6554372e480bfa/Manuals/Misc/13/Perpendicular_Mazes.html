@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Perpendicular Mazes — Keep Talking and Nobody Explodes Module</title>
+    <meta name="viewport" content="initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <script src="js/ktane-utils.js"></script>
+    <style>
+        .page-footer::after {
+            content: " of 2";
+        }
+    </style>
+    <script>
+
+    </script>
+</head>
+
+<body class="body">
+    <div class="section header">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Perpendicular Mazes</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Adventure Game.svg" class="diagram">
+                <h2>On the Subject of Perpendicular Mazes</h2>
+                <p class="flavour-text">Because 4D wasn't enough.</p>
+                <ul>
+                    <li>
+                        For each bomb B, there exists a single structure containing N dimensions, where N is twice
+                        the number of Perpendicular Maze modules on B.
+                    </li>
+                    <li>
+                        For each structure S, each dimension in S is perpendicular to each other dimension in S.
+                    </li>
+                    <li>
+                        Each dimension contains exactly four equally-spaced rules.
+                    </li>
+                    <li>
+                        For each dimension D, each rule in D is positively adjacent to exactly one other
+                        rule in D and negatively adjacent to exactly one other rule in D such that if a
+                        rule A is positively adjacent to a rule G, G is negatively adjacent to A, if a
+                        rule G is negatively adjacent to a rule A, A is positively adjacent to G, and
+                        for each rule R in D if a set T containing R contains every rule in D,
+                        where for each rule K in T, T contains both of K's adjacent rules.
+                    <li>
+                        Both positive adjacency and negative adjacency are types of adjacency.
+                    </li>
+                    <li>
+                        Each structure also contains a single position at any given time.
+                    </li>
+                    <li>
+                        Each position P in a structure S contains exactly one rule from each
+                        dimension in S, and is considered adjacent to each position which contains
+                        exactly N minus one identical rules to P and exactly one rule considered
+                        adjacent to a rule in P.
+                    </li>
+                    <li>
+                        A position P is considered positively adjacent to a position G along an
+                        axis A if and only if all rules in the set R of all rules in either P or
+                        G are in A, where no rule in R is in both P and G, every rule in both
+                        R and P is positively adjacent to a rule in G, and every rule in both R
+                        and G is negatively adjacent to a rule in P.
+                    </li>
+                    <li>
+                        For each position P adjacent to a given position C, C is considered to
+                        have a wall to P if and only if P has a wall to C.
+                    </li>
+                    <li>
+                        For each Perpendicular Maze module M on a bomb B, there is a square grid of side length four
+                        where the axes of the grid correspond to single unique dimensions D and E of the structure
+                        corresponding to B such that no module other than M has an axis that corresponds to D or E.
+                    </li>
+                    <li>
+                        A cell N in a grid in a positive direction along an axis A from a cell O corresponds to the cell
+                        positively adjacent to O along the dimension that orresponds to A. The edge between N and O is
+                        highlighted in white if and only if N has a wall to O.
+                    </li>
+                    <li>
+                        The cell where, for both axes, the corresponding rule is contained in the bomb's structure's
+                        current position is highlighted in red.
+                    </li>
+                </ul>
+            </div>
+            <div class="page-footer relative-footer">Page 1</div>
+        </div>
+        <div class="page page-bg-02">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Perpendicular Mazes</span>
+            </div>
+            <div class="page-content">
+                <ul>
+                    <li>
+                        Each directional button B belonging to an axis A on a Perpendicular Maze module M on a bomb X
+                        will change the position P of the structure of X to the position J adjacent to P along the
+                        dimension corresponding to A. This adjacency is positive if and only if B moves in a positive
+                        direction. If P has a wall to J, M will also strike.
+                    </li>
+                    <li>
+                        Each Perpendicular Maze module on a bomb B will solve when B's position is exactly the position
+                        G formed by taking the initial position P and transforming it two times for each dimension D
+                        such that the new P is adjacent to the old P along D, where every transformed P is positively
+                        adjacent to the old P.
+                    </li>
+                </ul>
+                <h4>Clarifications:</h4>
+                <ul>
+                    <li>
+                        An axis is a physical left/right or up/down direction on a display, while a dimension is an
+                        abstract part of a structure.
+                    </li>
+                    <li>
+                        For each axis A and corresponding dimension D, each subdivision of A corresponds to a rule of D
+                        such that if a cell C is one unit in a positive direction along A from a cell B, C's rule is
+                        positively adjacent to B's rule.
+                    </li>
+                    <li>
+                        Nothing except for a structure's current position, cells highlighted in red, and edges
+                        highlighted in white will ever change.
+                    </li>
+                </ul>
+            </div>
+            <div class="page-footer relative-footer">Page 2</div>
+        </div>
+    </div>
+</body>
+
+</html>

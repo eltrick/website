@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>The Octadestroyottoner — Keep Talking and Nobody Explodes Module</title>
+    <meta name="viewport" content="initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <script src="js/ktane-utils.js"></script>
+    <style>
+        .math {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+    <script>
+
+    </script>
+</head>
+
+<body class="body">
+    <div class="section header">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">The Octadestroyottoner</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Adventure Game.svg" class="diagram">
+                <h2>On the Subject of The Octadestroyottoner</h2>
+                <p class="flavour-text">FTEX</p>
+                <p>A password is required to be entered.</p>
+                <p>The password required to be entered is a 16 digit PIN, using only the numbers 0 and 1.</p>
+                <p>Due to the nature of it being a weak password, some measures are taken in order to preserve its
+                    security.</p>
+                <p>As a result of that, the password changes <strong>every ten seconds</strong>.</p>
+                <p>The module is designed strictly to block unauthorized access, to make sure it is
+                    <strong>never</strong> bypassed.
+                </p>
+                <h3>Preface</h3>
+                <p>This module contains a hypercube display/input, a timer display, and a split button.</p>
+                <p>The hypercube display shows the current input (if any), or otherwise the current number.</p>
+                <p>The timer display shows the elapsed time of the module, divided by ten for convenience.</p>
+
+                <p>The split button clears any input if input has been made, or splits or unsplits the display
+                    otherwise. This means that the displays will no longer change change. NOTE: This will
+                    <strong>NOT</strong> stop the actual elapsed time.
+                </p>
+                <h3>Setion I: Pre-Modifications</h3>
+                <p>The raw value is calculated with the formula below:</p>
+                <p style="text-align: center;"><strong>R<sub>v</sub> = | 2<sup>16</sup>encsin(a*⌊t+t<sub>s</sub>⌋/b) +
+                        2<sup>8</sup>encsin(c*⌊t+t<sub>s</sub>⌋/d) |</strong></p>
+                <p>Where:</p>
+                <p><strong>|x|</strong> is the absolute value of x<br />
+                    <strong>encsin(x)</strong> is the enrypted sine of x (<span class="appendix-reference">See appendix
+                        ENCSIN for details</span>)<br />
+                    <strong>⌊x⌋</strong> is the floor of x<br />
+                    <strong>t</strong> is the displayed time<br />
+                    <strong>t<sub>s</sub></strong> is a constant integer between 0 and 1000<br />
+                    <strong>a</strong> and <strong>c</strong> are constant integers between 7 and 15<br />
+                    <strong>b</strong> and <strong>d</strong> are constant integers between 50 and 100<br />
+                </p>
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+        </div>
+    </div>
+    <div class="section header">
+        <div class="page page-bg-06">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">The Octadestroyottoner</span>
+            </div>
+            <div class="page-content">
+                <h2>Appendix ENCSIN: Encsin reference</h2>
+                <p>The standard trigonometric sine function can be defined as follows:</p>
+                <img class="math" src="img/The Octadestroyottoner/Sin.png" />
+                <p>The encrypted sine function is defined as follows:</p>
+                <img class="math" src="img/The Octadestroyottoner/Encsin.png" />
+                <p>Where:<br />
+                    <strong>a</strong> is the smallest integer where <strong>|s(x,a)|</strong> is less than the reciprocal of the number of battery holders,<br />
+                    <strong>b</strong> is the smallest integer where <strong>|s(x,b)|</strong> is less than the reciprocal of the number of batteries plus unlit indicators, and<br />
+                    <strong>c</strong> is the smallest integer where <strong>|s(x,c)|</strong> is less than the reciprocal of the number of batteries plus indicators plus ports.
+                </p>
+                <p>For the purposes of this module, any term less whose absolute value is less than <strong>1/2<sup>16</sup>=1/65536</strong> should be discarded.</p>
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+        </div>
+    </div>
+</body>
+
+</html>

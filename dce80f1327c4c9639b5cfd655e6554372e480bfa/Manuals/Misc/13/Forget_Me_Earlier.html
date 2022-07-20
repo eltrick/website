@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Forget Me Earlier — Keep Talking and Nobody Explodes Module</title>
+    <meta name="viewport" content="initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <script src="js/ktane-utils.js"></script>
+    <style>
+        .r {
+            background-color: #F886;
+        }
+        .b {
+            background-color: #88F6;
+        }
+        .g {
+            background-color: #8886;
+        }
+        .c {
+            writing-mode: vertical-rl;
+            text-orientation: sideways;
+            transform: rotate(180deg);
+        }
+        .w {
+            writing-mode: vertical-rl;
+            text-orientation: sideways;
+        }
+
+        .color-table col {
+            width: 1cm;
+        }
+
+        .color-table td, .color-table th {
+            text-align: center;
+            padding: 0;
+        }
+
+        .rules li {
+            font-size: 9pt;
+        }
+    </style>
+</head>
+<body>
+    <div id="ManualContent">
+        <div class="section">
+            <div class="page page-bg-01">
+                <div class="page-header">
+                    <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                    <span class="page-header-section-title">Forget Me Earlier</span>
+                </div>
+                <div class="page-content">
+                    <img src="img/Component/Forget Me Earlier.svg" class="diagram">
+                    <h2>On the Subject of Forget Me Earlier</h2>
+                    <p class="flavour-text">Blaze your own trail.</p>
+                    <p>This module has two internal queues. The <strong>Module Queue</strong> holds the names of the most recently solved modules, and the <strong>Input Queue</strong> holds the most recent inputs to Forget Me Earlier.</p>
+                    <p>When both queues hold at least one item, the next item in each is evaluated and removed. If they do not match according to the rules below, you will receive a strike, however both items will still be removed.</p>
+                    <p>In the table below, use the count of the contents of the queues in the top row to get the number of rules that must be followed on the next page to convert a module name into the correct input. Note that this is calculated upon solving a module, before the module is added to the queue.</p>
+                    <p>As an example, if you input 2 digits at the start of the bomb, then the first solved module will use 2 rules, the second 3 rules, the third 4 rules, the fourth 5 rules, and the fifth 6 rules.</p>
+                    <p>Always apply rules starting from 1. Always apply rules top to bottom. Always end by applying the rule corresponding to the number obtained from the table.</p>
+                    <p>Once every non-ignored module has been solved, and the <strong>Module Queue</strong> is empty, this module will solve.</p>
+                    <table class="color-table">
+                        <colgroup><col /><col /><col /><col /><col /><col /><col /><col /><col /><col /><col /><col /><col /><col /><col /><col /><col /></colgroup>
+                        <tr>
+                            <th class="r c" rowspan="2" style="padding: .2cm;">Module Queue</th>
+                            <th class="r">7+</th>
+                            <th class="r">6</th>
+                            <th class="r">5</th>
+                            <th class="r">4</th>
+                            <th class="r">3</th>
+                            <th class="r">2</th>
+                            <th class="r">1</th>
+                            <th class="g">0</th>
+                            <th class="b">1</th>
+                            <th class="b">2</th>
+                            <th class="b">3</th>
+                            <th class="b">4</th>
+                            <th class="b">5</th>
+                            <th class="b">6</th>
+                            <th class="b">7+</th>
+                            <th class="b w" rowspan="2" style="padding: .2cm;">Input Queue</th>
+                        </tr>
+                        <tr>
+                            <td class="r">28</td>
+                            <td class="r">24</td>
+                            <td class="r">18</td>
+                            <td class="r">13</td>
+                            <td class="r">9</td>
+                            <td class="r">6</td>
+                            <td class="r">5</td>
+                            <td class="g">4</td>
+                            <td class="b">3</td>
+                            <td class="b">2</td>
+                            <td class="b">1</td>
+                            <td class="b">1</td>
+                            <td class="b">1</td>
+                            <td class="b">1</td>
+                            <td class="b">1</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="page-footer relative-footer">Page 1 of 2</div>
+            </div>
+            <div class="page page-bg-02">
+                <div class="page-header">
+                    <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                    <span class="page-header-section-title">Forget Me Earlier</span>
+                </div>
+                <div class="page-content">
+                    <ol class="rules">
+                        <li>Take the total number of previously entered digits and add one. Call this number n. Take the name of the module and remove any characters that are not a part of the English alphabet. If there are no characters left, use 0 and skip the rest of this rule. Take the nth character of the modified name, where going past the end is the same as going back to the beginning. Convert this letter to a number, where A is 1, B is 2, etc. Take the highest digit in that number.</li>
+                        <li>Take 9 minus the number.</li>
+                        <li>Multiply the number by the number of non-space characters in the module's name. Then take the digital root** of the number.</li>
+                        <li>Multiply the number by 7. Then modulo* the number by ten.</li>
+                        <li>Add the number of batteries, then subtract the number of battery holders. Then, take the digital root** of the number.</li>
+                        <li>Add the digital root** of the current year to the number, then modulo* it by 10.</li>
+                        <li>If the number is even, divide it by 2. Otherwise, multiply it by 3 then add 1.</li>
+                        <li>Repeat rule 7 twice. Modulo* the number by 10.</li>
+                        <li>If the bomb's voltage is known, skip the next three rules but still count them as having been applied. Otherwise, do nothing.</li>
+                        <li>If the <strong>Module Queue</strong> has only this module, subtract 3 from the number, then modulo* it by 10. Otherwise, do nothing.</li>
+                        <li>If the <strong>Input Queue</strong> is empty, take 9 minus the number. Otherwise, do nothing.</li>
+                        <li>Take the total number of items in the <strong>Module Queue</strong> and find the largest prime*** number less than or equal to that number. Add the prime to the number, and modulo by 10.</li>
+                        <li>Apply the rule equal to the number plus 2. (If the rule is 7, Modulo* the number by 10.)</li>
+                        <li>If the bomb has any Two-Factor displays, add each of their most significant digits to the number. Otherwise, add the seconds digit of the timer displayed when the digit is input. In either case, modulo* the number by 10.</li>
+                        <li>Divide the number by 7, then take the hundredths digit.</li>
+                        <li>Replace the number with the nth digit of 957346801, where n is the number. If n is 0 use 2.</li>
+                        <li>Add the first English letter in the Module's name to the number, once converted to a letter. Modulo* the number by 10.</li>
+                        <li>Take the logarithm of the sum of the serial number digits, using the number as the base. Take the thousandths digit.</li>
+                        <li>Concatenate the number with every digit in the serial number. Take the sum of every exponent in the prime facorization of this number.</li>
+                        <li>Take the digital root** of the number factorial.</li>
+                        <li>Take the digital root** of 2 raised to the power of the number.</li>
+                        <li>Add to the number the most recent previously input digit at the time of inputting the new digit. Then, modulo* the number by 10.</li>
+                        <li>Take the square root of the number cubed, then drop all decimals. Take that modulo* 10.</li>
+                        <li>Apply rule 1, except instead of using one letter, use every letter. Add all of them together, then add that to the number. Modulo* the number by 10.</li>
+                        <li>Take 9 minus the number.</li>
+                        <li>Apply the rule equal to the number plus 10, then the two next rules in order.</li>
+                        <li>Take the sum of the tenths digit and the thousandths digit of the sine of the number in degrees. Modulo* it by 10.</li>
+                        <li>Apply rules 2-27 in order again.</li>
+                    </ol>
+                    <p>The digit you have obtained after following the correct number of rules is the same digit that should be entered for that module name.</p>
+
+                    <p style="font-size: 8pt; text-decoration: underline;">*To modulo by 10, add or subtract 10 from the number until it is greater than or equal to 0 and less than 10.<br />
+                        **To take the digital root of a number, take the sum of all of its individual digits. Then, if the number is more than one digit long, repeat the process.<br />
+                        ***For the purposes of this module, prime numbers include 0 but not 1. Any other number is prime if and only if it is only evenly divisible (that is, divisible with a remainder of 0) by itself and 1.
+                    </p>
+                </div>
+                <div class="page-footer relative-footer">Page 2 of 2</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
