@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Re: Memory — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <script src='js/KLSeed.js'></script>
+    <script>
+        function setRules(seed)
+        {
+            setDefaultRules(seed);
+            if((seed % 2) === 0)
+            {
+                return;
+            }
+            if((seed & 2) === 2)
+            {
+            document.getElementById("top-row").innerHTML = "<path id='gest-n' transform='translate(000, 0)' d='M30 60h30v10v-20v10s10 0 10 10v20s0 10-10 10v10v-20v10h-30' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/><path id='gest-w' transform='translate(100, 0)' d='M30 60l30 30s10 10 10 0v-20s0 -10 -10 0l-30 30' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/><path id='gest-s' transform='translate(200, 0)' d='M30 60v25h10h-20h10v5s0 10 10 0l30-30' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/><path id='gest-e' transform='translate(300, 0)' d='M30 60h10v-10v20v-10h15v10v-20v10h5s10 0 10 10v5h10h-20h10v25' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/>";
+            document.getElementById("row-1-b").setAttribute('fill', '#f002');
+            }
+            if((seed & 4) === 4)
+            {
+                document.getElementById('Number').innerHTML = "4";
+                document.getElementById('Number').classList.add("seeded");
+                document.getElementById('Number').style = "border: 2px solid black; padding: 0.2em;";
+            }
+            if((seed & 8) === 8)
+            {
+                document.getElementById("bottom-row").innerHTML = "<path id='gest-nw' transform='translate(0, 100)' d='M30 60h10v-10v20v-10h20v-10v20v-10s10 0 10 10v20s0 10 -10 10v10v-20v10h-20v10v-20v10h-10' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/><path id='gest-sw' transform='translate(100, 100)' d='M30 60l30 30s10 10 0 10h-5v10v-20v10h-10v10v-20v10h-5s-10 0 0-10l30-30' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/><path id='gest-ne' transform='translate(200, 100)' d='M30 60h25v10v-20v10h5s10 0 0 10l-20 20s-10 10 0 10h5v10v-20v10h25' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/><path id='gest-se' transform='translate(300, 100)' d='M30 60l40 40' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/>";
+                document.getElementById("row-2-b").setAttribute('fill', '#f002');
+            }
+        }
+
+        function setDefaultRules(seed)
+        {
+            document.getElementById('Number').innerHTML = "2";
+            document.getElementById('Number').classList.remove("seeded");
+            document.getElementById('Number').style = "";
+            document.getElementById("top-row").innerHTML = "<path id='gest-n' transform='translate(000, 0)' d='M30 60h30s10 0 10 10v20s0 10-10 10h-30' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/><path id='gest-w' transform='translate(100, 0)' d='M30 60h30s10 0 10 10v30' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/><path id='gest-s' transform='translate(200, 0)' d='M30 60v30s0 10 10 10h20v10v-20v10h10' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/><path id='gest-e' transform='translate(300, 0)' d='M30 60h10v-10v20v-10h20s10 0 10 10v30' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/>";
+            document.getElementById("row-1-b").setAttribute('fill', '#f000');
+            document.getElementById("bottom-row").innerHTML = "<path id='gest-nw' transform='translate(0, 100)' d='M30 60h10v-10v20v-10h20v-10v20v-10h10' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/><path id='gest-sw' transform='translate(100, 100)' d='M30 60h30s10 0 0 10l-30 30' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/><path id='gest-ne' transform='translate(200, 100)' d='M30 60h30s10 0 0 10l-20 20s-10 10 0 10h30' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/><path id='gest-se' transform='translate(300, 100)' d='M30 60l30 30s10 10 10 0v-20h10h-20h10v-10' stroke='#000' marker-end='url(#a)' marker-start='url(#b)' fill='#fff0'/>";
+            document.getElementById("row-2-b").setAttribute('fill', '#f000');
+        }
+    </script>
+    <style>
+        ul {
+            padding-left: 1em;
+        }
+
+        li {
+            margin: .8em 0;
+        }
+
+        .ruleseed-active .seeded {
+            background-color: rgb(255,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-03">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Re: Memory</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/ReMemory.svg" class="diagram">
+                <h2>On the Subject of Re: Memory</h2>
+                <p class="flavour-text">You spin me right 'round, baby right 'round...</p>
+                <ul>
+                    <li>Each Re: Memory module has a dial pointing in one of eight directions and a ring with a green indicator. Press and hold the dial at specific times over <span id="Number" style="padding: 0.2em;">2</span> stages to disarm the module.</li>
+                    <li>At the beginning of each stage, remember the position of the green indicator.</li>
+                    <li>Then, look at the position of the dial. Consider that space to be <strong>Relative North</strong>.</li>
+                    <li>In the order you remembered them, take the green indicators and convert their original positions to be relative to your current <strong>Relative North</strong>. These are your <strong>Relative Positions</strong>.</li>
+                    <li>Take your <strong>Relative Positions</strong> and find their symbols in the table below. If <strong>Relative North</strong> is N, S, E, or W, follow the symbol in reverse.</li>
+                </ul>
+                <svg style="width: 50%;" xmlns="http://www.w3.org/2000/svg" viewBox='-2 -2 404 282' font-size="28" font-family="Special Elite" text-anchor="middle">
+                    <defs>
+                        <marker id="b" refX="0" refY="0" orient="auto" overflow="visible">
+                            <path d="M3.92 0c0 2.208-1.792 4-4 4s-4-1.792-4-4 1.792-4 4-4 4 1.792 4 4z" fill-rule="evenodd" stroke="#000" stroke-width=".8pt"/>
+                        </marker>
+                        <marker id="a" refX="0" refY="0" orient="auto" overflow="visible">
+                            <path d="M-5.69044658-4.43710872L6.32801845-.01761458l-12.01846569 4.41949316c1.92004824-2.60926699 1.90898488-6.17919709 6.6e-7-8.8389873z" fill-rule="evenodd" stroke-width=".6875" stroke-linejoin="round" stroke="#000"/>
+                        </marker>
+                    </defs>
+                    <!-- frame -->
+                    <path id='row-1-b' fill="none" stroke="#000" stroke-width="2" d="M0 40h400v80H0zm100 0v80m100-80v80m100-80v80" />
+                    <path id='row-2-b' fill="none" stroke="#000" stroke-width="2" d="M0 140h400v80H0zm100 0v80m100-80v80m100-80v80" />
+                    
+                    <g id="top-row">
+                        <path id='gest-n' transform='translate(000, 0)' d="M30 60h30s10 0 10 10v20s0 10-10 10h-30" stroke="#000" marker-end="url(#a)" marker-start="url(#b)" fill="#fff0"/>
+                        <path id='gest-w' transform='translate(100, 0)' d="M30 60h30s10 0 10 10v30" stroke="#000" marker-end="url(#a)" marker-start="url(#b)" fill="#fff0"/>
+                        <path id='gest-s' transform='translate(200, 0)' d="M30 60v30s0 10 10 10h20v10v-20v10h10" stroke="#000" marker-end="url(#a)" marker-start="url(#b)" fill="#fff0"/>
+                        <path id='gest-e' transform='translate(300, 0)' d="M30 60h10v-10v20v-10h20s10 0 10 10v30" stroke="#000" marker-end="url(#a)" marker-start="url(#b)" fill="#fff0"/>
+                    </g>
+                    <g id="bottom-row">
+                        <path id='gest-nw' transform='translate(0, 100)' d="M30 60h10v-10v20v-10h20v-10v20v-10h10" stroke="#000" marker-end="url(#a)" marker-start="url(#b)" fill="#fff0"/>
+                        <path id='gest-sw' transform='translate(100, 100)' d="M30 60h30s10 0 0 10l-30 30" stroke="#000" marker-end="url(#a)" marker-start="url(#b)" fill="#fff0"/>
+                        <path id='gest-ne' transform='translate(200, 100)' d="M30 60h30s10 0 0 10l-20 20s-10 10 0 10h30" stroke="#000" marker-end="url(#a)" marker-start="url(#b)" fill="#fff0"/>
+                        <path id='gest-se' transform='translate(300, 100)' d="M30 60l30 30s10 10 10 0v-20h10h-20h10v-10" stroke="#000" marker-end="url(#a)" marker-start="url(#b)" fill="#fff0"/>
+                    </g>
+                    <path transform='translate(000, 0)' d="M10 80h80m0 40v-80m-40 80v-80M10 40l0 80" stroke="#505050"/>
+                    <path transform='translate(100, 0)' d="M10 80h80m0 40v-80m-40 80v-80M10 40l0 80" stroke="#505050"/>
+                    <path transform='translate(200, 0)' d="M10 80h80m0 40v-80m-40 80v-80M10 40l0 80" stroke="#505050"/>
+                    <path transform='translate(300, 0)' d="M10 80h80m0 40v-80m-40 80v-80M10 40l0 80" stroke="#505050"/>
+                    <path transform='translate(0, 100)' d="M10 80h80m0 40v-80m-40 80v-80M10 40l0 80" stroke="#505050"/>
+                    <path transform='translate(100, 100)' d="M10 80h80m0 40v-80m-40 80v-80M10 40l0 80" stroke="#505050"/>
+                    <path transform='translate(200, 100)' d="M10 80h80m0 40v-80m-40 80v-80M10 40l0 80" stroke="#505050"/>
+                    <path transform='translate(300, 100)' d="M10 80h80m0 40v-80m-40 80v-80M10 40l0 80" stroke="#505050"/>
+
+                    <text x="50" y="30"><tspan x="50" y="30" fill="#000" stroke="none">N</tspan></text>
+                    <text x="250" y="30"><tspan x="250" y="30" fill="#000" stroke="none">S</tspan></text>
+                    <text x="150" y="30"><tspan x="150" y="30" fill="#000" stroke="none">W</tspan></text>
+                    <text x="350" y="30"><tspan x="350" y="30" fill="#000" stroke="none">E</tspan></text>
+                    <text x="50" y="250"><tspan x="50" y="250" fill="#000" stroke="none">NW</tspan></text>
+                    <text x="250" y="250"><tspan x="250" y="250" fill="#000" stroke="none">NE</tspan></text>
+                    <text x="150" y="250"><tspan x="150" y="250" fill="#000" stroke="none">SW</tspan></text>
+                    <text x="350" y="250"><tspan x="350" y="250" fill="#000" stroke="none">SE</tspan></text>
+                </svg>
+                <ul>
+                    <li>Start at the circle. Press and hold the dial.</li>
+                    <li>Whenever you cross a dash through the line, release and immediately re-press the dial.</li>
+                    <li>Whenever you cross one grid line at once, wait for the timer to tick once.</li>
+                    <li>Whenever you cross two grid lines at once, release the dial, wait for the timer to tick once, then re-press the dial.</li>
+                    <li>When you reach the arrow, release the dial.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

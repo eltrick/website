@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>KTANE Legacy — Keep Talking and Nobody Explodes Mod</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <script src='js/KLSeed.js'></script>
+    <script>
+        function setRules(seed)
+        {
+            document.getElementById('block').innerHTML = "<p style='padding: 2em;'>Congratulations! You did it correctly. This is what new portions of the manual will look like. You're now ready to begin playing. Head on over to the <a href='Diagonal%20Wires.html#1'>Diagonal Wires</a> manual and start your (second) first bomb.</p>";
+        }
+
+        function setDefaultRules(seed)
+        {
+            document.getElementById('block').innerHTML = "";
+        }
+    </script>
+    <style>
+        li {
+            margin: .8em 0;
+        }
+
+        .ruleseed-active .seedable {
+            background-color: rgb(255,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-03">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">KTANE Legacy</span>
+            </div>
+            <div class="page-content">
+                <h2>On the Subject of Playing a Legacy Mod</h2>
+                <p class="flavour-text">This won't be easy. But you'll get there, I promise.</p>
+                <p>Welcome to KTANE Legacy! In this mod pack you will find many things. However, before you can dive in, there are some things to understand.</p>
+                <ol>
+                    <li>Not everything is unlocked from the start. As you play the missions in this mod, you will gradually unlock more content.</li>
+                    <li>Getting the right manual is important. There are multiple versions of each manual, so always be sure you have the right one before beginning.</li>
+                    <li>Be patient! This will take a while. Find some time and enjoy yourself.</li>
+                </ol>
+                Now, for how to interact with the mod. You can find the missions in the same binder as they always have been in. However, it is important to understand that <em>not all of the missions will let you play them</em>. Your active missions (I.E. the ones you can play right now) are found on front face of the <strong>DataCube</strong>. This handy cube appears in the setup room and lets you know everything you need:
+                <ul>
+                    <li>The front face (the one you look at when you pick it up) shows the most recently unlocked missions.</li>
+                    <li>On the top is a list of newly unlocked modules.</li>
+                    <li>The bottom, which is visible when the Cube is set down, will tell you everything that's changed after you complete (or fail) a mission.</li>
+                    <li>The back side of the cube can cycle between all of your unlocked modules. Beneath the name is an important number: that module's <strong>cookie</strong>. Every manual's URL has a <code>#1</code> at the end of it. Be sure to replace the <code>1</code> with the cookie to get the right version of the manual. Try it with this manual. Put anything other than a <code>1</code> and it will work.</li>
+                </ul>
+                <div class="seedable" id="block" style="border: 2px solid black; width: 100%; height: 10em; display: table;"></div>
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+        </div>
+    </div>
+</body>
+</html>

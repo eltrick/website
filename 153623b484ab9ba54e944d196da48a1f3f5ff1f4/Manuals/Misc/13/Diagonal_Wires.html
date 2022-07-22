@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Diagonal Wires — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <script src='js/KLSeed.js'></script>
+    <script>
+        function setRules(seed)
+        {
+            document.getElementById('block-1').innerHTML = "If there is a green wire, always cut it second, <strong>ignoring all other rules</strong>.<br />Additionally, when this is the case, all other rules must be inverted.<br />(I.E. always becomes never and never becomes always.)<br />You may break the other rules, but only if you have to.";
+        }
+
+        function setDefaultRules(seed)
+        {
+            document.getElementById('block-1').innerHTML = "There's nothing here...<br/><br/>yet.";
+        }
+    </script>
+    <style>
+        ul {
+            padding-left: 1em;
+        }
+
+        li {
+            margin: .8em 0;
+        }
+
+        table {
+            border: none;
+        }
+
+        table.grid {
+            margin: 3em auto 0;
+            font-size: 14pt;
+        }
+
+            table.grid col {
+                width: 1.2cm;
+            }
+
+            table.grid td {
+                text-align: center;
+            }
+
+            table.grid tr {
+                height: 1.2cm;
+            }
+
+        .ruleseed-active .seedable {
+            background-color: rgb(255,0,0,0.1);
+        }
+
+        span.footnote-marker {
+            vertical-align: super;
+            font-size: 70%;
+        }
+        p.footnote {
+            font-size: 70%;
+        }
+        div.footnotes {
+            position: relative;
+            margin-top: 2em;
+            padding-top: 1em;
+        }
+        div.footnotes:before {
+            border-top: 1px solid black;
+            left: 0;
+            top: 0;
+            position: absolute;
+            width: 50mm;
+            content: '';
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-03">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Diagonal Wires</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Diagonal Wires.svg" class="diagram">
+                <h2>On the Subject of Diagonal Wires</h2>
+                <p class="flavour-text">Wires, but mildly sideways.</p>
+                <ul>
+                    <li>Each Diagonal Wires module has three wires, oriented diagonally. To solve the module, cut the wires in the correct order.</li>
+                    <li>Always cut red wires last.</li>
+                    <li>Never cut a wire that is further left than an uncut wire of the same color.</li>
+                    <li>Always cut white wires first.</li>
+                    <li>Never cut blue wires before yellow wires.</li>
+                </ul>
+                <br />
+                <div style="border: 2px solid black; width: 100%; height: 10em; display: table;"><div class="seedable" id="block-1" style="vertical-align: middle; text-align:center; display: table-cell">There's nothing here...<br/><br/>yet.</div></div>
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+        </div>
+    </div>
+</body>
+</html>

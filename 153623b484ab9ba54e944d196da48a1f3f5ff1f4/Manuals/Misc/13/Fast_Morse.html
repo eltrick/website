@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Fast Morse — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <script src='js/KLSeed.js'></script>
+    <script>
+        function setRules(seed)
+        {
+            setDefaultRules(seed);
+            if((seed % 2) === 0)
+            {
+                return;
+            }
+            if((seed & 2) === 2)
+            {
+                document.getElementById('block').innerHTML = "<div class='centered'>However, if any indicators contain your letter, <strong>do not press anything.</strong></div>";
+                document.getElementById('block').classList.add("seeded");
+            }
+            if((seed & 4) === 4)
+            {
+                document.getElementById('block-2').innerHTML = "<div class='centered'>Morse code letters are sent <em>backwards</em> when the bomb's timer displays an <strong>odd number of minutes</strong>.</div>";
+                document.getElementById('block-2').classList.add("seeded");
+            }
+        }
+
+        function setDefaultRules(seed)
+        {
+            document.getElementById('block').innerHTML = "";
+            document.getElementById('block-2').innerHTML = "";
+            document.getElementById('block').classList.remove("seeded");
+            document.getElementById('block-2').classList.remove("seeded");
+        }
+    </script>
+    <style>
+        ul {
+            padding-left: 1em;
+        }
+
+        li {
+            margin: .8em 0;
+        }
+
+        table {
+            border: none;
+        }
+
+        table.grid {
+            margin: 3em auto 0;
+            font-size: 14pt;
+        }
+
+            table.grid col {
+                width: 1.2cm;
+            }
+
+            table.grid td {
+                text-align: center;
+            }
+
+            table.grid tr {
+                height: 1.2cm;
+            }
+
+        .ruleseed-active .seeded {
+            background-color: rgb(255,0,0,0.1);
+        }
+
+        span.footnote-marker {
+            vertical-align: super;
+            font-size: 70%;
+        }
+        p.footnote {
+            font-size: 70%;
+        }
+        div.footnotes {
+            position: relative;
+            margin-top: 2em;
+            padding-top: 1em;
+        }
+        div.footnotes:before {
+            border-top: 1px solid black;
+            left: 0;
+            top: 0;
+            position: absolute;
+            width: 50mm;
+            content: '';
+        }
+        
+        #codeTable {
+            border: 1px solid;
+            max-width: 24em;
+            padding: 5px;
+        }
+        #codeTable ul {
+            font-size: smaller;
+        }
+        
+        .borderless {
+            border: none;
+            padding: 0em;
+        }
+        .borderless tr {
+            border: none;
+            padding: 0em;
+        }
+        .borderless tr td {
+            border: none;
+            padding: 0em;
+        }
+        .centered {
+            display: table-cell;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-03">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Fast Morse</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Fast Morse.svg" class="diagram">
+                <h2>On the Subject of Fast Morse</h2>
+                <p class="flavour-text">Ack! It's beeping at me!</p>
+                <ul>
+                    <li>Each Fast Morse needy module has a light and four colored buttons. When it activates, it will play a tone and flash its light in Morse code. Identify the letter being sent, and sort it into its correct color using the table below.</li>
+                </ul>
+                <div id="block" style="border: 2px solid black; width: 100%; height: 3em; display: table; text-align: center;"></div>
+                <br />
+                <table>
+                    <tr>
+                        <th>Color:</th>
+                        <td>Purple</td>
+                        <td>Orange</td>
+                        <td>Green</td>
+                        <td>Black</td>
+                    </tr>
+                    <tr>
+                        <th>Letters:</th>
+                        <td>AEIOUYX</td>
+                        <td>QWRTPZ</td>
+                        <td>SDFGHJC</td>
+                        <td>KLMNBV</td>
+                    </tr>
+                </table>
+                <br />
+                <table class="borderless">
+                    <tr>
+                        <td>
+                            <figure id='codeTable'>
+                                <h3>How to interpret</h3>
+                                <ul>
+                                    <li>A short flash represents a dot.</li>
+                                    <li>A long flash represents a dash.</li>
+                                    <li>There is a very long gap between letters.</li>
+                                </ul>
+                                <img src='img/Fast%20Morse/morse-signals.svg'/>
+                            </figure>
+                        </td>
+                        <td style="width: 5em;"></td>
+                        <td>
+                            <div id="block-2" style="border: 2px solid black; width: 15em; height: 8em; display: table; text-align: center; border-collapse: initial;"></div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

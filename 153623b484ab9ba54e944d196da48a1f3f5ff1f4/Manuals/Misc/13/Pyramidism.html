@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Pyramidism — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <script src='js/KLSeed.js'></script>
+    <script>
+        function setRules(seed)
+        {
+            document.getElementById('block-1').innerHTML = "<ul><li>Additionally, the pyramid has been rotated.</li><li>For each color on the outside of the pyramid, look at its rotation value.</li><li>Turn your cube presses in that direction.</li></ul>";
+            document.getElementById('Row-3').innerHTML = "<th>Rotation:</th><td>CW</td><td>CCW</td><td>NONE</td><td>NONE</td><td>CW</td><td>CCW</td><td>CW</td>";
+            document.getElementById('Col-8-1').innerHTML = "Orange";
+            document.getElementById('Col-8-2').innerHTML = "Middle";
+        }
+
+        function setDefaultRules(seed)
+        {
+            document.getElementById('block-1').innerHTML = "";
+            document.getElementById('Col-8-1').innerHTML = "";
+            document.getElementById('Col-8-2').innerHTML = "";
+            document.getElementById('Row-3').innerHTML = "<td colspan='8' height='20em'></td>";
+        }
+    </script>
+    <style>
+        ul {
+            padding-left: 1em;
+        }
+
+        li {
+            margin: .8em 0;
+        }
+
+        table {
+            border: none;
+        }
+
+        table.grid {
+            margin: 3em auto 0;
+            font-size: 14pt;
+        }
+
+            table.grid col {
+                width: 1.2cm;
+            }
+
+            table.grid td {
+                text-align: center;
+            }
+
+            table.grid tr {
+                height: 1.2cm;
+            }
+
+        .ruleseed-active .seedable {
+            background-color: rgb(255,0,0,0.1);
+        }
+
+        span.footnote-marker {
+            vertical-align: super;
+            font-size: 70%;
+        }
+        p.footnote {
+            font-size: 70%;
+        }
+        div.footnotes {
+            position: relative;
+            margin-top: 2em;
+            padding-top: 1em;
+        }
+        div.footnotes:before {
+            border-top: 1px solid black;
+            left: 0;
+            top: 0;
+            position: absolute;
+            width: 50mm;
+            content: '';
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-03">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Pyramidism</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Pyramidism.svg" class="diagram">
+                <h2>On the Subject of Pyramidism</h2>
+                <p class="flavour-text">The cubes. What do they mean?</p>
+                <ul>
+                    <li>Each Pyramidism module has four cubes, partially cut, arranged in a pyramid. Press the cubes in the correct order to solve the module.</li>
+                </ul>
+                <div style="border: 2px solid black; width: 100%; height: 10em; display: table;"><div class="seedable" id="block-1" style="vertical-align: top; text-align:left; display: table-cell"></div></div>
+                <ul>
+                    <li>Always press the middle cube first.</li>
+                    <li>Look at the next cube clockwise. (If you pressed the middle cube, stay in the middle.)</li>
+                    <li>Take its color in the table below. Press the cube in the indicated position.</li>
+                    <li>Repeat the above two steps until the module solves.</li>
+                </ul>
+                <table>
+                    <tr>
+                        <th>Cube Color:</th>
+                        <td>Red</td>
+                        <td>Green</td>
+                        <td>Blue</td>
+                        <td>White</td>
+                        <td>Black</td>
+                        <td>Yellow</td>
+                        <td class="seedable" id='Col-8-1' style='width: 4em;'></td>
+                    </tr>
+                    <tr>
+                        <th>Position to press:</th>
+                        <td>Left</td>
+                        <td>Top</td>
+                        <td>Right</td>
+                        <td>Top</td>
+                        <td>Left</td>
+                        <td>Right</td>
+                        <td class="seedable" id='Col-8-2'></td>
+                    </tr>
+                    <tr class="seedable"  id="Row-3">
+                        <td colspan='7' height='20em'></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+        </div>
+    </div>
+</body>
+</html>
