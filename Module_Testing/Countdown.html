@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Chaotic Countdown Solver — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <style>
+        table {
+            margin: 1em auto;
+            border: 0px;
+            text-align: center;
+        }
+        td {
+            border: 0px;
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Chaotic Countdown Solver</span>
+            </div>
+            <div class="page-content">
+                <form onsubmit="ui_solve_numbers(); return false">
+                    <table>
+                        <tr>
+                            <td><input type="text" id="num1" placeholder="Number"></td>
+                            <td><input type="text" id="num2" placeholder="Number"></td>
+                            <td><input type="text" id="num3" placeholder="Number"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" id="num4" placeholder="Number"></td>
+                            <td><input type="text" id="num5" placeholder="Number"></td>
+                            <td><input type="text" id="num6" placeholder="Number"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3"><input type="text" id="num7" placeholder="Number"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3"><input type="text" id="target" placeholder="Target"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3">
+                                <button type="submit">Solve</button>
+                                <button onclick="ui_solve_trickshot(); return false">Trickshot</button>
+                            </td>
+                        </tr>
+                    </table>
+                </form>
+                <hr>
+                <textarea rows="20" cols="50" id="numbers-answer"></textarea>
+        
+                <script src="js/cntdn.js"></script>
+                <script src="js/ui.js"></script>
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+        </div>
+    </div>
+</body>
+</html>
