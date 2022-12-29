@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Colour Shuffle — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <style>
+        table {
+            margin: 1em auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Colour Shuffle</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Colour Shuffle.svg" class="diagram">
+                <h2>On the Subject of Colour Shuffle</h2>
+                <p class="flavour-text"></p>
+
+                <p>The module shows 12 icosahedra, coloured with one of the ternary colours below. This is a result of two internal binary colours blending.</p>
+                <p>Pressing the background will offset each internal colours' positions with respect to the function 'ax+b', where 'a' and 'b' are unknown multipliers and offsets, and 'x' being the position being taken into account. The positions on the module are cyclic. The sequences themselves are numbered starting from 0.</p>
+                <p>The goal of this module is to determine the two internal colour sequences, and the functions that they correspond to. After doing this, press the vertex you considered to be 0 to transition the module into submission mode. The module calculates its answer based on the vertex you pressed.</p>
+                <p>There are three stages in submission mode. In each stage, the vertex that was pressed to transition the module into submission will be coloured in a binary colour, where every other vertex will be gray. Count the number of occurences of this colour in each internal sequence, and apply the function corresponding to the sequence. Then, take the sum of these results, and modulo 12. Press the vertex corresponding to that number, with 0 being the binary-coloured vertex. Advance through all three stages to disarm this module.</p>
+                <p>If an incorrect vertex is pressed, the module will strike and put the user back into the colour sequences shown before they transitioned, and any progress made within submission will be reset.</p>
+                <img src="./img/Colour Shuffle/Color Chart Embellished.svg" width="650px">
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+        </div>
+    </div>
+</body>
+</html>
