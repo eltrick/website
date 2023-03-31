@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>RNG Crystal — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <script src="js/jquery.3.1.1.min.js"></script>
+    <style>
+        table {
+            margin: 1em auto;
+        }
+
+        .invertible {
+            filter: contrast(75%) invert(100%);
+        }
+    </style>
+    <script>
+        const JSON_URL = "https://ktane.timwi.de/json/raw";
+
+        function fetchManual() {
+            return fetch(JSON_URL)
+            .then((v) => v.json())
+            .then((json) => {
+                const allMods = json.KtaneModules.filter(
+                    (module) => module.Name
+                );
+                const mod = allMods[Math.floor(Math.random() * allMods.length)];
+                const name = mod.Name;
+
+                const sheets = mod.Sheets;
+                const aSheet = sheets[Math.floor(Math.random() * sheets.length)].split("|")
+
+                const link = name + aSheet[0] + "." + aSheet[1];
+                document.getElementById("balls").setAttribute("href", "https://ktane.timwi.de/" + aSheet[1].toUpperCase() + "/" + link);
+                document.getElementById("balls").innerHTML = "I'm feeling lucky";
+            })
+        }
+
+        fetchManual()
+    </script>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">RNG Crystal</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/RNG Crystal.svg" class="diagram">
+                <h2>On the Subject of the RNG Crystal</h2>
+                <p class="flavour-text"><a id="balls" href="./RNG Crystal.html"></a></p>
+                <p>On the module will be a button, which also acts as a loading bar, and a few pieces of text:</p>
+                <ul>
+                    <li>One on the top-most reading "圧倒的運っ•••".</li>
+                    <li>One under that reading "1".</li>
+                    <li>One to the right of the module reading "運否天賦".</li>
+                </ul>
+                <p>To start, hold the button until the loading bar is filled all the way, then release it. This will start a trial. A trial consists of at most 12 tosses, where every flip from the second is compared to the first.</p>
+                <p>While the tosses are undergoing, the module will show different styles and amounts of "ざわ･･･" depending on the number of successful tosses achieved:</p>
+                <ul>
+                    <li>0-1: small number of large ざわ.</li>
+                    <li>2-3: more large ざわ.</li>
+                    <li>4-6: small amounts of large and half-as-large ざわ.</li>
+                    <li>7-9: larger amounts of large and half-as-large ざわ.</li>
+                    <li>10-11: large amounts of large, half-as-large, and quarter-as-large ざわ in red.</li>
+                </ul>
+                <p><strong><i>If all 12 tosses matched the first, the module will read "神運". and a crystal will appear at the bottom-left of the module, where the status light would normally go. At this point, hold the button following the same procedure one last time to collect the crystal and disarm the module.</i></strong></p>
+                <p>Otherwise, the module will show one of other fortune texts. Try again, you might get lucky this time.</p>
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+        </div>
+    </div>
+</body>
+</html>
