@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Setting up Modded — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <style>
+        table {
+            margin: 1em auto;
+        }
+
+        .invertible {
+            filter: contrast(75%) invert(100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Setting up Modded</span>
+            </div>
+            <div class="page-content">
+                <h2>On the Subject of Setting up Modded</h2>
+                <h3>Part 1: Required Mods and Things</h3>
+                <p>You will need to subscribe to all of these things on the Steam Workshop.</p>
+                <ul>
+                    <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1669095833">Boss Module Manager</a></li>
+                    <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=838110334">Camera Zoom</a></li>
+                    <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2036735094">Colorblind Helper</a></li>
+                    <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1633427044">Dynamic Mission Generator</a></li>
+                    <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1307301431">Factory</a></li>
+                    <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1358839759">Log Viewer Hotkey</a></li>
+                    <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=801400247">Mod Selector</a></li>
+                    <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=806104225">Multiple Bombs</a></li>
+                    <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2007817583">Profile Revealer</a></li>
+                    <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1366808675">Mouse Unlocker</a></li>
+                    <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1366808675">Tweaks</a></li>
+                    <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2930718104">DeMiL Service</a> (only if you plan on playing missions)</li>
+                </ul>
+                <p>Note, after loading the game with Mouse Unlocker once, you will not need it anymore, so it is fine to unsubscribe from.</p>
+                <h3>Part 2: Enabling DBML, without experiencing pain in the process</h3>
+                <p>Firstly, subscribe to everything from <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2211820734">this collection</a>. Wait until everything is downloaded.</p>
+                <p>Then, press Windows+R, then paste in this path and press enter: <code>%appdata%\..\LocalLow\Steel Crate Games\Keep Talking and Nobody Explodes\</code>. If it doesn't exist, open the game locally once. To do this, open the folder where your game is installed, then run the .exe file.</p>
+                <p>Next, go to <a href="https://nicklatkovich.github.io/ktane-web-utils/mod-settings">this page</a>, and follow its instructions to generate a <code>modSettings.xml</code> file. Then, download that file to the folder opened previously.</p>
+                <p>Then, open your workshop folder.</p>
+                <p>Example path: <code>\Steam\steamapps\workshop\content\341800</code></p>
+                <p>Go to the game folder (the one containing the .exe), create a folder called <code>mods</code>. Then, find the folder of Tweaks, Mouse Unlocker, and Mod Selector (1366808675, 1366808675, and 801400247 respectively), and copy them into this folder.</p>
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 2</div>
+        </div>
+        <div class="page page-bg-02">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Setting up Modded</span>
+            </div>
+            <div class="page-content">
+                <p>Run the .exe, and wait until the game is fully loaded up, then everything should be loaded up correctly. Go to Mod Selector, and go to Mod Settings (with a black gear on green background), go to Tweaks, enable the following: Module Tweaks, Replace Obsolete Mods, Demand-based Mod Loading, then press whatever key pops up, probably F2. Tweaks will now confirm the state of <code>modSettings.xml</code>. Then, close the game, and delete the <code>mods</code> folder.</p>
+                <h3>Part 3: Using Dynamic Mission Generator</h3>
+                <p>First, create a profile. To do this, go to the Mod Selector, then Profiles, then Create New Profile. Name it whatever you want.</p>
+                <p>Then, go to <a href="https://github.com/red031000/ktane-DynamicMissionGenerator/blob/master/README.md">this page</a> for exhaustive instructions on how to use this.</p>
+            </div>
+            <div class="page-footer relative-footer">Page 2 of 2</div>
+        </div>
+    </div>
+</body>
+</html>
