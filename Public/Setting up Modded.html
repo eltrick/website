@@ -49,14 +49,12 @@
                     <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2930718104">DeMiL Service</a> (only if you plan on playing missions)</li>
                     <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2007817583">Profile Revealer</a></li>
                 </ul>
-                <p>Go to part 4 to make your mouse not be locked to the game window.</p>
+                <p>Go to the Logfile folder (explained in Part 2), and open <code>playerSettings.xml</code>, and find <code>LockMouseToWindow</code>, change its value from <code>true</code> to <code>false</code>.</p>
                 <h3>Part 2: Enabling DBML, without experiencing pain in the process</h3>
                 <p>Firstly, subscribe to everything from <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2211820734">this collection</a>. Wait until everything is downloaded.</p>
-                <p>Then, press Windows+R, then paste in this path and press enter: <code>%appdata%\..\LocalLow\Steel Crate Games\Keep Talking and Nobody Explodes\</code>. If it doesn't exist, open the game locally once. To do this, open the folder where your game is installed, then run the .exe file.</p>
+                <p>Then, open your computer's file explorer, then find the path to your Logfile folder (<a href="https://ktane.timwi.de/">Repo main page</a> &gt; More &gt; Logfile, pick the one for your installed Operating System). If it doesn't exist, open the game locally once. To do this, open the folder where your game is installed (<a href="https://ktane.timwi.de/">Repo main page</a> &gt; More &gt; Game), then run the .exe file.</p>
                 <p>Next, go to <a href="https://nicklatkovich.github.io/ktane-web-utils/mod-settings">this page</a>, and follow its instructions to generate a <code>modSettings.xml</code> file. Then, download that file to the folder opened previously.</p>
-                <p>Then, open your workshop folder.</p>
-                <p>Example path: <code>\Steam\steamapps\workshop\content\341800</code></p>
-                <p>Go to the game folder (the one containing the .exe), create a folder called <code>mods</code>. Then, find the folder of Tweaks, Mouse Unlocker, and Mod Selector (1366808675, 1366808675, and 801400247 respectively), and copy them into this folder.</p>
+                <p>Then, open your workshop folder. The path is the same as the Game folder path, but replace <code>common\Keep Talking and Nobody Explodes</code> with <code>workshop\content\341800</code></p>
             </div>
             <div class="page-footer relative-footer">Page 1 of 2</div>
         </div>
@@ -66,13 +64,11 @@
                 <span class="page-header-section-title">Setting up Modded</span>
             </div>
             <div class="page-content">
-                <p>Run the .exe, and wait until the game is fully loaded up, then everything should be loaded up correctly. Go to Mod Selector, and go to Mod Settings (with a black gear on green background), go to Tweaks, enable the following: Module Tweaks, Replace Obsolete Mods, Demand-based Mod Loading, then press whatever key pops up, probably F2. Tweaks will now confirm the state of <code>modSettings.xml</code>. Then, close the game, and delete the <code>mods</code> folder.</p>
+                <p>Go to the game folder (the one containing the .exe), create a folder called <code>mods</code>. Then, find the folder of Tweaks and Mod Selector in the workshop folder (1366808675, and 801400247 respectively), and copy them into this folder.</p>
+                <p>Run the .exe, and wait until the game is fully loaded up, then everything should be loaded up correctly. Go to Mod Selector, and go to Mod Settings (with a black gear on green background), go to Tweaks, enable the following: Module Tweaks, Replace Obsolete Mods, Demand-based Mod Loading, then follow the prompt that should pop up. Tweaks will now confirm the state of <code>modSettings.xml</code>. Then, close the game, and delete the <code>mods</code> folder.</p>
                 <h3>Part 3: Using Dynamic Mission Generator</h3>
                 <p>First, create a profile. To do this, go to the Mod Selector, then Profiles, then Create New Profile. Name it whatever you want.</p>
                 <p>Then, go to <a href="https://github.com/red031000/ktane-DynamicMissionGenerator/blob/master/README.md">this page</a> for exhaustive instructions on how to use this.</p>
-                <h3>Part 4: Mouse Unlocker, without actually subscribing to Mouse Unlocker</h3>
-                <p>Go to this folder, again: <code>%appdata%\..\LocalLow\Steel Crate Games\Keep Talking and Nobody Explodes\</code></p>
-                <p>Open <code>playerSettings.xml</code>, and find <code>LockMouseToWindow</code>, change its value from <code>true</code> to <code>false</code>.</p>
             </div>
             <div class="page-footer relative-footer">Page 2 of 2</div>
         </div>
