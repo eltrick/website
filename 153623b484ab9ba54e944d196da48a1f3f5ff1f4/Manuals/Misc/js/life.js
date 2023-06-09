@@ -1,5 +1,5 @@
-var rows = 8;
-var cols = 6;
+var rows = 5;
+var cols = 5;
 
 var playing = false;
 
