@@ -1,15 +1,18 @@
+var rnd = 0;
 var rows = 5;
 var cols = 5;
 
 var playing = false;
 
-var grid = new Array(rows);
-var nextGrid = new Array(rows);
+var grid;
+var nextGrid;
 
-var timer;
-var reproductionTime = 100;
+var iterations = 0;
+var iterationText;
 
 function initializeGrids() {
+    grid = new Array(rows);
+    nextGrid = new Array(rows);
     for (var i = 0; i < rows; i++) {
         grid[i] = new Array(cols);
         nextGrid[i] = new Array(cols);
@@ -17,6 +20,8 @@ function initializeGrids() {
 }
 
 function resetGrids() {
+    iterations = 0;
+    iterationText.innerHTML = "Iteration " + String(iterations);
     for (var i = 0; i < rows; i++) {
         for (var j = 0; j < cols; j++) {
             grid[i][j] = 0;
@@ -44,6 +49,13 @@ function initialize() {
 
 // Lay out the board
 function createTable() {
+    rnd = Math.floor(Math.random() * 3);
+    rows = [5, 8, 16][rnd];
+    cols = [5, 6, 16][rnd];
+    
+    iterationText = document.getElementById('iterationCount');
+    iterationText.innerHTML = "Iteration 0";
+    
     var gridContainer = document.getElementById('gridContainer');
     if (!gridContainer) {
         // Throw error
@@ -95,9 +107,9 @@ function createTable() {
     }
 
 function setupControlButtons() {
-    // button to start
-    var startButton = document.getElementById('next');
-    startButton.onclick = startButtonHandler;
+    // button to iterate the grid
+    var iterateGrid = document.getElementById('next');
+    iterateGrid.onclick = iterateGridHandler;
     
     // button to clear
     var clearButton = document.getElementById('clear');
@@ -128,9 +140,6 @@ function clearButtonHandler() {
     console.log("Clear the game: stop playing, clear the grid");
     
     playing = false;
-    var startButton = document.getElementById('next');
-    startButton.innerHTML = "Next";    
-    clearTimeout(timer);
     
     var cellsList = document.getElementsByClassName("live");
     // convert to array first, otherwise, you're working on a live node list
@@ -146,8 +155,10 @@ function clearButtonHandler() {
     resetGrids();
 }
 
-// start/pause/continue the game
-function startButtonHandler() {
+// iterate the grid
+function iterateGridHandler() {
+    iterations = ++iterations;
+    iterationText.innerHTML = "Iteration " + String(iterations)
     computeNextGen();
 }
 
