@@ -17,6 +17,10 @@
         .invertible {
             filter: contrast(75%) invert(100%);
         }
+
+        .page-footer::before { content: "Page "; }
+        .page-footer::after { content: " of 2"; }
+
     </style>
     <script>
         const JSON_URL = "https://ktane.timwi.de/json/raw";
@@ -32,11 +36,18 @@
                 const name = mod.Name;
 
                 const sheets = mod.Sheets;
-                const aSheet = sheets[Math.floor(Math.random() * sheets.length)].split("|")
+                if(sheets == undefined)
+                {
+                    fetchManual();
+                }
+                else
+                {
+                    const aSheet = sheets[Math.floor(Math.random() * sheets.length)].split("|")
 
-                const link = name + aSheet[0] + "." + aSheet[1];
-                document.getElementById("balls").setAttribute("href", "https://ktane.timwi.de/" + aSheet[1].toUpperCase() + "/" + link);
-                document.getElementById("balls").innerHTML = "I'm feeling lucky";
+                    const link = name + aSheet[0] + "." + aSheet[1];
+                    document.getElementById("balls").setAttribute("href", "https://ktane.timwi.de/" + aSheet[1].toUpperCase() + "/" + link);
+                    document.getElementById("balls").innerHTML = "I'm feeling lucky";
+                }
             })
         }
 
@@ -60,19 +71,35 @@
                     <li>One under that reading "1".</li>
                     <li>One to the right of the module reading "運否天賦".</li>
                 </ul>
-                <p>To start, hold the button until the loading bar is filled all the way, then release it. This will start a trial. A trial consists of at most 12 tosses, where every flip from the second is compared to the first.</p>
-                <p>While the tosses are undergoing, the module will show different styles and amounts of "ざわ･･･" depending on the number of successful tosses achieved:</p>
+                <p>To start, hold the button until the loading bar is filled all the way, then release it. This will start a trial. A trial consists of at most 11 tosses, where every flip must return Heads.</p>
+                <p>Alternatively, hold the status light’s position to enter the state in which the upcoming results of the tosses must be submitted. In this state,</p>
                 <ul>
-                    <li>0-1: small number of large ざわ.</li>
-                    <li>2-3: more large ざわ.</li>
-                    <li>4-6: small amounts of large and half-as-large ざわ.</li>
-                    <li>7-9: larger amounts of large and half-as-large ざわ.</li>
-                    <li>10-11: large amounts of large, half-as-large, and quarter-as-large ざわ in red.</li>
+                    <li>Holding the loading bar submits Heads.</li>
+                    <li>Holding the status light’s position submits Tails.</li>
+                    <li><strong>No mistakes are tolerated.</strong></li>
                 </ul>
-                <p><strong><i>If all 12 tosses matched the first, the module will read "神運", and a crystal will appear at the bottom-right of the module, where the status light would normally go. At this point, hold the button following the same procedure one last time to collect the crystal and disarm the module.</i></strong></p>
+                <p><strong><i>If all 11 tosses result in Heads, the module will read "神運", and a crystal will appear at the bottom-right of the module, where the status light would normally go. At this point, hold the button following the same procedure one last time to collect the crystal and disarm the module.</i></strong></p>
                 <p>Otherwise, the module will show one of other fortune texts. Try again, you might get lucky this time.</p>
+                <p>If, however, you wish to sacrifice one of your experts, the next page will contain information on the totally-not-biased coin.</p>
             </div>
-            <div class="page-footer relative-footer">Page 1 of 1</div>
+            <div class="page-footer relative-footer">1</div>
+        </div>
+        <div class="page page-bg-02">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">RNG Crystal</span>
+            </div>
+            <div class="page-content">
+                <h2>On the Subject of the Totally-Not-Biased Coin™</h2>
+                <p>The coin decides its result based on a Fibonacci linear-feedback shift register. It consists of:</p>
+                <ul>
+                    <li>A binary register, which will be referred to as the “register”.</li>
+                    <li>A set of positions that influence the next bit, which will be referred to as the “taps”.</li>
+                </ul>
+                <p>For each iteration of the process, consider the bits in the register in the positions the taps represent. Perform an XOR operation on all of those bits. That is the resulting bit of this iteration. Each position refers to the bit that many bits ago, where the bit 0 steps ago is the bit currently being calculated.</p>
+                <p>1 is represented as Heads.</p>
+            </div>
+            <div class="page-footer relative-footer">2</div>
         </div>
     </div>
 </body>
