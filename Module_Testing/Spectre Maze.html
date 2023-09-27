@@ -38,9 +38,9 @@
                 <p>On the module there is a prism with a base in the shape of a spectre monotile, with buttons extending from each of the fourteen edges. There will also be glyphs floating on the tile.</p>
 				<h3>Interaction</h3>
                 <p>The left glyphs display the current position, read top down. The right glyph shows the goal position, cycling through the coordinates in order. This feature is only accessible on <i>memory spaces</i>, which will be detailed below.</p>
-				<p>Hovering over a button will show which edges may be entered through when exiting from the edge corresponding to the highlighted button, in the form of extending the buttons on said edges and retracting any others. If an edge cannot be passed through from another edge, their connection will be considered a wall when encountered in the maze. This feature is only accessible on <i>memory spaces</i>, which will be detailed below.</p>
+				<p>Hovering over a button will show which edges may pair with the edge corresponding to the highlighted button, in the form of extending the buttons on said edges and retracting any others. If one edge on one tile and another edge on another tile connect, but the edges do not pair, their connection will be considered a wall when encountered in the maze. This feature is only accessible on <i>memory spaces</i>, which will be detailed below.</p>
 				<p>Pressing any button will transport you to the tile attached via the corresponding edge. If this results in collision with a wall, the current location will not change. It is not recommended to wander outside of the familiar region as the module may act unpredictable.</p>
-				<p>To learn more about the current location, you may request new information in the form of <i>a partial memory space</i> by selecting the edges of which the tile they lead to cannot yet be determined. Selecting an edge can be done by holding any button for over half a second, which then lets you toggle edges freely. Pressing the tile itself will then submit those edges. Note that more information can only be gathered on the edge of the tiles that can be determined from the coordinates gathered.</p>
+				<p>To learn more about the current location, you may request new information in the form of <i>a partial memory space</i> by selecting the edges of which the tile they lead to cannot yet be determined. Selecting an edge can be done by holding any button for over half a second, which then lets you toggle edges freely. Pressing the tile itself will then submit those edges. Note that more information can only be gathered on the edge of the tiles that can be determined from the coordinates that have already been gathered so far.</p>
 				<p>Pressing the tile without any edges selected will submit the current location. This location should match its lowest layers with the goal position to solve the module. Any subscript on the uppermost given layer of the goal position will not be considered.</p>
 				<p><i>Memory spaces</i> are spaces that give more information than other spaces. These will only appear on the initial position and on any position that has been struck on. Additionally, there are <i>partial memory spaces</i> which display only the information needed to expand the familiar section of the plane by one layer. Both <i>memory spaces</i> and <i>partial memory spaces</i> are permanent, but striking on a <i>partial memory space</i> will convert it to a complete <i>memory space</i>.</p>
 				<p>Any collision with a wall or any incorrect submission will incur a strike.</p>
@@ -54,13 +54,12 @@
             </div>
             <div class="page-content">
 				<h3>Position</h3>
-				<p>Each position is represented by a (technically) infinite sequence of labels. All but the last of these labels refer to a metatile, which is simply an indication of how tiles in the layer below connect to compose it. The last label or coordinate represents a monotile.</p>
-				<p>In the diagrams below, each tile on the left is paired with its corresponding metatile on the right. Every edge on both tiles and metatiles have been labeled in such a way that edges may only connect with matching characters on matching depths. Note that in the lowest tiles, Δ and Σ are connected by an edge of size 0. All internal edge connections can be determined.</p>
+				<p>Each position is represented by a (technically) infinite sequence of labels. All but the last of these labels refer to a metatile, which is simply an indication of how tiles in the layer below connect to compose it. The last label or coordinate represents a monotile. For each pair of consecutive labels, the former represents the metatile one layer up, which the latter resides in.</p>
+				<p>In the diagrams below, each monotile (or pair of monotiles in the case of Γ) on the left is paired with its corresponding metatile on the right. On both monotiles and metatiles, one edge has been marked with an arrow, which can be used to determine where the edges are mapped to on higher layers. Note that in the lowest layer, Δ and Σ are connected by an edge of size 0, which is marked as a vertex with a ring. Coincidentally, the arrow for Δ is on this edge.</p>
 				
 				<table style="width:100%">
 					<tr><td style="text-align:center"><img src="img/Spectre Maze/GammaLow.svg" style="width:30%" class="invert"><img src="img/Spectre Maze/GammaHigh.svg" style="width:30%" class="invert"></td></tr>
 					<tr><td style="text-align:center"><img src="img/Spectre Maze/DeltaLow.svg" style="width:30%" class="invert"><img src="img/Spectre Maze/DeltaHigh.svg" style="width:30%" class="invert"></td></tr>
-					<tr><td style="text-align:center"><img src="img/Spectre Maze/ThetaLow.svg" style="width:30%" class="invert"><img src="img/Spectre Maze/ThetaHigh.svg" style="width:30%" class="invert"></td></tr>
 				</table>
 				<p style="font-size:small">* continued on the next pages</p>
             </div>
@@ -75,10 +74,10 @@
             <div class="page-content">
 				<h3>The diagrams below (continued)</h3>
 				<table style="width:100%">
+					<tr><td style="text-align:center"><img src="img/Spectre Maze/ThetaLow.svg" style="width:30%" class="invert"><img src="img/Spectre Maze/ThetaHigh.svg" style="width:30%" class="invert"></td></tr>
 					<tr><td style="text-align:center"><img src="img/Spectre Maze/LambdaLow.svg" style="width:30%" class="invert"><img src="img/Spectre Maze/LambdaHigh.svg" style="width:30%" class="invert"></td></tr>
 					<tr><td style="text-align:center"><img src="img/Spectre Maze/XiLow.svg" style="width:30%" class="invert"><img src="img/Spectre Maze/XiHigh.svg" style="width:30%" class="invert"></td></tr>
 					<tr><td style="text-align:center"><img src="img/Spectre Maze/PiLow.svg" style="width:30%" class="invert"><img src="img/Spectre Maze/PiHigh.svg" style="width:30%" class="invert"></td></tr>
-					<tr><td style="text-align:center"><img src="img/Spectre Maze/SigmaLow.svg" style="width:30%" class="invert"><img src="img/Spectre Maze/SigmaHigh.svg" style="width:30%" class="invert"></td></tr>
 				</table>
 				<p style="font-size:small">* continued on the next page</p>
             </div>
@@ -93,23 +92,10 @@
             <div class="page-content">
 				<h3>The diagrams below (continued)</h3>
 				<table style="width:100%">
+					<tr><td style="text-align:center"><img src="img/Spectre Maze/SigmaLow.svg" style="width:30%" class="invert"><img src="img/Spectre Maze/SigmaHigh.svg" style="width:30%" class="invert"></td></tr>
 					<tr><td style="text-align:center"><img src="img/Spectre Maze/PhiLow.svg" style="width:30%" class="invert"><img src="img/Spectre Maze/PhiHigh.svg" style="width:30%" class="invert"></td></tr>
 					<tr><td style="text-align:center"><img src="img/Spectre Maze/PsiLow.svg" style="width:30%" class="invert"><img src="img/Spectre Maze/PsiHigh.svg" style="width:30%" class="invert"></td></tr>
 				</table>
-            </div>
-            <div class="page-footer relative-footer">4</div>
-        </div>
-
-        <div class="page page-bg-05">
-            <div class="page-header">
-                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
-                <span class="page-header-section-title">Spectre Maze</span>
-            </div>
-            <div class="page-content">
-                <h3>Terminology, because everyone loves Ancient Obvious.</h3>
-                <p><i>Monotiles</i> refer to a singular spectre tile.</p>
-                <p><i>Metatiles</i> refer to the diagrams in the table on the right.</p>
-                <p>A tile on layer <code>N</code> is contained in a metatile on layer <code>N+1</code>. A metatile on layer <code>N+1</code> contains only tiles on layer <code>N</code>.</p>
             </div>
             <div class="page-footer relative-footer">4</div>
         </div>
