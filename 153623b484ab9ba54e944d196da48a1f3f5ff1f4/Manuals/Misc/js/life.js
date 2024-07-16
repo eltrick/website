@@ -9,6 +9,7 @@ var nextGrid;
 
 var iterations = 0;
 var iterationText;
+var gameChanger = false;
 
 function initializeGrids() {
     grid = new Array(rows);
@@ -49,9 +50,13 @@ function initialize() {
 
 // Lay out the board
 function createTable() {
-    rnd = Math.floor(Math.random() * 3);
-    rows = [5, 8, 16][rnd];
-    cols = [5, 6, 16][rnd];
+    rnd = Math.floor(Math.random() * 4);
+    rows = [5, 8, 16, 6][rnd];
+    cols = [5, 6, 16, 3][rnd];
+    
+    if(rnd == 3) {
+        gameChanger = true
+    }
     
     iterationText = document.getElementById('iterationCount');
     iterationText.innerHTML = "Iteration 0";
@@ -90,7 +95,6 @@ function createTable() {
             this.setAttribute("class", "live");
             grid[row][col] = 1;
         }
-        
     }
 
     function updateView() {
@@ -183,19 +187,43 @@ function computeNextGen() {
 
 function applyRules(row, col) {
     var numNeighbors = countNeighbors(row, col);
-    if (grid[row][col] == 1) {
-        if (numNeighbors < 2) {
-            nextGrid[row][col] = 0;
-        } else if (numNeighbors == 2 || numNeighbors == 3) {
-            nextGrid[row][col] = 1;
-        } else if (numNeighbors > 3) {
-            nextGrid[row][col] = 0;
+
+    if(gameChanger) {
+        blackToWhite = []
+        whiteToWhite = []
+        
+        for(var i = 0; i < 9; i++) {
+            if(grid[Math.floor(i / 3)][i % 3] == 1)
+                blackToWhite.push(i)
+            if(grid[5 - Math.floor(i / 3)][2 - (i % 3)] == 1)
+                whiteToWhite.push(i)
         }
-    } else if (grid[row][col] == 0) {
-            if (numNeighbors == 3) {
+        if(grid[row][col] == 1) {
+            if(whiteToWhite.indexOf(numNeighbors) < 0)
+                nextGrid[row][col] = 0;
+            else
                 nextGrid[row][col] = 1;
-            }
+        } else {
+            if(blackToWhite.indexOf(numNeighbors) < 0)
+                nextGrid[row][col] = 0;
+            else
+                nextGrid[row][col] = 1;
         }
+    } else {
+        if (grid[row][col] == 1) {
+            if (numNeighbors < 2) {
+                nextGrid[row][col] = 0;
+            } else if (numNeighbors == 2 || numNeighbors == 3) {
+                nextGrid[row][col] = 1;
+            } else if (numNeighbors > 3) {
+                nextGrid[row][col] = 0;
+            }
+        } else if (grid[row][col] == 0) {
+                if (numNeighbors == 3) {
+                    nextGrid[row][col] = 1;
+                }
+            }
+    }
     }
     
 function countNeighbors(row, col) {
