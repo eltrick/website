@@ -63,7 +63,7 @@ button {
 }
 
 .home > button {
-    width: 200%;
+    width: fit-content;
     margin: auto 5%;
 }
 
