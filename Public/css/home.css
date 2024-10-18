@@ -62,7 +62,7 @@ button {
     width: 10%;
 }
 
-.home button {
+.home > button {
     width: 200%;
     margin: auto 5%;
 }
