@@ -59,6 +59,10 @@ button {
     font-size: 175%;
     border: 0;
     height: 50px;
+    width: 10%;
+}
+
+.home button {
     width: 200%;
     margin: auto 5%;
 }
