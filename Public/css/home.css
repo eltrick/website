@@ -1,0 +1,78 @@
+@font-face {
+    font-family: vcrosdmono;
+    src: url(../font/VCR_OSD_MONO_1.001.ttf);
+}
+
+* {
+    font-family: vcrosdmono;
+}
+
+::selection {
+    background-color: #002080;
+}
+
+html {
+    background-image: linear-gradient(to right, #400000, black, black, black, black, black, black, black, black, black, black, black, black, black, black, black, black, #001b4e);
+}
+
+body {
+    color: white;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    text-align: center;
+    margin: auto;
+}
+
+h1 {
+    font-size: 300%;
+}
+
+h2 {
+    font-size: 275%;
+}
+
+h3 {
+    font-size: 250%;
+}
+
+h4 {
+    font-size: 225%;
+}
+
+h5 {
+    font-size: 200%;
+}
+
+h6 {
+    font-size: 180%;
+}
+
+p {
+    font-size: 175%;
+    margin: 1.5% 1%;
+}
+
+button {
+    background-color: transparent;
+    color: white;
+    font-size: 175%;
+    border: 0;
+    height: 50px;
+    width: 10%;
+}
+
+div:not(.unjustify) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button:hover {
+    font-style: italic;
+}
+
+.offbrand {
+    color: transparent;
+    text-align: center;
+}
