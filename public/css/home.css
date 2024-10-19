@@ -73,7 +73,7 @@ div:not(.unjustify) {
     align-items: center;
 }
 
-button:hover {
+button:hover, .selectable:hover {
     font-style: italic;
 }
 

@@ -69,8 +69,9 @@ async function animateOpening() {
         for(let i = 0; i < titleTexts[t].length; i++)
         {
             titles[t].innerHTML += titleTexts[t][i];
-            await sleep(1);
+            await sleep(10);
         }
+        await sleep(50);
     }
 }
 
