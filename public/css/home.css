@@ -16,10 +16,15 @@ html {
 }
 
 body {
-    color: white;
+    line-height: 1.4;
+    margin: auto;
+    max-width: 1000px;
+    padding: 0 10px;
+    color: #EEE;
 }
 
 h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
     text-align: center;
     margin: auto;
 }
