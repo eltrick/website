@@ -22,7 +22,7 @@
         }
         
         .page-footer::before { content: "Page "; }
-        .page-footer::after { content: " of 2"; }
+        .page-footer::after { content: " of 3"; }
     </style>
 </head>
 <body>
@@ -36,8 +36,7 @@
                 <img src="img/Component/FP(I).svg" class="diagram">
                 <h2>On the Subject of FP(I)</h2>
                 <p class="flavour-text">Who would've thought that the .00000000000000004 would matter this much in life?</p>
-                <p><strong>This is a boss module.</strong></p>
-                <p class="squeeze">Before any module has been solved, the module will scroll through one of the following:</p>
+                <p class="squeeze">Initially, the module will scroll through one of the following:</p>
                 <ul class="squeeze">
                     <li>If there are no non-ignored modules, “NO STAGE”.</li>
                     <li>If there is exactly one non-ignored module, three decimal numbers separated by commas.</li>
@@ -49,21 +48,26 @@
                 </ul>
                 <p>If the second case applies, the three numbers shown are, in order of appearance, the sign bit, exponent, and mantissa.</p>
                 <p>Otherwise, the decimal number shown can be converted into a sign bit, exponent, and mantissa according to the <a href="#ref">IEEE 754 floating point format</a> the module is using.</p>
-                <p>After each solved module, the module will progress a stage, indicated by the keypad, and will modify one of the three components:</p>
+                <p>After pressing a button that is not the decimal point, the module will progress a stage, indicated by the keypad, and will modify one of the three components:</p>
                 <ol>
                     <li>If the display is not cycling digits, the sign bit has been inverted.</li>
                     <li>
-                        Otherwise, the number has been added to...
+                        Otherwise, one of two instructions will be shown:
                         <ul>
-                            <li>...the mantissa, if the display is black...</li>
-                            <li>...the exponent, if the display is white...</li>
+                            <li>
+                                “A X”, adding X to...
+                                <ul>
+                                    <li>...the mantissa, if the display is black...</li>
+                                    <li>...the exponent, if the display is white...</li>
+                                </ul>
+                                ...wrapping around if they go out of bounds.
+                            </li>
+                            <li>"I X", inverting the X<sup>th</sup> least significant bit in the whole number.</li>
                         </ul>
-                        ...wrapping around if they go out of bounds.
                     </li>
                 </ol>
+                <p>Pressing the decimal point before progressing a stage will restart the display scrolling.</p>
                 <p>After every non-ignored module has been disarmed, all buttons will turn white, and the display will scroll through “INPUT X”, where X is a decimal number.</p>
-                <p>Convert the final modified components back into its corresponding IEEE 754 floating point decimal number, and enter the first X characters of the number, treated as a string.</p>
-                <p>Once it is submitted, the module will be disarmed.</p>
             </div>
             <div class="page-footer relative-footer">1</div>
         </div>
@@ -73,6 +77,8 @@
                 <span class="page-header-section-title">FP(I)</span>
             </div>
             <div class="page-content">
+                <p>Convert the final modified components back into its corresponding IEEE 754 floating point decimal number, and enter the first X characters of this number, treated as a string.</p>
+                <p>Once it is submitted, the module will be disarmed.</p>
                 <p>Within submission, all buttons will always append to the submitted input, with the exception of the decimal point.</p>
                 <p>It initially appends a decimal point to the input, then starts acting as a submit button. Due to this behaviour, the module will treat trailing decimal points as if they do not exist at all in the input.</p>
                 <p>If this module strikes, it will go into stage recovery mode, turning the display blank.</p>
