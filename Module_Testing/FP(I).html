@@ -61,12 +61,27 @@
                         ...wrapping around if they go out of bounds.
                     </li>
                 </ol>
-                <p>After every non-ignored module has been disarmed, all buttons will turn white, and the display will scroll through “INPUT X”, where X is a decimal number. Convert the final modified components back into its corresponding IEEE 754 floating point decimal number, and enter the first X characters of the number, treated as a string. Once it is submitted, the module will be disarmed.</p>
-                <p>The decimal point button initially adds a decimal point to the input, then acts like a submit button. Due to this behaviour, the module will ignore any trailing decimal points.</p>
+                <p>After every non-ignored module has been disarmed, all buttons will turn white, and the display will scroll through “INPUT X”, where X is a decimal number.</p>
+                <p>Convert the final modified components back into its corresponding IEEE 754 floating point decimal number, and enter the first X characters of the number, treated as a string.</p>
+                <p>Once it is submitted, the module will be disarmed.</p>
             </div>
             <div class="page-footer relative-footer">1</div>
         </div>
         <div class="page page-bg-02">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">FP(I)</span>
+            </div>
+            <div class="page-content">
+                <p>Within submission, all buttons will always append to the submitted input, with the exception of the decimal point.</p>
+                <p>It initially appends a decimal point to the input, then starts acting as a submit button. Due to this behaviour, the module will treat trailing decimal points as if they do not exist at all in the input.</p>
+                <p>If this module strikes, it will go into stage recovery mode, turning the display blank.</p>
+                <p>In this mode, any button can be pressed to progress through each stage in order. It is to be noted that stage 0, instead of showing the decimal number, will now show the components making up the number in the bit format chosen.</p>
+                <p>Once all stages have been shown, the module will return to its input mode, once again expecting the answer to be inputted.</p>
+            </div>
+            <div class="page-footer relative-footer">2</div>
+        </div>
+        <div class="page page-bg-03">
             <div class="page-header">
                 <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
                 <span class="page-header-section-title">FP(I)</span>
@@ -132,7 +147,7 @@
                 </table>
                 <p>It is to be noted that, due to the nature of these values, the exponent will never be at its maximum after all modifications have been applied.</p>
             </div>
-            <div class="page-footer relative-footer">2</div>
+            <div class="page-footer relative-footer">3</div>
         </div>
     </div>
 </body>
