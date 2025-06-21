@@ -463,8 +463,8 @@
                 <p class="sqz">To obtain the modified alphabet:</p>
                 <ol class="sqz">
                     <li>Start with the string “ABCDEFGHIJKLMNOPQRSTUVWXYZ”.</li>
-                    <li>Shift it to the right [1 + the last digit of the serial number (10 if none)] times.</li>
-                    <li>Move the last letter of the serial number (if present) to the front of the string, unless it is already at the front, in which case move it to the back.</li>
+                    <li>Shift it to the right [1 + the last digit of the serial number] times.</li>
+                    <li>Move the last letter of the serial number to the front of the string, unless it is already at the front, in which case move it to the back.</li>
                     <li>Apply all Actions corresponding to true conditions in the following table. The modified alphabet is the result of this process.</li>
                 </ol>
                 <p>Conditions in the following table are counted <strong>from top to bottom</strong>. Vowels refer to “A”, “E”, “I”, “O”, and “U”.</p>
@@ -543,7 +543,7 @@
                     </tr>
                     <tr>
                         <td>No other conditions were met</td>
-                        <td>Using the original English alphabet, apply a ROT13 cipher on the current string. Then, apply the [first digit of the serial number (if present, otherwise use 2) + 1]th condition’s Action.</td>
+                        <td>Using the original English alphabet, apply a ROT13 cipher on the current string. Then, apply the [first digit of the serial number + 1]th condition’s Action.</td>
                     </tr>
                 </table>
             </div>
@@ -904,7 +904,7 @@
                             <li>Split the modified alphabet into two groups, the first containing all letters in odd positions, the second containing all other letters.</li>
                             <li>If Red is diametrically opposite to Cyan, reverse the first group then swap the groups. Otherwise, reverse the second group.</li>
                             <li>Concatenate the two groups in order.</li>
-                            <li>Mark the anchor letter, being the first letter in the serial number (if present, otherwise use “A”).</li>
+                            <li>Mark the anchor letter, being the first letter in the serial number.</li>
                         </ol>
                     </li>
                     <li>Align the <span class="itil">Stabilis</span> with the <span class="itil">Mobilis</span>.</li>
