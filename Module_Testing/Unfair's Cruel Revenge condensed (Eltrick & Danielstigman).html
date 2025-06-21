@@ -204,7 +204,7 @@
                     </tr>
                 </table>
                 <p>The 5-character-long string, read from right to left, maps to the sequence of ciphers to be used in the decryption process.</p>
-                <h3>Step 0.5: Calculating keys</h3>
+                <h3>Step 0.75: Calculating keys</h3>
                 <p>It is recommended to only calculate the keys used in the 5 obtained ciphers.</p>
             </div>
             <div class="page-footer relative-footer">2</div>
@@ -224,7 +224,7 @@
                             <li>Otherwise, convert the single digit into its alphabetical equivalent, or remove it if it is a zero.</li>
                         </ul>
                     </li>
-                    <li>Transform the Module ID, (1 + the number of port plates), and (2 + the number of battery holders) into their alphabetical equivalents, separately, using step 3 if any of these are greater than 26.</li>
+                    <li>Transform the Module ID, (1 + the number of port plates), and (2 + the number of battery holders) into their alphabetical equivalents, separately, using step 2 in this process if any of these are greater than 26.</li>
                     <li>Append these characters together and then at the end of the result of the previous conversion. <strong>This is Key A</strong>.</li>
                 </ol>
                 <h4>Key B</h4>
@@ -693,7 +693,7 @@
                 <h3>Step ?: Substitution Playfair Cipher</h3>
                 <ul class="unsqz-header">
                     <li>All “(10th letter)”s in this step refer to the 10th letter in the modified alphabet.</li>
-                    <li>Omit any (10th letter)’s in your keyword.</li>
+                    <li>Omit any (10th letter)’s in your keyword. Then, remove all duplicate letters in the keyword while keeping their first occurrences.</li>
                     <li>Create a 5×5 matrix of letters. Start with your keyword, and fill the rest with the unused letters of the modified alphabet, omitting the (10th letter).</li>
                     <li>Split the ciphertext into pairs. <u>If you cannot form a pair, do not modify that letter.</u> If there are any (10th letter)’s in the ciphertext, change them to the letters in their position in this cipher’s substitution letters. For each pair:
                         <ul>
@@ -850,7 +850,7 @@
                 <p class="unsqz-header">All “(10th letter)”s in this step refer to the 10th letter in the modified alphabet.</p>
                 <ol class="sqz">
                     <li>Obtain keys A, B, and C via Step 0.5. Key D is the 12 Pigpen letters on the extra screen.</li>
-                    <li>For each key, remove any (10th letter)’s, then fill it with the unused letters in the modified alphabet, again omitting any (10th letter)’s.</li>
+                    <li>For each key, remove any (10th letter)’s, remove all duplicate letters while keeping first occurrences, then fill it with the unused letters in the modified alphabet, again omitting any (10th letter)’s.</li>
                     <li>Create 4 5×5 squares in that regard.</li>
                     <li>Rearrange the squares to create a 10×10 square, with each quadrant in reading order being the squares made from keys A, B, C, and D in that order.</li>
                     <li>Swap out any (10th letter)’s to the letters in their corresponding positions in this cipher’s substitution letters.</li>
@@ -1115,7 +1115,7 @@
             </div>
             <div class="page-content">
                 <ul>
-                    <li><em><strong>PVP</strong></em>:/<em><strong>NXP</strong></em>: Start from the last coloured button pressed since the last strike this module gave [or NW if none have been pressed]. Go [counter-clockwise if PVP / closkwise if NXP] until a primary-coloured button is reached, then press that button.</li>
+                    <li><em><strong>PVP</strong></em>:/<em><strong>NXP</strong></em>: Start from the last coloured button pressed since the last strike this module gave [or NW if none have been pressed]. Go [counter-clockwise if PVP / clockwise if NXP] until a primary-coloured button is reached, then press that button.</li>
                     <li><em><strong>PVS</strong></em>:/<em><strong>NXS</strong></em>: Refer to <em><strong>PVP</strong></em>/<em><strong>NXP</strong></em>, with all occurrences of “primary” changed to “secondary”.</li>
                     <li><em><strong>OPP</strong></em>: If this is the first instruction, press <strong>Outer Center</strong>; otherwise, press the button diametrically opposite to the last button pressed [<strong>Outer Center</strong> is considered to be diametrically opposite to <strong>Inner Center</strong>].</li>
                     <li><em><strong>AGN</strong></em>: If this is the first instruction, perform the next instruction; otherwise, perform the instruction to the left of this one. <strong>This includes any timing constraints</strong>.</li>
