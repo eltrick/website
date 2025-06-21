@@ -1064,7 +1064,7 @@
             </div>
             <div class="page-content">
                 <h3>Step 6: Executing the Instructions</h3>
-                <p>Split the plaintext into triplets, each triplet will correspond to an Intruction in the following list. Use it to determine which button to press at what time.</p>
+                <p>Split the plaintext into triplets. Each triplet will correspond to an Intruction in the following list. Use it to determine which button to press (and if applicable, at what time).</p>
                 <h4>Instructions:</h4>
                 <p class="unsqz-header"><strong>Inner Center</strong> refers to the white button.</p>
                 <p class="sqz"><strong>Outer Center</strong> refers to the grey circular frame the other buttons rest on.</p>
@@ -1084,8 +1084,8 @@
                             <li><span class="itil">s</span> is the current stage number, starting with 1.</li>
                         </ul>
                     </li>
-                    <li><em><strong>PRN</strong></em>: If [module ID % 20] is a prime number, press <strong>Inner Center</strong>; otherwise press <strong>Outer Center</strong></li>
-                    <li><em><strong>CHK</strong></em>: If [module ID % 20] is a prime number, press <strong>Outer Center</strong>; otherwise press <strong>Inner Center</strong></li>
+                    <li><em><strong>PRN</strong></em>: If [module ID % 20] is a prime number, press <strong>Inner Center</strong>; otherwise press <strong>Outer Center</strong>.</li>
+                    <li><em><strong>CHK</strong></em>: If [module ID % 20] is a prime number, press <strong>Outer Center</strong>; otherwise press <strong>Inner Center</strong>.</li>
                     <li><em><strong>REP</strong></em>:/<em><strong>EAT</strong></em>: If this is the first instruction, press <strong>Inner Center</strong>; otherwise, repeat the last input, ignoring timing constraints.</li>
                     <li><em><strong>STR</strong></em>:/<em><strong>IKE</strong></em>: Starting from the last coloured button pressed [or Red if none have been pressed since the last strike this module gave], count as many buttons counter-clockwise as there are strikes recorded on page 2 of the extra screen, then press the landing button.</li>
                     <li><em><strong>SKP</strong></em>: Press <strong>Inner Center</strong>. Then, if this instruction is unable to skip the next instruction, ignore the rest of this instruction; otherwise, skip the next instruction and press <strong>Outer Center</strong>.</li>
@@ -1102,7 +1102,7 @@
                 <ul>
                     <li><em><strong>PVP</strong></em>:/<em><strong>NXP</strong></em>: Start from the last coloured button pressed since the last strike this module gave [or NW if none have been pressed]. Go [counter-clockwise if PVP / closkwise if NXP] until a primary-coloured button is reached, then press that button.</li>
                     <li><em><strong>PVS</strong></em>:/<em><strong>NXS</strong></em>: Refer to <em><strong>PVP</strong></em>/<em><strong>NXP</strong></em>, with all occurrences of “primary” changed to “secondary”.</li>
-                    <li><em><strong>OPP</strong></em>: If this is the first instruction, press <strong>Outer Center</strong>; otherwise, press the button diametrically opposite to the last button pressed [<strong>Outer Center</strong> is diametrically opposite to <strong>Inner Center</strong>].</li>
+                    <li><em><strong>OPP</strong></em>: If this is the first instruction, press <strong>Outer Center</strong>; otherwise, press the button diametrically opposite to the last button pressed [<strong>Outer Center</strong> is considered to be diametrically opposite to <strong>Inner Center</strong>].</li>
                     <li><em><strong>AGN</strong></em>: If this is the first instruction, perform the next instruction; otherwise, perform the instruction to the left of this one. <strong>This includes any timing constraints</strong>.</li>
                     <li><em><strong>SCN</strong></em>: Using the modified alphabet, take the sum of the alphabetical positions all letters in the serial number, modulo 4, plus 1. On the extra screen, set the page to be the aforementioned number, then press <strong>Inner Center</strong>.</li>
                 </ul>
@@ -1122,9 +1122,9 @@
             <div class="page-content">
                 <p class="sqz">The following instructions CANNOT be skipped, and will always be the last instruction. Any timing constraints will be calculated once a button is pressed.</p>
                 <ul class="sqz">
-                    <li><em><strong>FIN</strong></em>: ONLY when the last seconds digit on the timer is the least significant digit of the number of unsolved modules, if the number of solved modules is even, press <strong>Inner Center</strong>; otherwise, press <strong>Outer Center</strong></li>
+                    <li><em><strong>FIN</strong></em>: ONLY when the last seconds digit on the timer is the least significant digit of the number of unsolved modules, if the number of solved modules is even, press <strong>Inner Center</strong>; otherwise, press <strong>Outer Center</strong>.</li>
                     <li><em><strong>ISH</strong></em>: Start on the last coloured button pressed since the last strike this module gave [or NW if none have been pressed], count the number of times a <strong>Center</strong> button has been pressed, count that many buttons clockwise, and press the landing button when the last seconds digit of the timer is the least significant digit of the number of unsolved modules on the bomb.</li>
-                    <li><em><strong>ALE</strong></em>: ONLY when the last seconds digit on the countdown timer is the least significant digit of the number of solved modules, if there are an even number of pressed colored buttons since the last strike this module gave, press the button diametrically opposite to the last colored button you pressed, or the SE button if none have been pressed; otherwise, press the button whose color is a complementary of the last pressed coloured button.</li>
+                    <li><em><strong>ALE</strong></em>: ONLY when the last seconds digit on the countdown timer is the least significant digit of the number of solved modules, if there are an even number of pressed coloured buttons since the last strike this module gave, press the button diametrically opposite to the last coloured button you pressed, or the SE button if none have been pressed; otherwise, press the button whose color is a complementary of the last pressed coloured button.</li>
                 </ul>
             </div>
             <div class="page-footer relative-footer">17</div>
