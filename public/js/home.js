@@ -8,10 +8,10 @@ function setAge() {
     if(!!ageTxt) {
         const birthday = new Date("1997-06-12T00:00:00");
         const now = new Date();
-    
+
         let age = now.getFullYear() - birthday.getFullYear();
         let deltaMonth = now.getMonth() - birthday.getMonth();
-    
+
         if(deltaMonth < 0 || (deltaMonth === 0 && now.getDate() < birthday.getDate())) {
             age--;
         }
@@ -20,40 +20,31 @@ function setAge() {
 }
 
 function setupButtons() {
-    const homeText = "HOME";
-    const contactText = "CONTACT";
-    const aboutText = "ABOUT";
+    const texts = ["HOME", "CONTACT", "ABOUT"];
 
     let homeBtn = document.getElementById("home-btn");
     let contactBtn = document.getElementById("contact-btn");
     let aboutBtn = document.getElementById("about-btn");
 
-    if(!!homeBtn) {
-        homeBtn.textContent = homeText;
-        
-        homeBtn.onclick = () => {
-            location.href = "home.html";
-        };
-        homeBtn.onmouseover = () => {
-            homeBtn.textContent = homeText + "?";
-        };
-        homeBtn.onmouseout = () => {
-            homeBtn.textContent = homeText;
-        };
-    }
-    if(!!contactBtn) {
-        contactBtn.textContent = contactText;
+    for (let i = 0; i < texts.length; i++) {
+        const text = texts[i];
+        const lower = text.toLowerCase();
 
-        contactBtn.onclick = () => {
-            location.href = "contact.html";
-        };
-    }
-    if(!!aboutBtn) {
-        aboutBtn.textContent = aboutText;
+        let btn = document.getElementById(lower + "-btn");
 
-        aboutBtn.onclick = () => {
-            location.href = "about.html";
-        };
+        if (!!btn) {
+            btn.textContent = text;
+
+            btn.onclick = () => {
+                location.href = lower + ".html";
+            };
+            btn.onmouseover = () => {
+                btn.textContent = text + "?";
+            };
+            btn.onmouseout = () => {
+                btn.textContent = text;
+            };
+        }
     }
 }
 
