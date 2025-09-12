@@ -1,4 +1,6 @@
-const express = require('express'), app = express(), bodyParser = require('body-parser'), cookieParser = require('cookie-parser');
+const express = require('express')
+const bodyParser = require('body-parser')
+const cookieParser = require('cookie-parser');
 const fs = require('fs');
 const path = require('path');
 const { createHash, createCipheriv, createDecipheriv } = require('node:crypto');
@@ -33,6 +35,8 @@ const hexRequirement = /^[0-9a-f]+$/i;
 const bufToString = (buf) => {
     return buf.toString('hex');
 }
+
+const app = express();
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());

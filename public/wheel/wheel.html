@@ -1,8 +1,7 @@
-
-<!-- saved from url=(0038)https://nul1.surge.sh/Wheel/Wheel.html -->
-<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
-    <title>Lucifer's Wheel of Torture</title>
+<html>
+    <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>insert funny title</title>
     <style>
         body {
             background: #808080;
@@ -50,16 +49,21 @@
             transform: translate(0, -50%);
             font-weight: bold;
         }
-            #name.spinning {
-                color: #555;
-            }
-
+        #name.spinning {
+            color: #555;
+        }
         button {
-            visibility: hidden;
+            z-index: 2;
             position: absolute;
+            background-color: transparent;
+            color: black;
+            font-size: 175%;
+            border: 0;
+            height: 50px;
+            width: 10%;
         }
     </style>
-<captcha-widgets></captcha-widgets></head>
+</head>
 <body>
     <button id="spin" accesskey="s">Spin</button>
     <div id="wheel">
@@ -84,9 +88,9 @@
             </div>
     <div id="name-wrap"><div id="name"></div></div>
     <textarea accesskey="," id="modules"></textarea>
-    <audio id="audio-answer" preload="" src="Answer.ogg"></audio>
-    <audio id="audio-lever" preload="" src="LeverPull.wav"></audio>
-    <audio id="audio-slot" preload="" src="SlotMachineRoll.wav"></audio>
+    <audio id="audio-answer" preload="auto" src="Answer.ogg"></audio>
+    <audio id="audio-lever" preload="auto" src="LeverPull.wav"></audio>
+    <audio id="audio-slot" preload="auto" src="SlotMachineRoll.wav"></audio>
     <script>
         let initialAngle = 0;
 
