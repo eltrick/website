@@ -52,7 +52,8 @@ const handleWrongChecksum = (res) => {
 }
 
 const handleNormal = (req, res) => {
-    const filePath = path.join(__dirname, req.url === '/' ? 'index.html' : decodeURIComponent(req.url));
+    const filePath = path.join(__dirname, '..', 'data', req.url === '/' ? 'index.html' : decodeURIComponent(req.url));
+    console.log(filePath);
     const extension = path.extname(filePath).toLowerCase();
 
     const contentType = contentTypes[extension] || defaultExtension;
@@ -118,7 +119,7 @@ app.get('/completed/:file', (req, res) => {
     }
 });
 
-app.post('/auth', (req, res) => {
+app.post('/check_answer', (req, res) => {
     const { password, action } = req.body;
     if (password === undefined || typeof(password) !== 'string' || action !== 'Submit') {
         res.status(403).set('Content-Type', 'text/html');
