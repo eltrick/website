@@ -3,7 +3,8 @@ const bodyParser = require('body-parser')
 const cookieParser = require('cookie-parser');
 const fs = require('fs');
 const path = require('path');
-const { createHash, createCipheriv, createDecipheriv } = require('node:crypto');
+const { createHash, createCipheriv, createDecipheriv, randomBytes } = require('node:crypto');
+const { diversifyKeccakKey } = require('./secure.js');
 
 const contentTypes = {
     '.html': 'text/html',
@@ -24,8 +25,8 @@ const contentTypes = {
 };
 
 const expectedHash = process.env.HASH;
-const key = Buffer.from(process.env.KEY, 'hex');
-const iv = Buffer.alloc(16);
+
+const cost = 13;
 
 const cipherMode = 'aes-256-gcm';
 const defaultExtension = 'application/octet-stream';
@@ -40,6 +41,12 @@ const app = express();
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
+app.use((req, res, next) => {
+    if (req.secure) {
+        res.setHeader('Strict-Transport-Security', 'max-age=300; includeSubDomains; preload');
+    }
+    next();
+});
 
 const handleForbidden = (res) => {
     res.status(403).set('Content-Type', 'text/html');
@@ -53,7 +60,6 @@ const handleWrongChecksum = (res) => {
 
 const handleNormal = (req, res) => {
     const filePath = path.join(__dirname, '..', 'data', req.url === '/' ? 'index.html' : decodeURIComponent(req.url));
-    console.log(filePath);
     const extension = path.extname(filePath).toLowerCase();
 
     const contentType = contentTypes[extension] || defaultExtension;
@@ -87,7 +93,14 @@ app.get('/completed/:file', (req, res) => {
     }
 
     let data = checksum.split('|');
-    if (currentTimestamp > parseInt(data[0]) || data.length < 3) {
+    let internalExpiry;
+    try {
+        internalExpiry = parseInt(data[0]);
+    } catch (e) {
+        return handleWrongChecksum(res);
+    }
+
+    if (currentTimestamp > internalExpiry || data.length < 3) {
         return handleWrongChecksum(res);
     }
 
@@ -97,8 +110,13 @@ app.get('/completed/:file', (req, res) => {
         }
     }
 
-    const ciphertext = Buffer.from(data[1], 'hex');
-    const tag = Buffer.from(data[2], 'hex');
+    let divInput = internalExpiry.toString(16);
+    divInput = divInput.padStart(divInput.length + divInput.length % 2, '0');
+
+    const key = Buffer.from(diversifyKeccakKey(divInput, 1, 256, cost), 'hex');
+    const iv = Buffer.from(data[1], 'hex');
+    const ciphertext = Buffer.from(data[2], 'hex');
+    const tag = Buffer.from(data[3], 'hex');
 
     const decipher = createDecipheriv(cipherMode, key, iv).setAuthTag(tag).setAAD(data[0], {
         encoding: 'utf-8'
@@ -132,16 +150,22 @@ app.post('/check_answer', (req, res) => {
         return res.end('<h1>403 Forbidden</h1>');
     }
 
-    const currentTimestamp = (Date.now() + 14400).toString();
+    const internalExpiry = (Date.now() + 14400000).toString();
 
-    const cipher = createCipheriv(cipherMode, key, iv).setAAD(currentTimestamp, {
+    let divInput = parseInt(internalExpiry).toString(16);
+    divInput = divInput.padStart(divInput.length + divInput.length % 2, '0');
+
+    const key = Buffer.from(diversifyKeccakKey(divInput, 1, 256, cost), 'hex');
+    const iv = randomBytes(16);
+
+    const cipher = createCipheriv(cipherMode, key, iv).setAAD(internalExpiry, {
         encoding: 'utf-8'
     });
     const ciphertext = cipher.update(password, 'utf-8', 'hex');
     cipher.final();
     const tag = cipher.getAuthTag();
 
-    res.cookie('checksum', currentTimestamp + '|' + ciphertext + '|' + bufToString(tag), {
+    res.cookie('checksum', internalExpiry + '|' + bufToString(iv) + '|' + ciphertext + '|' + bufToString(tag), {
         domain: '.eltrick.uk',
         secure: true,
         maxAge: 14400000,

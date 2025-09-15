@@ -12,7 +12,7 @@
 
 let protocol = location.protocol;
 let e = document.createElement("script");
-e.src = "../Module_Testing/js/jquery.3.7.0.min.js";
+e.src = "./js/jquery.3.7.0.min.js";
 e.onload = function()
 {
     $(function()
@@ -51,6 +51,10 @@ e.onload = function()
                 <h3>Dark Mode</h3>
                 <div><input type='checkbox' id='dark-mode-enabled'>&nbsp;<label for='dark-mode-enabled'>Enabled</label> (Alt-W)</div>
             </div>
+            <div class='option-group'>
+                <h3>Developer mode</h3>
+                <div><input type='checkbox' id='developer-mode-enabled'>&nbsp;<label for='developer-mode-enabled'>Enabled</label> (Alt-P)</div>
+            </div>
         </div>`).appendTo("body");
 
         // DARK MODE
@@ -68,6 +72,39 @@ e.onload = function()
             }
         }
         $('#dark-mode-enabled').click(updateDarkMode);
+        // DEVELOPER MODE: Highlight overflow, matching module name headers, only one flavour text.
+        function updateDeveloperMode()
+        {
+            if ($('#developer-mode-enabled').prop('checked'))
+            {
+                $("body").addClass("developer-mode");
+                const infoDiv = $("<div>").addClass("developer-mode-warning").append($("<h3>").text("DEVELOPER MODE (Alt-P)")).appendTo($("body"));
+                const flavourTextCounts = document.getElementsByClassName("flavour-text").length;
+                if (flavourTextCounts > 1) {
+                    $(".flavour-text").addClass("developer-mode-warning");
+                    $("<p>").text("There is more than one element with the \"flavour-text\" class. Use the \"comment\" class for all but the actual flavour text immediately following the title.").appendTo(infoDiv);
+                } else if (flavourTextCounts === 0)
+                    $("<p>").text("There is no flavour text. There must be exactly one flavour text, which must have the \"flavour-text\" class.").appendTo(infoDiv);
+                const sectionTitles = document.getElementsByClassName("page-header-section-title");
+                for (let ix = 0; ix < sectionTitles.length; ix++) {
+                    if (sectionTitles[ix].textContent != sectionTitles[(ix + 1) % sectionTitles.length].textContent || sectionTitles[ix].textContent === "Module Name") {
+                        $(".page-header-section-title").addClass("developer-mode-warning");
+                        $("<p>").text("The section titles do not match or have not been changed from the default. (Ignore this if intentional)").appendTo(infoDiv);
+                        break;
+                    }
+                }
+                localStorage.setItem('ktane-developer-mode', true);
+            }
+            else
+            {
+                $("body").removeClass("developer-mode");
+                $(".flavour-text").removeClass("developer-mode-warning");
+                $(".page-header-section-title").removeClass("developer-mode-warning");
+                $(".developer-mode-warning").remove();
+                localStorage.setItem('ktane-developer-mode', false);
+            }
+        }
+        $('#developer-mode-enabled').click(updateDeveloperMode);
 
         // PAGE-LAYOUT OPTIONS
         function updateMultipageView()
@@ -177,8 +214,14 @@ e.onload = function()
             {
                 $('#dark-mode-enabled').click();
             }
+            // Alt-P: Developer mode
+            else if (k == "p" || event.keyCode === 80)
+            {
+                $('#developer-mode-enabled').click();
+            }
             // Alt-#: Select highlight color
-            else if (!ctrlSelectsColors && n !== null) {
+            else if (!ctrlSelectsColors && n !== null)
+            {
                 colorSelect.val(n).change();
             }
         });
@@ -482,8 +525,11 @@ e.onload = function()
         $(`#page-layout-${pageLayout}`).prop('checked', true);
         let darkModeEnabled = localStorage.getItem('ktane-dark-mode');
         $('#dark-mode-enabled').prop('checked', darkModeEnabled == null ? false : darkModeEnabled == "true");
-        updateDarkMode();
+        let developerModeEnabled = localStorage.getItem('ktane-developer-mode');
+        $('#developer-mode-enabled').prop('checked', developerModeEnabled == null ? false : developerModeEnabled == "true");
         updateMultipageView();
+        updateDarkMode();
+        updateDeveloperMode();
         setColor(1);
     });
 };

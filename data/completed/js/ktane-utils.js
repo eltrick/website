@@ -12,7 +12,7 @@
 
 let protocol = location.protocol;
 let e = document.createElement("script");
-e.src = "../js/jquery.3.1.1.min.js";
+e.src = "./js/jquery.3.7.0.min.js";
 e.onload = function()
 {
     $(function()
@@ -28,6 +28,10 @@ e.onload = function()
             alertTimeout = setTimeout(function() { notification.fadeOut(500); }, 2000);
         }
 
+        // Some users can't use Alt+<number> to select highlight colors. Setting this localStorage item (to anything) allows them to use Ctrl instead.
+        // There's no option in the UI to enable this, because of how rarely it's necessary.
+        // Note: this change _only_ applies to the highlight color selection; other keybinds like Alt-O and Alt-C remain on Alt.
+        let ctrlSelectsColors = localStorage.getItem('ktane-ctrl-selects-colors') !== null;
 
         // OPTIONS MENU
         let options = $(`<div id="optionsMenu">
@@ -35,7 +39,7 @@ e.onload = function()
             <div class='option-group'>
                 <h3>Highlighter</h3>
                 <div><input type='checkbox' id='highlighter-enabled'>&nbsp;<label for='highlighter-enabled' accesskey='h'>Enabled</label> (Alt-H)</div>
-                <div>Color: <select id='highlighter-color'></select> (Alt-<span id='highlighter-color-index'>1</span>)</div>
+                <div>Color: <select id='highlighter-color'></select> (${ctrlSelectsColors ? 'Ctrl' : 'Alt'}-<span id='highlighter-color-index'>1</span>)</div>
                 <div>Highlights: <button id='clear-highlights' accesskey='c'>Clear</button> (Alt-C)</div>
             </div>
             <div class='option-group'>
@@ -47,6 +51,10 @@ e.onload = function()
                 <h3>Dark Mode</h3>
                 <div><input type='checkbox' id='dark-mode-enabled'>&nbsp;<label for='dark-mode-enabled'>Enabled</label> (Alt-W)</div>
             </div>
+            <div class='option-group'>
+                <h3>Developer mode</h3>
+                <div><input type='checkbox' id='developer-mode-enabled'>&nbsp;<label for='developer-mode-enabled'>Enabled</label> (Alt-P)</div>
+            </div>
         </div>`).appendTo("body");
 
         // DARK MODE
@@ -54,16 +62,49 @@ e.onload = function()
         {
             if ($('#dark-mode-enabled').prop('checked'))
             {
-                $("body").addClass("dark");
+                $("body,.darkable").addClass("dark");
                 localStorage.setItem('ktane-dark-mode', true);
             }
             else
             {
-                $("body").removeClass("dark");
+                $("body,.darkable").removeClass("dark");
                 localStorage.setItem('ktane-dark-mode', false);
             }
         }
-        $('#dark-mode-enabled').click(function() { updateDarkMode(); });
+        $('#dark-mode-enabled').click(updateDarkMode);
+        // DEVELOPER MODE: Highlight overflow, matching module name headers, only one flavour text.
+        function updateDeveloperMode()
+        {
+            if ($('#developer-mode-enabled').prop('checked'))
+            {
+                $("body").addClass("developer-mode");
+                const infoDiv = $("<div>").addClass("developer-mode-warning").append($("<h3>").text("DEVELOPER MODE (Alt-P)")).appendTo($("body"));
+                const flavourTextCounts = document.getElementsByClassName("flavour-text").length;
+                if (flavourTextCounts > 1) {
+                    $(".flavour-text").addClass("developer-mode-warning");
+                    $("<p>").text("There is more than one element with the \"flavour-text\" class. Use the \"comment\" class for all but the actual flavour text immediately following the title.").appendTo(infoDiv);
+                } else if (flavourTextCounts === 0)
+                    $("<p>").text("There is no flavour text. There must be exactly one flavour text, which must have the \"flavour-text\" class.").appendTo(infoDiv);
+                const sectionTitles = document.getElementsByClassName("page-header-section-title");
+                for (let ix = 0; ix < sectionTitles.length; ix++) {
+                    if (sectionTitles[ix].textContent != sectionTitles[(ix + 1) % sectionTitles.length].textContent || sectionTitles[ix].textContent === "Module Name") {
+                        $(".page-header-section-title").addClass("developer-mode-warning");
+                        $("<p>").text("The section titles do not match or have not been changed from the default. (Ignore this if intentional)").appendTo(infoDiv);
+                        break;
+                    }
+                }
+                localStorage.setItem('ktane-developer-mode', true);
+            }
+            else
+            {
+                $("body").removeClass("developer-mode");
+                $(".flavour-text").removeClass("developer-mode-warning");
+                $(".page-header-section-title").removeClass("developer-mode-warning");
+                $(".developer-mode-warning").remove();
+                localStorage.setItem('ktane-developer-mode', false);
+            }
+        }
+        $('#developer-mode-enabled').click(updateDeveloperMode);
 
         // PAGE-LAYOUT OPTIONS
         function updateMultipageView()
@@ -128,8 +169,31 @@ e.onload = function()
             }).removeClass("svgIsHighlighted");
         })
 
+        // Takes a keypress event; returns a number 0-9 if a number key was pressed (ignoring modifiers), else null.
+        function extractNumberKey(event) {
+            let n = parseInt(event.key);
+            if (n >= 0 && n <= 9) {
+                return n;
+            }
+            else if (event.keyCode >= 48 && event.keyCode <= 57) {
+                return event.keyCode - 48;
+            }
+            return null;
+        }
+
         $(document).keydown(function(event)
         {
+            let n = extractNumberKey(event);
+
+            // Special case: Ctrl+# instead of Alt+#
+            if(
+                ctrlSelectsColors && n !== null
+                && event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey
+            ) {
+                colorSelect.val(n).change();
+                return;
+            }
+
             // Only accept shortcuts with Alt or Ctrl+Shift
             if (!event.altKey && !(event.shiftKey && (event.ctrlKey || event.metaKey)))
                 return;
@@ -150,14 +214,15 @@ e.onload = function()
             {
                 $('#dark-mode-enabled').click();
             }
-            else {
-                let n = parseInt(event.key);
-                if (n >= 0 && n <= 9) {
-                    colorSelect.val(n).change();
-                }
-                else if (event.keyCode >= 48 && event.keyCode <= 57) {
-                    colorSelect.val(event.keyCode - 48).change();
-                }
+            // Alt-P: Developer mode
+            else if (k == "p" || event.keyCode === 80)
+            {
+                $('#developer-mode-enabled').click();
+            }
+            // Alt-#: Select highlight color
+            else if (!ctrlSelectsColors && n !== null)
+            {
+                colorSelect.val(n).change();
             }
         });
 
@@ -305,9 +370,20 @@ e.onload = function()
                 let thisMode = getMode(event);
                 let highlighterEnabled = $('#highlighter-enabled').prop('checked');
 
+                // Allow elements to specify data-mode='element/row/column' to specify
+                // that it should trigger on Alt/Shift/Ctrl respectively
+                let reqMode = element.data('mode');
+
                 if (highlighterEnabled && thisMode !== null)
                 {
                     let svg = element.is("svg *");
+
+                    if (svg && reqMode && reqMode !== thisMode) {
+                        element.hide();
+                        $(document.elementFromPoint(event.clientX, event.clientY)).trigger(event);
+                        element.show();
+                        return false;
+                    }
 
                     if (svg && element.hasClass("svgIsHighlighted")) {
                         if (element.hasClass("stroke-highlightable")) {
@@ -345,7 +421,7 @@ e.onload = function()
                             a = table;
                             b = element;
                         }
-                        else if (thisMode === 'element')
+                        else if (thisMode === (reqMode || 'element'))
                         {
                             a = element;
                             b = element;
@@ -449,8 +525,11 @@ e.onload = function()
         $(`#page-layout-${pageLayout}`).prop('checked', true);
         let darkModeEnabled = localStorage.getItem('ktane-dark-mode');
         $('#dark-mode-enabled').prop('checked', darkModeEnabled == null ? false : darkModeEnabled == "true");
-        updateDarkMode();
+        let developerModeEnabled = localStorage.getItem('ktane-developer-mode');
+        $('#developer-mode-enabled').prop('checked', developerModeEnabled == null ? false : developerModeEnabled == "true");
         updateMultipageView();
+        updateDarkMode();
+        updateDeveloperMode();
         setColor(1);
     });
 };
