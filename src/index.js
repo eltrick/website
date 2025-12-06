@@ -1,5 +1,5 @@
-const express = require('express')
-const bodyParser = require('body-parser')
+const express = require('express');
+const bodyParser = require('body-parser');
 const cookieParser = require('cookie-parser');
 const fs = require('fs');
 const path = require('path');
@@ -47,6 +47,7 @@ app.use((req, res, next) => {
     }
     next();
 });
+// require('./login.js')(app);
 
 const handleForbidden = (res) => {
     res.status(403).set('Content-Type', 'text/html');
@@ -92,7 +93,7 @@ app.get('/completed/:file', (req, res) => {
         return handleForbidden(res);
     }
 
-    let data = checksum.split('|');
+    let data = checksum.split('/');
     let internalExpiry;
     try {
         internalExpiry = parseInt(data[0]);
@@ -165,7 +166,7 @@ app.post('/check_answer', (req, res) => {
     cipher.final();
     const tag = cipher.getAuthTag();
 
-    res.cookie('checksum', internalExpiry + '|' + bufToString(iv) + '|' + ciphertext + '|' + bufToString(tag), {
+    res.cookie('checksum', internalExpiry + '/' + bufToString(iv) + '/' + ciphertext + '/' + bufToString(tag), {
         domain: '.eltrick.uk',
         secure: true,
         maxAge: 14400000,

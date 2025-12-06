@@ -18,10 +18,12 @@
     "start": "node --env-file=.env src/index.js"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.2",
     "body-parser": "^2.2.0",
     "cookie-parser": "^1.4.7",
     "express": "^5.1.0",
     "fs": "^0.0.1-security",
-    "js-sha3": "^0.9.3"
+    "js-sha3": "^0.9.3",
+    "mongodb": "^6.20.0"
   }
 }
