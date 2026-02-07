@@ -1,5 +1,5 @@
-const { MongoClient } = require("mongodb");
-const bcrypt = require("bcryptjs");
+import { MongoClient } from "mongodb";
+import { compare, hash as _hash } from "bcryptjs";
 
 const saltRounds = 10;
 
@@ -25,7 +25,7 @@ async function findUser(username, password, res) {
         }));
     }
 
-    let result = await bcrypt.compare(password, account.hash)
+    let result = await compare(password, account.hash)
     if (result) {
         // TODO: send cookie of some kind
         res.status(200).send(JSON.stringify({
@@ -85,7 +85,7 @@ async function createAccount(username, password, res) {
         return;
     }
 
-    let rHash = await bcrypt.hash(password, saltRounds);
+    let rHash = await _hash(password, saltRounds);
 
     try {
         await hashes.insertOne({username: username, hash: rHash});
@@ -101,7 +101,7 @@ async function createAccount(username, password, res) {
     }
 }
 
-module.exports = (app) => {
+export default (app) => {
     app.post("/auth", async (req, res) => {
         res.set("Content-Type", "application/json");
         try {
@@ -153,6 +153,4 @@ module.exports = (app) => {
         res.set("Content-Type", "text/html");
         res.status(200).send(html);
     });
-
-
 }

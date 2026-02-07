@@ -1,10 +1,10 @@
-const express = require('express');
-const bodyParser = require('body-parser');
-const cookieParser = require('cookie-parser');
-const fs = require('fs');
-const path = require('path');
-const { createHash, createCipheriv, createDecipheriv, randomBytes } = require('node:crypto');
-const { diversifyKeccakKey } = require('./secure.js');
+import express from 'express';
+import { urlencoded } from 'body-parser';
+import cookieParser from 'cookie-parser';
+import { readFile } from 'fs';
+import { join, extname } from 'path';
+import { createHash, createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
+import { diversifyKeccakKey } from './secure.js';
 
 const contentTypes = {
     '.html': 'text/html',
@@ -21,12 +21,12 @@ const contentTypes = {
     '.ttf': 'application/font-ttf',
     '.eot': 'application/vnd.ms-fontobject',
     '.otf': 'application/font-otf',
-    '.ico': 'image/x-icon'
+    '.ico': 'image/x-icon',
+    '.txt': 'text/plain'
 };
 
-const expectedHash = process.env.HASH;
-
 const cost = 13;
+const expectedHash = process.env.HASH;
 
 const cipherMode = 'aes-256-gcm';
 const defaultExtension = 'application/octet-stream';
@@ -39,7 +39,7 @@ const bufToString = (buf) => {
 
 const app = express();
 
-app.use(bodyParser.urlencoded({ extended: true }));
+app.use(urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use((req, res, next) => {
     if (req.secure) {
@@ -60,13 +60,13 @@ const handleWrongChecksum = (res) => {
 }
 
 const handleNormal = (req, res) => {
-    const filePath = path.join(__dirname, '..', 'data', req.url === '/' ? 'index.html' : decodeURIComponent(req.url));
-    const extension = path.extname(filePath).toLowerCase();
+    const filePath = join(__dirname, '..', 'data', req.url === '/' ? 'index.html' : decodeURIComponent(req.url));
+    const extension = extname(filePath).toLowerCase();
 
     const contentType = contentTypes[extension] || defaultExtension;
     res.set('Content-Type', contentType);
 
-    fs.readFile(filePath, (err, content) => {
+    readFile(filePath, (err, content) => {
         if (err) {
             if (err.code === 'ENOENT') {
                 res.status(404).set('Content-Type', 'text/html');

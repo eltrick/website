@@ -1,4 +1,4 @@
-const { kmac256 } = require('js-sha3');
+import { kmac256 } from 'js-sha3';
 
 const hexRequirement = /^[0-9a-f]+$/i;
 
@@ -29,6 +29,6 @@ const diversifyKeccakKey = (divInput, context, bitlen, cost) => {
     return preinput;
 };
 
-module.exports = {
+export default {
     diversifyKeccakKey
 };

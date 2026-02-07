@@ -44,7 +44,7 @@
 				var output = $(".output");
 				var input = $(".input");
 
-				input.val(localStorage.getItem("content") ?? "");
+				input.val(localStorage.getItem("contentV2") ?? "");
 
 				function evaluateInput() {
 					var expression = input.val();
@@ -83,7 +83,7 @@
 
 
 					// Put text in localStorage to persist data
-					localStorage.setItem("content", expression);
+					localStorage.setItem("contentV2", expression);
 				}
 
 				input.on("input", function(e) {
