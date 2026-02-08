@@ -1,10 +1,15 @@
 import express from 'express';
-import { urlencoded } from 'body-parser';
+import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
-import { readFile } from 'fs';
-import { join, extname } from 'path';
-import { createHash, createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
-import { diversifyKeccakKey } from './secure.js';
+import { existsSync, readFile, readFileSync } from 'fs';
+import { join, extname, dirname } from 'path';
+import { fileURLToPath } from 'node:url';
+
+import { hashInput, diversifyKeccakKey, setCookie, tryGetCookie, tryDestroyCookie } from './secure.js';
+import { private_route } from './private.js';
+
+import ftc from 'file-type-checker';
+const { detectFile } = ftc;
 
 const contentTypes = {
     '.html': 'text/html',
@@ -25,21 +30,25 @@ const contentTypes = {
     '.txt': 'text/plain'
 };
 
-const cost = 13;
+export const httpStatuses = {
+    404: "Not Found",
+    403: "Forbidden",
+    500: "Internal Server Error"
+};
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
+export const cost = 13;
+export const bitlen = 256;
 const expectedHash = process.env.HASH;
 
-const cipherMode = 'aes-256-gcm';
 const defaultExtension = 'application/octet-stream';
 
 const hexRequirement = /^[0-9a-f]+$/i;
 
-const bufToString = (buf) => {
-    return buf.toString('hex');
-}
-
 const app = express();
 
-app.use(urlencoded({ extended: true }));
+app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use((req, res, next) => {
     if (req.secure) {
@@ -47,131 +56,137 @@ app.use((req, res, next) => {
     }
     next();
 });
-// require('./login.js')(app);
 
-const handleForbidden = (res) => {
-    res.status(403).set('Content-Type', 'text/html');
-    res.end('<h1>403 Forbidden</h1>');
+// require('./login.js')(app);
+private_route(app);
+
+export const handleStatus = (res, statusCode) => {
+    tryReadAndServeFile(join("interpages", `${statusCode.toString()}.html`), res, statusCode);
+}
+
+export const handleForbidden = (res) => {
+    handleStatus(res, 403);
+}
+
+export const handleNotFound = (res) => {
+    handleStatus(res, 404);
+}
+
+export const handleServerError = (res) => {
+    handleStatus(res, 500);
 }
 
 const handleWrongChecksum = (res) => {
-    res.clearCookie('checksum');
+    tryDestroyCookie(res, 'checksum');
     handleForbidden(res);
 }
 
-const handleNormal = (req, res) => {
-    const filePath = join(__dirname, '..', 'data', req.url === '/' ? 'index.html' : decodeURIComponent(req.url));
+export const getDataPath = (location) => {
+    return join(__dirname, '..', 'data', location === '/' ? 'index.html' : location);
+}
+
+export const isFileExist = (location) => {
+    return existsSync(getDataPath(location));
+}
+
+export const tryReadFileSync = (location) => {
+    const filePath = getDataPath(location);
+
+    const rVal = {
+        status: -1,
+        content: ""
+    };
+
+    try {
+        rVal.content = readFileSync(filePath);
+        rVal.status = 200;
+    } catch (err) {
+        if (err.code === 'ENOENT') {
+            rVal.status = 404;
+        } else if (err.code === 'EISDIR') {
+            rVal.status = 403;
+        } else {
+            rVal.status = 500;
+        }
+    }
+
+    return rVal;
+}
+
+export const setContentType = (res, filePath) => {
     const extension = extname(filePath).toLowerCase();
 
     const contentType = contentTypes[extension] || defaultExtension;
     res.set('Content-Type', contentType);
+}
+
+export const serveContent = (res, content, overrideExtension) => {
+    let o = detectFile(content);
+    setContentType(res, o !== undefined ? `a.${o.extension}` : `a.${overrideExtension}`);
+    res.status(200).end(content, "utf-8");
+}
+
+export const tryReadAndServeFile = (location, res, overrideStatus = -1) => {
+    const filePath = getDataPath(location);
+    setContentType(res, filePath);
 
     readFile(filePath, (err, content) => {
         if (err) {
+            res.set('Content-Type', 'text/html');
             if (err.code === 'ENOENT') {
-                res.status(404).set('Content-Type', 'text/html');
-                return res.end('<h1>404 Not Found</h1>');
+                return handleNotFound(res);
             } else if (err.code === 'EISDIR') {
-                res.status(403).set('Content-Type', 'text/html');
-                return res.end('<h1>403 Forbidden</h1>');
+                return handleForbidden(res);
             } else {
-                res.status(500).set('Content-Type', 'text/html');
-                return res.end('<h1>500 Internal Server Error</h1>');
+                return handleServerError(res);
             }
         } else {
-            res.status(200);
-            return res.end(content, 'utf-8');
+            return res.status(overrideStatus > 0 ? overrideStatus : 200).end(content, 'utf-8');
         }
     });
+}
+
+const handleNormal = (req, res) => {
+    tryReadAndServeFile(req.url, res);
 };
+
+app.get("/interpages/:any", (req, res) => {
+    handleForbidden(res);
+});
 
 app.get('/completed/:file', (req, res) => {
     const currentTimestamp = Date.now();
     const checksum = req.cookies.checksum;
 
-    if (checksum === undefined || checksum === '') {
-        return handleForbidden(res);
-    }
-
-    let data = checksum.split('/');
-    let internalExpiry;
-    try {
-        internalExpiry = parseInt(data[0]);
-    } catch (e) {
+    const { success, plaintext } = tryGetCookie(req, 'checksum', diversifyKeccakKey(expectedHash, 1, bitlen, cost));
+    if (!success) {
         return handleWrongChecksum(res);
     }
 
-    if (currentTimestamp > internalExpiry || data.length < 3) {
+    const [pwd, expiry] = plaintext.toString().split('.');
+    if (hashInput(pwd.toUpperCase()) != expectedHash || Date.now() > parseInt(expiry)) {
         return handleWrongChecksum(res);
     }
 
-    for (let i = 1; i < data.length; i++) {
-        if (data[i].length % 2 !== 0 || !data[i].match(hexRequirement)) {
-            return handleWrongChecksum(res);
-        }
-    }
-
-    let divInput = internalExpiry.toString(16);
-    divInput = divInput.padStart(divInput.length + divInput.length % 2, '0');
-
-    const key = Buffer.from(diversifyKeccakKey(divInput, 1, 256, cost), 'hex');
-    const iv = Buffer.from(data[1], 'hex');
-    const ciphertext = Buffer.from(data[2], 'hex');
-    const tag = Buffer.from(data[3], 'hex');
-
-    const decipher = createDecipheriv(cipherMode, key, iv).setAuthTag(tag).setAAD(data[0], {
-        encoding: 'utf-8'
-    });
-    const plaintext = decipher.update(ciphertext);
-
-    try {
-        decipher.final();
-
-        const inputHash = createHash('SHA3-512').update(plaintext, 'utf-8').digest('hex');
-        if (inputHash !== expectedHash) {
-            return handleWrongChecksum(res);
-        }
-
-        handleNormal(req, res);
-    } catch (err) {
-        return handleWrongChecksum(res);
-    }
+    return handleNormal(req, res);
 });
 
 app.post('/check_answer', (req, res) => {
     const { password, action } = req.body;
     if (password === undefined || typeof(password) !== 'string' || action !== 'Submit') {
-        res.status(403).set('Content-Type', 'text/html');
-        return res.end('<h1>403 Forbidden</h1>');
+        return handleForbidden(res);
     }
 
-    const inputHash = createHash('SHA3-512').update(password, 'utf-8').digest('hex');
+    const inputHash = hashInput(password);
     if (inputHash !== expectedHash) {
-        res.status(403).set('Content-Type', 'text/html');
-        return res.end('<h1>403 Forbidden</h1>');
+        return handleForbidden(res);
     }
 
-    const internalExpiry = (Date.now() + 14400000).toString();
+    const key = diversifyKeccakKey(expectedHash, 1, bitlen, cost);
+    const plaintext = [password.toLowerCase(), (Date.now() + 14400000).toString()].join('.');
+    const aad = Date.now().toString();
 
-    let divInput = parseInt(internalExpiry).toString(16);
-    divInput = divInput.padStart(divInput.length + divInput.length % 2, '0');
-
-    const key = Buffer.from(diversifyKeccakKey(divInput, 1, 256, cost), 'hex');
-    const iv = randomBytes(16);
-
-    const cipher = createCipheriv(cipherMode, key, iv).setAAD(internalExpiry, {
-        encoding: 'utf-8'
-    });
-    const ciphertext = cipher.update(password, 'utf-8', 'hex');
-    cipher.final();
-    const tag = cipher.getAuthTag();
-
-    res.cookie('checksum', internalExpiry + '/' + bufToString(iv) + '/' + ciphertext + '/' + bufToString(tag), {
-        domain: '.eltrick.uk',
-        secure: true,
-        maxAge: 14400000,
-        sameSite: 'strict'
-    });
+    setCookie(res, 'checksum', 14400000, plaintext, aad, key);
     res.redirect('/completed/index.html');
 });
 
@@ -181,5 +196,6 @@ app.get('*foo', (req, res) => {
 
 const PORT = process.env.PORT;
 app.listen(PORT, () => {
+    // console.log(Buffer.from([241, 172, 244, 205, 161, 194, 62, 123, 77, 9, 97, 161, 186, 41, 131, 238]).toString("hex"))
     console.log(`Server running on port ${PORT}`);
 });

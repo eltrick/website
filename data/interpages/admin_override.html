@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/x-icon" href="/public/img/favicon.ico">
+    <link rel="stylesheet" type="text/css" href="/public/css/home.css">
+    <link rel="stylesheet" type="text/css" href="/private/css/main.css">
+    <title>Admin Override</title>
+</head>
+<body>
+    <h1>Administrative override has been requested.</h1>
+    <p>Enter the correct password to enable for a limited amount of time.</p>
+    <div id="password_div">
+        <form method="POST" action="/override" id="form" accept-charset="utf-8" style="text-align:center; margin:32px">
+            <input type="password" name="password" placeholder="Password" style="margin-bottom:8px" size="50" /><br>
+            <input type="submit" name="action" value="Submit" />
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/x-icon" href="public/img/favicon.ico">
+    <link rel="stylesheet" type="text/css" href="public/css/home.css">
+    <title>Login</title>
+</head>
+<body>
+    <h1>Login / Sign up</h1>
+    <div id="login_div">
+        <form method="POST" action="/auth" accept-charset="utf-8" style="text-align:center; margin:32px">
+            <input type="text" name="username" placeholder="Username" style="margin-bottom:4px" size="50" /><br>
+            <input type="password" name="password" placeholder="Password" style="margin-bottom:8px" size="50" /><br>
+            <input type="submit" name="action" value="Login" />
+            <input type="submit" name="action" value="Sign up" />
+        </form>
+    </div>
+    <p>Username/Password requirements:</p>
+    <ul>
+        <li>Username must be at least 3 characters long</li>
+        <li>Username must only contain alphanumeric characters and underscores</li>
+        <li>Password must be between 8 and 32 characters long, inclusive</li>
+        <li>Please pick a good password</li>
+    </ul>
+</body>

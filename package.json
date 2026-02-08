@@ -12,7 +12,7 @@
   },
   "license": "ISC",
   "author": "",
-  "type": "commonjs",
+  "type": "module",
   "main": "src/index.js",
   "scripts": {
     "start": "node --env-file=.env src/index.js"
@@ -22,6 +22,7 @@
     "body-parser": "^2.2.0",
     "cookie-parser": "^1.4.7",
     "express": "^5.1.0",
+    "file-type-checker": "^1.1.6",
     "fs": "^0.0.1-security",
     "js-sha3": "^0.9.3",
     "mongodb": "^6.20.0",
