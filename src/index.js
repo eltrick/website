@@ -2,32 +2,18 @@ import express from 'express';
 import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
 import { existsSync, readFile, readFileSync } from 'fs';
-import { join, extname, dirname } from 'path';
+import { join, dirname } from 'path';
 import { fileURLToPath } from 'node:url';
+import { lookup } from 'mime-types';
 
-import { hashInput, diversifyKeccakKey, setCookie, tryGetCookie, tryDestroyCookie } from './secure.js';
-import { private_route } from './private.js';
+import { hashInput, setCookie, tryGetCookie, tryDestroyCookie } from './secure.js';
+import { privateRoute } from './private.js';
 
 import ftc from 'file-type-checker';
 const { detectFile } = ftc;
 
-const contentTypes = {
-    '.html': 'text/html',
-    '.js': 'text/javascript',
-    '.css': 'text/css',
-    '.json': 'application/json',
-    '.png': 'image/png',
-    '.jpg': 'image/jpg',
-    '.gif': 'image/gif',
-    '.svg': 'image/svg+xml',
-    '.wav': 'audio/wav',
-    '.mp4': 'video/mp4',
-    '.woff': 'application/font-woff',
-    '.ttf': 'application/font-ttf',
-    '.eot': 'application/vnd.ms-fontobject',
-    '.otf': 'application/font-otf',
-    '.ico': 'image/x-icon',
-    '.txt': 'text/plain'
+const OVERRIDE = {
+    // 'audio/mpeg': 'application/octet-stream'
 };
 
 export const httpStatuses = {
@@ -38,8 +24,6 @@ export const httpStatuses = {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-export const cost = 13;
-export const bitlen = 256;
 const expectedHash = process.env.HASH;
 
 const defaultExtension = 'application/octet-stream';
@@ -58,7 +42,7 @@ app.use((req, res, next) => {
 });
 
 // require('./login.js')(app);
-private_route(app);
+privateRoute(app);
 
 export const handleStatus = (res, statusCode) => {
     tryReadAndServeFile(join("interpages", `${statusCode.toString()}.html`), res, statusCode);
@@ -94,7 +78,7 @@ export const tryReadFileSync = (location) => {
 
     const rVal = {
         status: -1,
-        content: ""
+        content: undefined
     };
 
     try {
@@ -114,15 +98,28 @@ export const tryReadFileSync = (location) => {
 }
 
 export const setContentType = (res, filePath) => {
-    const extension = extname(filePath).toLowerCase();
+    const obj = lookup(filePath);
+    let mimetype = defaultExtension;
+    if (obj != undefined) {
+        mimetype = obj;
 
-    const contentType = contentTypes[extension] || defaultExtension;
-    res.set('Content-Type', contentType);
+        if (obj in OVERRIDE) {
+            mimetype = OVERRIDE[obj];
+        }
+    }
+
+    res.set('Content-Type', mimetype);
 }
 
-export const serveContent = (res, content, overrideExtension) => {
-    let o = detectFile(content);
-    setContentType(res, o !== undefined ? `a.${o.extension}` : `a.${overrideExtension}`);
+export const serveContent = (res, content, overrideExtension = "foo") => {
+    let mt = detectFile(content);
+    if (mt !== undefined) {
+        mt = mt.extension;
+    } else {
+        mt = overrideExtension;
+    }
+
+    setContentType(res, `a.${mt}`);
     res.status(200).end(content, "utf-8");
 }
 
@@ -150,15 +147,8 @@ const handleNormal = (req, res) => {
     tryReadAndServeFile(req.url, res);
 };
 
-app.get("/interpages/:any", (req, res) => {
-    handleForbidden(res);
-});
-
 app.get('/completed/:file', (req, res) => {
-    const currentTimestamp = Date.now();
-    const checksum = req.cookies.checksum;
-
-    const { success, plaintext } = tryGetCookie(req, 'checksum', diversifyKeccakKey(expectedHash, 1, bitlen, cost));
+    const { success, plaintext } = tryGetCookie(req, 'checksum', expectedHash);
     if (!success) {
         return handleWrongChecksum(res);
     }
@@ -182,11 +172,10 @@ app.post('/check_answer', (req, res) => {
         return handleForbidden(res);
     }
 
-    const key = diversifyKeccakKey(expectedHash, 1, bitlen, cost);
     const plaintext = [password.toLowerCase(), (Date.now() + 14400000).toString()].join('.');
     const aad = Date.now().toString();
 
-    setCookie(res, 'checksum', 14400000, plaintext, aad, key);
+    setCookie(res, 'checksum', 14400000, plaintext, aad, expectedHash);
     res.redirect('/completed/index.html');
 });
 

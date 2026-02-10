@@ -1,18 +1,88 @@
 import { join } from 'path';
-import { handleNotFound, handleStatus, isFileExist, tryReadAndServeFile, tryReadFileSync, cost, bitlen, handleForbidden, handleServerError, getDataPath, serveContent } from './index.js';
-import { utf8ToHex, hexStringToBuf, diversifyKeccakKey, tryGcmDecipher, gcmEncipher, bufToHexString, hashInput, setCookie, tryGetCookie, tryDestroyCookie } from './secure.js';
+import { handleNotFound, handleStatus, isFileExist, tryReadAndServeFile, tryReadFileSync, handleForbidden, handleServerError, getDataPath, serveContent } from './index.js';
+import { utf8ToHex, hexStringToBuf, diversifyKeccakKey, tryGcmDecipher, gcmEncipher, hashInput, setCookie, tryGetCookie, tryDestroyCookie } from './secure.js';
 import { randomBytes, randomUUID } from 'crypto';
 import { writeFile } from 'fs';
+import { COST, BITLEN, CONTEXT_CRYPT } from './enums.js';
 
-const HEADER = "ltrkE!";
+const HEADER = hexStringToBuf(utf8ToHex("ltrkE!"));
 const OVERRIDE_HASH = process.env.OVERRIDE_HASH;
 
 const COOKIE_NAME = 'override';
 const ADDED_COST = 3;
-const CONTEXT = 3;
 
-const check_override = (req) => {
-    const { success, plaintext } = tryGetCookie(req, COOKIE_NAME, diversifyKeccakKey(OVERRIDE_HASH, CONTEXT, bitlen, cost + ADDED_COST));
+const deserializeContent = (content) => {
+    return {
+        header: content.subarray(0, HEADER.length),
+        iv: content.subarray(HEADER.length, HEADER.length + 16),
+        tag: content.subarray(HEADER.length + 16, HEADER.length + 32),
+        ciphertext: content.subarray(HEADER.length + 32)
+    };
+}
+
+const tryDecryptFile = (password, content) => {
+    let rVal = {
+        success: false,
+        plaintext: undefined
+    };
+    
+    const { header, iv, tag, ciphertext } = deserializeContent(content);
+    if (header.compare(HEADER) != 0) {
+        return rVal;
+    }
+
+    const key = diversifyKeccakKey(utf8ToHex(password), CONTEXT_CRYPT, BITLEN, COST);
+    if (typeof(key) == "number") {
+        return rVal;
+    }
+    
+    return tryGcmDecipher(ciphertext, tag, "", key, iv);
+}
+
+const encryptFile = (password, content) => {
+    let rVal = {
+        success: false,
+        ciphertext: undefined
+    };
+
+    const key = diversifyKeccakKey(utf8ToHex(password), CONTEXT_CRYPT, BITLEN, COST);
+    if (typeof(key) == "number") {
+        return rVal;
+    }
+
+    const iv = randomBytes(16);
+
+    const { ciphertext, tag } = gcmEncipher(content, "", key, iv);
+
+    rVal.ciphertext = Buffer.concat([HEADER, iv, tag, ciphertext]);
+    rVal.success = true;
+
+    return rVal;
+}
+
+const tryDecryptCached = (req, filename, content) => {
+    const cookie = tryGetCookie(req, filename, filename.replaceAll("-", ""));
+    if (cookie.success) {
+        return tryDecryptFile(cookie.plaintext, content);
+    }
+
+    return {
+        success: false,
+        plaintext: undefined
+    };
+}
+
+const joinArr = (arr) => {
+    let r = "";
+    for (let i = 0; i < arr.length; i++) {
+        r = join(r, arr[i]);
+    }
+
+    return r;
+}
+
+const checkOverride = (req) => {
+    const { success, plaintext } = tryGetCookie(req, COOKIE_NAME, OVERRIDE_HASH, ADDED_COST);
 
     if (!success) {
         return false;
@@ -20,14 +90,22 @@ const check_override = (req) => {
 
     const [creationDate, header] = plaintext.toString().split('.');
 
-    if (parseInt(creationDate) > Date.now() || header !== HEADER) {
+    if (parseInt(creationDate) > Date.now() || Buffer.from(header).compare(HEADER) != 0) {
         return false;
     }
 
     return true;
 }
 
-export const private_route = (app) => {
+export const privateRoute = (app) => {
+    app.get("/interpages/:any", (req, res) => {
+        if (!checkOverride(req)) {
+            return handleForbidden(res);
+        }
+
+        return tryReadAndServeFile(req.url, res);
+    });
+
     app.post("/override", (req, res) => {
         const { password } = req.body;
 
@@ -38,7 +116,7 @@ export const private_route = (app) => {
 
         const aad = "admin_override_enable";
         const plaintext = [Date.now().toString(), HEADER].join('.');
-        setCookie(res, COOKIE_NAME, 7200000, plaintext, aad, diversifyKeccakKey(OVERRIDE_HASH, CONTEXT, bitlen, cost + ADDED_COST));
+        setCookie(res, COOKIE_NAME, 7200000, plaintext, aad, OVERRIDE_HASH, ADDED_COST);
 
         return res.redirect("/private/override_success.html");
     });
@@ -47,9 +125,8 @@ export const private_route = (app) => {
         tryReadAndServeFile(join("interpages", "admin_override.html"), res);
     });
 
-    app.post("/protect/:filename", (req, res) => {
-        const fn = req.params.filename;
-        const filename = join("private", fn);
+    app.post("/protect/*filename", (req, res) => {
+        const filename = join("private", joinArr(req.params.filename));
         const { password } = req.body;
 
         if (password === undefined || password.length < 8) {
@@ -66,24 +143,22 @@ export const private_route = (app) => {
             return handleStatus(res, status);
         }
 
-        const format = content.toString().split('.');
-        if (format[0] === HEADER) {
+        if (content.subarray(0, HEADER.length).compare(HEADER) == 0) {
             return handleForbidden(res);
         }
 
-        const key = hexStringToBuf(diversifyKeccakKey(utf8ToHex(password), 2, bitlen, cost));
-        const iv = randomBytes(16);
-        const plaintext = content;
+        const { success, ciphertext } = encryptFile(password, content);
 
-        const { ciphertext, tag } = gcmEncipher(plaintext, "", key, iv);
+        if (!success) {
+            return handleServerError(res);
+        }
 
-        const out = [HEADER, bufToHexString(iv), bufToHexString(tag), bufToHexString(ciphertext)];
-        let newFilename = "";
+        let newFilename;
         do {
             newFilename = randomUUID();
         } while (isFileExist(join("private", newFilename)));
 
-        writeFile(getDataPath(join("private", "output", newFilename)), out.join('.'), (err) => {
+        writeFile(getDataPath(join("private", "output", newFilename)), ciphertext, (err) => {
             if (err) {
                 return handleServerError(res);
             }
@@ -92,8 +167,8 @@ export const private_route = (app) => {
         return res.redirect(`/private/${newFilename}`);
     });
 
-    app.get("/protect/:filename", (req, res) => {
-        if (!isFileExist(join("private", req.params.filename))) {
+    app.get("/protect/*filename", (req, res) => {
+        if (!isFileExist(joinArr(req.params.filename))) {
             return handleNotFound(res);
         }
 
@@ -101,88 +176,107 @@ export const private_route = (app) => {
     });
 
     app.get("/private/output/:filename", (req, res) => {
-        if (check_override(req)) {
-            return tryReadAndServeFile(req.url, res);
+        if (!checkOverride(req)) {
+            return res.redirect(`/private/${req.params.filename}`);
         }
-        return res.redirect(`/private/${req.params.filename}`);
-    })
+
+        return tryReadAndServeFile(req.url, res);
+    });
 
     app.post("/private/:filename", (req, res) => {
-        const filename = join("private", "output", req.params.filename);
+        const filename = req.params.filename;
+        const relativePath = join("private", "output", filename);
         const { password } = req.body;
 
         if (password === undefined) {
             return handleForbidden(res);
         }
 
-        if (!isFileExist(filename)) {
+        if (!isFileExist(relativePath)) {
             return handleNotFound(res);
         }
 
-        const { status, content } = tryReadFileSync(filename);
+        const { status, content } = tryReadFileSync(relativePath);
 
         if (status != 200) {
             return handleStatus(res, status);
         }
         
-        const format = content.toString().split('.');
-
-        if (format[0] !== HEADER) {
-            return handleForbidden(res);
-        }
+        const { success, plaintext } = tryDecryptFile(password, content);
         
-        const k = diversifyKeccakKey(utf8ToHex(password), 2, bitlen, cost);
-        if (typeof(k) == "number") {
-            handleForbidden(res);
-        }
-
-        const key = hexStringToBuf(k);
-        const iv = hexStringToBuf(format[1]);
-        const tag = hexStringToBuf(format[2]);
-        const ciphertext = hexStringToBuf(format[3]);
-
-        const { success, plaintext } = tryGcmDecipher(ciphertext, tag, "", key, iv);
-
         if (!success) {
             return handleForbidden(res);
         }
+
+        setCookie(res, filename, 5000, password, Date.now().toString(), filename.replaceAll("-", ""));
 
         return serveContent(res, plaintext, "html");
     });
 
     app.get("/private/:filename", (req, res) => {
-        const locations = [join("private", req.params.filename), join("private", "output", req.params.filename)];
+        const filename = req.params.filename;
+        const locations = [join("private", filename), join("private", "output", filename)];
         const exists = locations.map(x => isFileExist(x));
 
         if (!exists[0] && !exists[1]) {
             return handleNotFound(res);
         }
 
+        const canOverride = checkOverride(req);
+
         if (exists[0]) {
-            if (!check_override(req)) {
+            if (!canOverride) {
                 return handleForbidden(res);
             }
 
-            const { status, content } = tryReadFileSync(locations[0]);
+            const readFirst = tryReadFileSync(locations[0]);
 
-            if (status == 200) {
-                return serveContent(res, content, "html");
+            if (readFirst.status == 200) {
+                return serveContent(res, readFirst.content);
             }
         }
 
-        const { status, content } = tryReadFileSync(locations[1]);
-        if (status != 200) {
-            return handleStatus(res, status);
+        const readSecond = tryReadFileSync(locations[1]);
+        if (readSecond.status != 200) {
+            return handleStatus(res, readSecond.status);
         }
 
-        if (content.toString().split('.')[0] != HEADER) {
-            if (!check_override(req)) {
+        if (readSecond.content.subarray(0, HEADER.length).compare(HEADER) != 0) {
+            if (!canOverride) {
                 return handleForbidden(res);
             }
 
-            return serveContent(res, content, "html");
+            return serveContent(res, readSecond.content);
+        }
+
+        const cachedDecrypt = tryDecryptCached(req, filename, readSecond.content);
+        if (cachedDecrypt.success) {
+            return serveContent(res, cachedDecrypt.plaintext);
+        }
+
+        if (canOverride) {
+            const innerReadSecond = tryReadFileSync(locations[1]);
+            if (innerReadSecond.status != 200) {
+                return handleStatus(res, innerReadSecond.status);
+            }
+
+            const cachedDecrypt = tryDecryptCached(req, filename, innerReadSecond.content);
+
+            if (cachedDecrypt.success) {
+                return serveContent(res, cachedDecrypt.plaintext);
+            }
+
+            return serveContent(res, innerReadSecond.content);
         }
 
         return tryReadAndServeFile(join("interpages", "view_private.html"), res);
+    });
+
+    app.get("/private/*path", (req, res) => {
+        if (!checkOverride(req)) {
+            return handleForbidden(res);
+        }
+
+        return tryReadAndServeFile(req.url, res);
     });
 }

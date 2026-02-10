@@ -17,7 +17,7 @@
     </div>
     <script>
         let vars = window.location.href.trimEnd('/').split('/');
-        document.getElementById("form").action = `/protect/${vars[vars.length - 1]}`;
+        document.getElementById("form").action = `/${vars.slice(vars.indexOf("protect")).join("/")}`;
     </script>
 </body>
 </html>

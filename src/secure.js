@@ -1,5 +1,6 @@
 import { createHash, createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import jssha3 from 'js-sha3';
+import { COST, BITLEN, CONTEXT_COOKIE } from './enums.js';
 
 const { kmac256 } = jssha3;
 
@@ -45,7 +46,7 @@ export const diversifyKeccakKey = (divInput, context, bitlen, cost) => {
         preinput = kmac256(KMAC_KEY, preinput, bitlen, cmacInput);
     }
 
-    return preinput;
+    return hexStringToBuf(preinput);
 };
 
 export const hashInput = (data) => {
@@ -58,12 +59,13 @@ export const hashInput = (data) => {
     }
 }
 
-export const setCookie = (res, cookieName, maxAge, plaintext, aad, key) => {
-    const iv = randomBytes(16);
-
-    if (typeof(key) == "string") {
-        key = hexStringToBuf(key);
+export const setCookie = (res, cookieName, maxAge, plaintext, aad, divInput, addedCost = 0) => {
+    const key = diversifyKeccakKey(divInput, CONTEXT_COOKIE, BITLEN, COST + addedCost);
+    if (typeof(key) == "number") {
+        return;
     }
+
+    const iv = randomBytes(16);
 
     const { ciphertext, tag } = gcmEncipher(plaintext, aad, key, iv);
 
@@ -83,9 +85,11 @@ export const tryDestroyCookie = (res, cookieName) => {
     })
 }
 
-export const tryGetCookie = (req, cookieName, key) => {
+export const tryGetCookie = (req, cookieName, divInput, addedCost = 0) => {
+    const key = diversifyKeccakKey(divInput, CONTEXT_COOKIE, BITLEN, COST + addedCost);
+
     const ck = req.cookies[cookieName];
-    if (ck === undefined || ck == '') {
+    if (ck === undefined || ck == '' || typeof(key) == "number") {
         return { success: false, plaintext: undefined };
     }
 
@@ -97,7 +101,7 @@ export const tryGetCookie = (req, cookieName, key) => {
 export const gcmEncipher = (plaintext, aad, key, iv) => {
     const engine = createCipheriv(ALGO, key, iv).setAAD(aad, typeof(aad == 'string') ? { encoding: 'utf-8' } : {});
     
-    const ciphertext = engine.update(plaintext, typeof(plaintext) == "string" ? "utf-8" : undefined, "hex");
+    const ciphertext = engine.update(plaintext, typeof(plaintext) == "string" ? "utf-8" : undefined);
     engine.final();
     const tag = engine.getAuthTag();
 

@@ -1,4 +1,4 @@
-html {
+html:not(.admin-override) {
     margin-top: 2%;
     background-color: #000;
     background-image: url("../img/h.png");
