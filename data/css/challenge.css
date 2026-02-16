@@ -1,4 +1,4 @@
-html:not(.admin-override) {
+.chall-bg {
     margin-top: 2%;
     background-color: #000;
     background-image: url("../img/h.png");

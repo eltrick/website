@@ -40,15 +40,15 @@
                 <h2>On the Subject of Vigilant Psycho</h2>
                 <p class="flavour-text">It turns out that making this module sighreadable is kind of Difficult™.</p>
                 <p>The module displays five letters on its upper screen. For each stage, follow the steps in the corresponding section to decrypt them, obtain the target word, and enter it into the module for that stage.</p>
-                <p><strong>All references to alphabetic positions in this manual refer to the one-indexed positions relative to the alphabet used. This alphabet will differ every stage.</strong></p>
+                <p><strong>All references to alphabetic positions in this manual refer to the one-indexed positions relative to the alphabet used. This alphabet will differ every stage. Additionally, the “intermediate string” starts out empty in every stage.</strong></p>
                 <p><strong>All instances of Caesar shifting are done relative to the alphabet for the current stage, unless explicitly stated otherwise.</strong></p>
                 <h3>Section 0: Decrypting the word</h3>
                 <p>Start with a string, <em>R</em>, containing the first letter dictated by the current stage’s instructions.</p>
-                <p>Then, for each decrypted letter from left to right, Caesar shift the last letter in <em>R</em> by the decrypted letter’s alphabetic position, and append the resulting letter to <em>R</em>.</p>
+                <p>Then, for each letter in the intermediate string from left to right, Caesar shift the last letter in <em>R</em> by the intermediate letter’s alphabetic position, and append the resulting letter to <em>R</em>.</p>
                 <p>Additionally, if the module is currently on stage 3, for each letter in <em>R</em>, apply a backwards Caesar shift using the alphabetic position of the letter in the same position in the previous stage’s target word.</p>
                 <p>This results in the current stage’s target word.</p>
                 <h3>Section 1: Stage 1</h3>
-                <p><strong>No transformation applies in this stage. The decrypted string is the same as the screen.</strong></p>
+                <p><strong>No transformation applies in this stage. The intermediate string is the same as the screen.</strong></p>
                 <p>The alphabet used in this stage is the English alphabet (ABCDEFGHIJKLMNOPQRSTUVWXYZ), and the first letter of the target word is the first letter of the serial number.</p>
                 <p>Follow the instructions in Section 0 to determine this stage’s target word.</p>
                 <p>Type the target word using the keyboard and press the submit button to progress to the next stage.</p>
@@ -65,19 +65,19 @@
                 <h3>Section 2: Stage 2</h3>
                 <p>The alphabet used in this stage starts with the previous stage’s target word. Append this word four more times, then discard the final four letters, obtaining a 26-letter string.</p>
                 <p>For each repeating letter, Caesar shift it one step forwards in the English alphabet, until the letter does not appear in any position to the left of this one. This results in the alphabet used in this stage.</p>
-                <p>The first letter of this stage’s target word is the one letter coloured differently from the others on the keyboard. This letter is transformed using the other letters’ colour during submission.</p>
-                <p>For each letter in the screen, apply a transformation corresponding to its colours to determine its decrypted counterpart. Then, follow the instructions in Section 0 to determine this stage’s target word.</p>
-                <table>
+                <p>The first letter of this stage’s target word is the one letter coloured differently from the others on the keyboard.</p>
+                <p>For each letter on the screen, apply a transformation corresponding to its colour and append the resulting letter to the intermediate string. After processing all letters in the display, follow the instructions in Section 0 to determine this stage’s target word.</p>
+                <table style="font-size: 12.3px;">
                     <tr><th>Colour</th><th>Transformations</th></tr>
                     <tr><th>White</th><td>Nothing.</td></tr>
                     <tr><th>Red</th><td>Shift forwards by its position on the screen from left to right, 1 being the left-most letter.</td></tr>
-                    <tr><th>Magenta</th><td>Shift backwards by the alphabetic position of the previous decrypted letter.<br>If this is the first letter, treat this as white.</td></tr>
+                    <tr><th>Magenta</th><td>Shift backwards by the alphabetic position of the decrypted letter to the left of the current position.<br>If this is the first letter, treat this as white.</td></tr>
                     <tr><th>Yellow</th><td>Shift forwards by the digit of the serial number in its position if it is a number or its alphabetic position otherwise.</td></tr>
-                    <tr><th>Green</th><td>Consider X as the numeric digit of the serial number in its position, wrapping around to the first digit, if its position is greater than the amount of digits in the serial number. If its position on the screen from left to right (1 being left-most) and the number of ports are both even or both odd, shift forwards by X. Otherwise, shift backwards by X.</td></tr>
+                    <tr><th>Green</th><td>Take a copy of the Serial Number, discarding all letters present, and append copies of itself until it is 6 characters long. Then, consider X as the digit in the same position as the current letter. If this position from left to right (1 being left-most) and the number of ports are both even or both odd, shift forwards by X. Otherwise, shift backwards by X.</td></tr>
                     <tr><th>Cyan</th><td>Subtract its alphabetic position from 27.</td></tr>
                     <tr><th>Violet</th><td>Shift backwards by the sum of the numeric digits of the serial number and its position on the screen from right to left, 1 being the right-most letter on the module.</td></tr>
                 </table>
-                <p>Press keys on the keyboard, such that after applying the corresponding transformations for each letter, spell out the target word.</p>
+                <p>Press keys on the keyboard, such that after applying the corresponding transformations for each letter, the target word is obtained. Note that all letters on the keyboard will be transformed by the colour appearing the most on the keyboard.</p>
                 <p><strong>Keep a copy of this stage’s target word to be used in the next stage. Additionally, upon entering the next stage, a 15-minute timer will start, and the correct response must be submitted before the timer runs out.</strong></p>
                 <p>Once you’re ready, press the submit button to progress to the next stage.</p>
             </div>
@@ -96,8 +96,8 @@
                 <p><strong>All except one of these keys can be cycled through all 7 colours in the transformation table.</strong></p>
                 <p>The first letter of this stage’s target word is the letter which does not cycle through all 7 colours. Keep track of the one colour missing from its key.</p>
                 <p><strong>Note that after 7 presses of the submit button, all but one key will have the same colours as before. Thus, it is a good idea to focus on a subset of 3 or 4 keys on the keyboard and observe whether their colours stay the same after 7 submit presses.</strong></p>
-                <p>For each letter in the screen, apply the transformations corresponding to its colours to determine its decrypted counterpart. Then, follow the instructions in Section 0 to determine this stage’s target word.</p>
-                <p>Press keys on the keyboard, such that after applying the corresponding transformations for each letter, spell out the target word.</p>
+                <p>For each letter on the screen, apply the transformations corresponding to its colour and append the resulting letter to the intermediate string. After processing all letters in the display, follow the instructions in Section 0 to determine this stage’s target word.</p>
+                <p>Press keys on the keyboard, such that after applying the corresponding transformations for each letter, the target word is obtained.</p>
                 <p>Additionally, extra restrictions are enforced on the submitted response:</p>
                 <ol>
                     <li>At least one of the keys with the labels determined using the instructions below must be pressed.</li>
@@ -186,7 +186,7 @@
                     </tr>
                     <tr>
                         <th>Exactly 2 binary digits are different from the rest</th>
-                        <td>Shift the binary sequence to the left the minimum number of times (possibly zero) for one of the digits in the pair to overlap the current colour. The forbidden colour is in the position of the other digit in the pair.</td>
+                        <td>Shift the binary sequence to the left the minimum number of times (possibly zero) for one of the digits in the pair to be in the same position as the current colour in the table. The forbidden colour is in the position of the other digit in the pair.</td>
                     </tr>
                     <tr>
                         <th>No other conditions are met</th>
