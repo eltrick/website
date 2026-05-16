@@ -144,7 +144,7 @@ export const tryReadAndServeFile = (location, res, overrideStatus = -1) => {
 }
 
 const handleNormal = (req, res) => {
-    tryReadAndServeFile(req.url, res);
+    tryReadAndServeFile(decodeURIComponent(req.url), res);
 };
 
 app.get('/completed/:file', (req, res) => {

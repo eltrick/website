@@ -72,7 +72,7 @@ const tryDecryptCached = (req, filename, content) => {
     };
 }
 
-const joinArr = (arr) => {
+export const joinArr = (arr) => {
     let r = "";
     for (let i = 0; i < arr.length; i++) {
         r = join(r, arr[i]);
@@ -168,7 +168,7 @@ export const privateRoute = (app) => {
     });
 
     app.get("/protect/*filename", (req, res) => {
-        if (!isFileExist(joinArr(req.params.filename))) {
+        if (!isFileExist(join("private", joinArr(req.params.filename)))) {
             return handleNotFound(res);
         }
 

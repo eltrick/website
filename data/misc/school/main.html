@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="./css/main.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>Home page</title>
+</head>
+<body>
+    <div class="container">
+        <div class="sidenav left">
+            <a id="dashboard" class="active" onclick="changeWindow('dashboard')">Dashboard</a>
+            <a id="book_catalog" onclick="changeWindow('book_catalog')">Book Catalog</a>
+            <a id="add_book" onclick="changeWindow('add_book')">Add New Book</a>
+            <a id="borrow_book" onclick="changeWindow('borrow_book')">Borrow Book</a>
+            <a id="return_book" onclick="changeWindow('return_book')">Return Book</a>
+            <a id="student_records" onclick="changeWindow('student_records')">Student Records</a>
+            <a id="manage_students" onclick="changeWindow('manage_students')">Manage Students</a>
+            <a id="issued_books" onclick="changeWindow('issued_books')">Issued Books</a>
+            <a id="late_returns" onclick="changeWindow('late_returns')">Late Returns</a>
+            <a id="reports" onclick="changeWindow('reports')">Reports</a>
+            <a id="faq" onclick="changeWindow('faq')">FAQ/Help</a>
+            <div class="bottom">
+                <a href="#">Sign out</a>
+            </div>
+        </div>
+        <div class="right" id="main-content">
+            
+        </div>
+    </div>
+    <script src="./js/main.js"></script>
+</body>
+</html>

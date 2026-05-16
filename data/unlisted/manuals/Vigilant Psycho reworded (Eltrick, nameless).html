@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Vigilant Psycho — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <style>
+        table {
+            margin: 0 auto;
+            line-height: 1.2;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .sbt {
+            font-size: 16px;
+        }
+
+        table.center {
+            text-align: center;
+        }
+
+        .page-footer::before { content: "Page "; }
+        .page-footer::after { content: " of 5"; }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Vigilant Psycho</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Caesar Psycho.svg" class="diagram">
+                <h2>On the Subject of Vigilant Psycho</h2>
+                <p class="flavour-text">It turns out that making this module sightreadable is kind of Difficult™.</p>
+                <p>The module displays five letters on its upper screen. For each stage, follow the steps in the corresponding section to decrypt them, obtain the target word, and enter it into the module for that stage.</p>
+                <p><strong>All references to alphabetic positions in this manual refer to the one-indexed positions relative to the alphabet used. This alphabet will differ every stage. Additionally, the “intermediate string” starts out empty in every stage.</strong></p>
+                <p><strong>All instances of Caesar shifting are done relative to the alphabet for the current stage, unless explicitly stated otherwise.</strong></p>
+                <h3>Section 0: Decrypting the Word</h3>
+                <p>Start with a string, <em>R</em>, containing the first letter dictated by the current stage’s instructions.</p>
+                <p>Then, for each letter in the intermediate string from left to right, Caesar shift the last letter in <em>R</em> by the intermediate letter’s alphabetic position, and append the resulting letter to <em>R</em>.</p>
+                <p>Additionally, if the module is currently in stage 3, for each letter in <em>R</em>, apply a backwards Caesar shift using the alphabetic position of the letter in the same position in the previous stage’s target word.</p>
+                <p>This results in the current stage’s target word.</p>
+                <h3>Section 1: Stage 1</h3>
+                <p><strong>No transformation applies in this stage. The intermediate string is the same as is shown on the screen.</strong></p>
+                <p>The alphabet used in this stage is the English alphabet (ABCDEFGHIJKLMNOPQRSTUVWXYZ), and the first letter of the target word is the first letter of the serial number.</p>
+                <p>Follow the instructions in Section 0 to determine this stage’s target word.</p>
+                <p>Type the target word using the keyboard and press the submit button to progress to the next stage.</p>
+                <p><strong>Keep a copy of this stage’s target word to be used in the next stage.</strong></p>
+            </div>
+            <div class="page-footer relative-footer">1</div>
+        </div>
+        <div class="page page-bg-02">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Vigilant Psycho</span>
+            </div>
+            <div class="page-content">
+                <h3>Section 2: Stage 2</h3>
+                <p>The alphabet used in this stage starts with the previous stage’s target word. Append this word four more times, then discard the final four letters, resulting in a 26-letter string.</p>
+                <p>For each repeating letter, Caesar shift it one step forwards in the English alphabet, until the letter does not appear in any position to the left of this one. This results in the alphabet used in this stage.</p>
+                <p>The first letter of this stage’s target word is the one letter coloured differently from the others on the keyboard.</p>
+                <p>For each letter on the screen, apply a transformation corresponding to its colour and append the resulting letter to the intermediate string. After processing all letters in the display, follow the instructions in Section 0 to determine this stage’s target word.</p>
+                <table style="font-size: 12.3px;">
+                    <tr><th>Colour</th><th>Transformations</th></tr>
+                    <tr><th>White</th><td>Nothing.</td></tr>
+                    <tr><th>Red</th><td>Shift forwards by its position on the screen from left to right, 1 being the left-most letter.</td></tr>
+                    <tr><th>Magenta</th><td>Shift backwards by the alphabetic position of the decrypted letter to the left of the current position.<br>If this is the first letter, do nothing instead.</td></tr>
+                    <tr><th>Yellow</th><td>Shift forwards by the digit of the serial number in its position if it is a number or its alphabetic position otherwise.</td></tr>
+                    <tr><th>Green</th><td>Take a copy of the serial number, disregarding all letters, and append copies of itself until it is 6 characters long. Then, consider X as the digit in the same position as the current letter. If this position from left to right (1 being left-most) and the number of ports share parity, shift forwards by X. Otherwise, shift backwards by X.</td></tr>
+                    <tr><th>Cyan</th><td>Subtract its alphabetic position from 27.</td></tr>
+                    <tr><th>Violet</th><td>Shift backwards by the sum of the numeric digits of the serial number and its position on the screen from right to left (1 being right-most).</td></tr>
+                </table>
+                <p>Press keys on the keyboard, such that after applying the corresponding transformations for each letter, the target word is obtained. Note that all letters on the keyboard will be transformed by the most common colour on the keyboard.</p>
+                <p><strong>Keep a copy of this stage’s target word to be used in the next stage. Additionally, upon entering the next stage, a 15-minute timer will start, and the correct response must be submitted before the timer runs out.</strong></p>
+                <p>Once you’re ready, press the submit button to progress to the next stage.</p>
+            </div>
+            <div class="page-footer relative-footer">2</div>
+        </div>
+        <div class="page page-bg-03">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Vigilant Psycho</span>
+            </div>
+            <div class="page-content">
+                <h3>Section 3: Stage 3</h3>
+                <p><strong>To safely exit this stage and return to the previous stage, double press the red button while the lower screen is empty. This can also be done in the previous stage.</strong></p>
+                <p>The alphabet used in this stage consists of the letters on the keyboard in reading order.</p>
+                <p>Pressing the submit button before six letters are present on the lower screen will cycle each key through its possible colours.</p>
+                <p><strong>All except one of these keys can be cycled through all 7 colours in the transformation table.</strong></p>
+                <p>The first letter of this stage’s target word is the letter which does not cycle through all 7 colours. Keep track of the one colour missing from its key.</p>
+                <p><strong>Note that after 7 presses of the submit button, all but one key will have the same colours as before. Thus, it is a good idea to focus on a subset of 3 or 4 keys on the keyboard and observe whether their colours stay the same after 7 submit presses.</strong></p>
+                <p>For each letter on the screen, apply the transformations corresponding to its colour and append the resulting letter to the intermediate string. After processing all letters in the display, follow the instructions in Section 0 to determine this stage’s target word.</p>
+                <p>Press keys on the keyboard, such that after applying the corresponding transformations for each letter, the target word is obtained.</p>
+                <p>Additionally, extra restrictions are enforced on the submitted response:</p>
+                <ol>
+                    <li>At least one of the keys with the labels determined using the instructions below must be pressed.</li>
+                    <li>Exactly one colour, determined below, cannot be in the response, all others must appear exactly once.</li>
+                </ol>
+                <p>Detailed instructions related to these restrictions are given on the next pages.</p>
+            </div>
+            <div class="page-footer relative-footer">3</div>
+        </div>
+        <div class="page page-bg-04">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Vigilant Psycho</span>
+            </div>
+            <div class="page-content">
+                <h4>Section 3.1: The First Restriction</h4>
+                <p>Find the cell in the below table containing the noted missing colour, the cell below it contains the determined labels.</p>
+                <table class="center sbt">
+                    <tr>
+                        <th>White</th><th>Red</th><th>Magenta</th><th>Yellow</th><th>Green</th><th>Cyan</th><th>Violet</th>
+                    </tr>
+                    <tr>
+                        <td>ABCDEFG</td><td>HIJKLMNO</td><td>PQRSTUV</td><td>WXYZABCD</td><td>EFGHIJK</td><td>LMNOPQRS</td><td>TUVWXYZ</td>
+                    </tr>
+                </table>
+                <p>At least one of the keys with the labels determined above must be pressed.</p>
+                <h4>Section 3.2: The Second Restriction</h4>
+                <p><strong>All mentions of the current day and the strike count refer to values obtained when entering this stage.</strong></p>
+                <p><strong>The table below wraps around from Violet to White.</strong></p>
+                <p>From the table below, obtain the colour below the current day, and move to the right as many times as the sum of the number of strikes and the number of indicators, both on the same bomb as this module. Refer to this as the “current colour”.</p>
+                <table class="center sbt">
+                    <tr>
+                        <th>Sunday</th>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wednesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                        <th>Saturday</th>
+                    </tr>
+                    <tr>
+                        <td>White</td>
+                        <td>Red</td>
+                        <td>Magenta</td>
+                        <td>Yellow</td>
+                        <td>Green</td>
+                        <td>Cyan</td>
+                        <td>Violet</td>
+                    </tr>
+                </table>
+                <p>The submit button, also showing the time left for the current stage, will flash grey for a long time before flashing 7 colours, each being red or green. Treat the non-grey flashes as 0 and 1 in the aforementioned order. Using this binary sequence and the first condition that applies from the table on the next page, determine the forbidden colour for this stage.</p>
+                <p>When shifting the binary sequence, shifting left means taking the first binary digit and moving it to the end, while shifting right means taking the last binary digit and moving it to the start.</p>
+            </div>
+            <div class="page-footer relative-footer">4</div>
+        </div>
+        <div class="page page-bg-05">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Vigilant Psycho</span>
+            </div>
+            <div class="page-content">
+                <table class="sbt">
+                    <tr>
+                        <th>Condition</th>
+                        <th>Forbidden Colour</th>
+                    </tr>
+                    <tr>
+                        <th>All binary digits are identical</th>
+                        <td>The current colour.</td>
+                    </tr>
+                    <tr>
+                        <th>Exactly one binary digit is different from the rest</th>
+                        <td>The colour between the current colour and the colour in the same position as the unique digit in the above table.<br>For example, the colour between Red and Green is Violet, and the colour between Orange and Orange is Orange.</td>
+                    </tr>
+                    <tr>
+                        <th>By shifting the current binary sequence, at least 4 consecutive identical digits can be formed</th>
+                        <td>The colour 3 spaces to the right from the current colour in the above table.</td>
+                    </tr>
+                    <tr>
+                        <th>By shifting the current binary sequence, a sequence where all binary digits alternate can be formed</th>
+                        <td>The current colour, shifted to the right in the above table as many times as the minimum number of left shifts needed to satisfy this condition.</td>
+                    </tr>
+                    <tr>
+                        <th>By shifting the current binary sequence, any of these sequences can be formed, where A and B are different binary digits: ABAABBB, AAABBAB</th>
+                        <td>The current colour, shifted to the left in the above table as many times as the minimum number of left shifts needed to satisfy this condition.</td>
+                    </tr>
+                    <tr>
+                        <th>Exactly 2 binary digits are different from the rest</th>
+                        <td>Shift the binary sequence to the left the minimum number of times (possibly zero) for one of the digits in the pair to be in the same position as the current colour in the table. The forbidden colour is in the position of the other digit in the pair.</td>
+                    </tr>
+                    <tr>
+                        <th>No prior conditions were met</th>
+                        <td>Yellow, shifted to the right as many times as the minimum number of left shifts needed for the binary sequence to form <em>ABBABBA</em>.</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">5</div>
+        </div>
+    </div>
+</body>
+</html>

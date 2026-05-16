@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Coloured Cubes — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <style>
+        .dark table, table {
+            margin: 1em auto;
+            border: none;
+        }
+
+        .sqz-bot {
+            margin-bottom: 0px;
+        }
+
+        .sqz-top {
+            margin-top: 0px;
+        }
+
+        .page.strip { --strip-color: #000; }
+
+        .page-footer::before { content: "Page "; }
+        .page-footer::after { content: " of 3"; }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-01 strip">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Coloured Cubes</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Coloured Cubes.svg" class="diagram">
+                <h2>On the Subject of Coloured Cubes</h2>
+                <p class="flavour-text">Need ideas for a good-ish flavour text.</p>
+                <p>Press the Start button to start the module.</p>
+                <h3>Terminology and prerequisites:</h3>
+                <p>A <strong>set</strong> of positions in this module is a triplet of positions on a 3×3 grid, whose rows and columns are either the same, or different.</p>
+                <p>A <strong>set</strong> of cubes in this module is a triplet of cubes each with a size (small, medium, or large, considered as 0, 1, and 2 in that order), and three <a href="#rgb">RGB components</a> making up its colour, such that for each property, its value over all cubes are either the same, or different.</p>
+                <p>There are nine displayed cubes in each of the three stages, whose displayed and true positions will be referred to in this manual via numbers 1-9, with the displayed positions being in reading order.</p>
+                <p>Rows 1, 2, and 3 are considered to contain positions 1-3, 4-6, and 7-9 in order. Columns 1, 2, and 3 are considered to contain positions (1, 4, and 7), (2, 5, and 8), and (3, 6, and 9) in order.</p>
+                <p>The LEDs on the right are numbered 0-2 <strong>from bottom to top</strong>.</p>
+                <p class="sqz-bot">In each stage, the displayed cubes should be modified according to their true positions to obtain the true cubes in their places:</p>
+                <ul class="sqz-top">
+                    <li>
+                        Subtract 1 from the cube’s...
+                        <ul>
+                            <li>Red component, if it’s in the first row.</li>
+                            <li>Green component, if it’s in the second row.</li>
+                            <li>Blue component, if it’s in the third row.</li>
+                        </ul>
+                        ...adding 3 if a value turns negative.
+                    </li>
+                    <li>Subtract (the cube’s column number - 1) from the displayed cube’s size, adding 3 if it turns negative.</li>
+                </ul>
+                <p>Stage X can be reviewed at any point by pressing LED (X - 1).</p>
+                <h3>Stage 1:</h3>
+                <p>The displayed cubes’ true positions are the same as their displayed positions. Select the three cubes whose true cubes form a <strong>set</strong> and press the Submit button to progress.</p>
+                <p>Additionally, determine a hidden cube, whose size is equal to the number of <strong>ports</strong> on the bomb, modulo 3, and whose colour component values are the LED numbers in which they are <strong>present</strong>.</p>
+            </div>
+            <div class="page-footer relative-footer">1</div>
+        </div>
+        <div class="page page-bg-02 strip">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Coloured Cubes</span>
+            </div>
+            <div class="page-content">
+                <h3>Stage 2:</h3>
+                <p>When this stage begins, a few transformations will be shown, before the displayed cubes are shown. They will help in finding each displayed cubes’ true positions:</p>
+                <ol>
+                    <li>Start by creating a 3×3 grid, where each cell is labeled 1-9 in reading order.</li>
+                    <li>For each shown transformation, transform the grid’s contents in the same way.</li>
+                    <li>Each cell’s label, after performing all transformations, corresponds to each displayed cube’s true position in reading order.</li>
+                </ol>
+                <p>Select the three cubes whose true cubes form a <strong>set</strong> and press the Submit button to progress.</p>
+                <p>Additionally, determine a hidden cube, whose size is equal to the number of <strong>indicators</strong> on the bomb, modulo 3, and whose colour component values are the LED numbers in which they are <strong>absent</strong>.</p>
+                <h3>Stage 3:</h3>
+                <p>Each displayed cube’s true position is the one position that forms a <strong>set</strong> with the other true positions given by the displayed cubes in the same position from the previous two stages. There may be more than one displayed cube with the same true position.</p>
+                <p>Determine a hidden cube, whose size and colour components form a <strong>set</strong> with the other hidden cubes determined previously.</p>
+                <p>Select the two cubes whose true cubes form a <strong>set</strong> with this hidden cube and press the Submit button to disarm the module.</p>
+            </div>
+            <div class="page-footer relative-footer">2</div>
+        </div>
+        <div class="page page-bg-03 strip">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Coloured Cubes</span>
+            </div>
+            <div class="page-content">
+                <h3 id="rgb">Colours</h3>
+                <p>The colours, and the corresponding RGB components are as follows:</p>
+                <table style="font-size: 25px">
+                    <tr>
+                        <td class="corner"></td><th>Colour</th><th>R</th><th>G</th><th>B</th>
+                        <td class="corner"></td><th>Colour</th><th>R</th><th>G</th><th>B</th>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #ff0080"></td><td>Rose</td> <td>2</td><td>0</td><td>1</td>
+                        <td style="background-color: #ff0000"></td><td>Red</td>  <td>2</td><td>0</td><td>0</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #ff8000"></td><td>Orange</td><td>2</td><td>1</td><td>0</td>
+                        <td style="background-color: #ffff00"></td><td>Yellow</td><td>2</td><td>2</td><td>0</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #80ff00"></td><td>Lime</td> <td>1</td><td>2</td><td>0</td>
+                        <td style="background-color: #00ff00"></td><td>Green</td><td>0</td><td>2</td><td>0</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #00ff80"></td><td>Jade</td>  <td>0</td><td>2</td><td>1</td>
+                        <td style="background-color: #00ffff"></td><td>Cyan</td>  <td>0</td><td>2</td><td>2</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #0080ff"></td><td>Azure</td> <td>0</td><td>1</td><td>2</td>
+                        <td style="background-color: #0000ff"></td><td>Blue</td>  <td>0</td><td>0</td><td>2</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #8000ff"></td><td>Violet</td> <td>1</td><td>0</td><td>2</td>
+                        <td style="background-color: #ff00ff"></td><td>Magenta</td><td>2</td><td>0</td><td>2</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #ff80ff"></td><td>Pink</td>  <td>2</td><td>1</td><td>2</td>
+                        <td style="background-color: #800080"></td><td>Plum</td>  <td>1</td><td>0</td><td>1</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #ff8080"></td><td>Salmon</td><td>2</td><td>1</td><td>1</td>
+                        <td style="background-color: #800000"></td><td>Maroon</td><td>1</td><td>0</td><td>0</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #ffff80"></td><td>Cream</td> <td>2</td><td>2</td><td>1</td>
+                        <td style="background-color: #808000"></td><td>Olive</td> <td>1</td><td>1</td><td>0</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #80ff80"></td><td>Mint</td>  <td>1</td><td>2</td><td>1</td>
+                        <td style="background-color: #008000"></td><td>Forest</td><td>0</td><td>1</td><td>0</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #80ffff"></td><td>Aqua</td>  <td>1</td><td>2</td><td>2</td>
+                        <td style="background-color: #008080"></td><td>Teal</td>  <td>0</td><td>1</td><td>1</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #8080ff"></td><td>Maya</td>  <td>1</td><td>1</td><td>2</td>
+                        <td style="background-color: #000080"></td><td>Indigo</td><td>0</td><td>0</td><td>1</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #ffffff"></td><td>White</td> <td>2</td><td>2</td><td>2</td>
+                        <td style="background-color: #808080"></td><td>Grey</td>  <td>1</td><td>1</td><td>1</td>
+                    </tr>
+                    <tr>
+                        <td class="corner" colspan="5"></td>
+                        <td style="background-color: #000000"></td><td>Black</td> <td>0</td><td>0</td><td>0</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">3</div>
+        </div>
+    </div>
+</body>
+</html>

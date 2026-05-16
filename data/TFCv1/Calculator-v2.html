@@ -204,7 +204,7 @@
 
 				var editor = monaco.editor.create(document.getElementById('container'), {
 					language: "math",
-					value: localStorage.getItem("content") ?? "",
+					value: localStorage.getItem("contentV2") ?? "",
 					theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "vs-dark" : "vs",
 					mouseWheelZoom: true,
 					fontSize: 24,
@@ -442,7 +442,7 @@
 					monaco.editor.setModelMarkers(editor.getModel(), "math", markers);
 
 					// Put text in localStorage to persist data
-					localStorage.setItem("content", editor.getValue());
+					localStorage.setItem("contentV2", editor.getValue());
 				}
 
 				update();
