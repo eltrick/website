@@ -8,16 +8,13 @@
     <title>Protect Content</title>
 </head>
 <body>
-    <h1>Protect this content with a password</h1>
+    <h1>Protect this file with a password</h1>
     <div id="password_div">
-        <form method="POST" action="/protect" id="form" accept-charset="utf-8" style="text-align:center; margin:32px">
+        <form method="POST" action="/protect" id="form" enctype="multipart/form-data" accept-charset="utf-8" style="text-align:center; margin:32px">
+            <input type="file" name="file" id="file">
             <input type="password" name="password" placeholder="Password" style="margin-bottom:8px" size="50" /><br>
             <input type="submit" name="action" value="Submit" />
         </form>
     </div>
-    <script>
-        let vars = window.location.href.trimEnd('/').split('/');
-        document.getElementById("form").action = `/${vars.slice(vars.indexOf("protect")).join("/")}`;
-    </script>
 </body>
 </html>

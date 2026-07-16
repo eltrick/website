@@ -17,6 +17,7 @@ const OVERRIDE = {
 };
 
 export const httpStatuses = {
+    400: "Bad Request",
     404: "Not Found",
     403: "Forbidden",
     500: "Internal Server Error"
@@ -46,6 +47,10 @@ privateRoute(app);
 
 export const handleStatus = (res, statusCode) => {
     tryReadAndServeFile(join("interpages", `${statusCode.toString()}.html`), res, statusCode);
+}
+
+export const handleBadRequest = (res) => {
+    handleStatus(res, 400);
 }
 
 export const handleForbidden = (res) => {

@@ -1,15 +1,38 @@
-import { join } from 'path';
-import { handleNotFound, handleStatus, isFileExist, tryReadAndServeFile, tryReadFileSync, handleForbidden, handleServerError, getDataPath, serveContent } from './index.js';
+import { join, extname, dirname } from 'path';
+import { handleNotFound, handleStatus, isFileExist, tryReadAndServeFile, tryReadFileSync, handleForbidden, handleServerError, getDataPath, serveContent, handleBadRequest } from './index.js';
 import { utf8ToHex, hexStringToBuf, diversifyKeccakKey, tryGcmDecipher, gcmEncipher, hashInput, setCookie, tryGetCookie, tryDestroyCookie } from './secure.js';
 import { randomBytes, randomUUID } from 'crypto';
-import { writeFile } from 'fs';
+import { fstat, readFileSync, writeFile } from 'fs';
 import { COST, BITLEN, CONTEXT_CRYPT } from './enums.js';
+import { fileURLToPath } from 'node:url';
+import multer from 'multer';
+import { unlinkSync } from 'node:fs';
 
 const HEADER = hexStringToBuf(utf8ToHex("ltrkE!"));
 const OVERRIDE_HASH = process.env.OVERRIDE_HASH;
 
 const COOKIE_NAME = 'override';
 const ADDED_COST = 3;
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const uploadFolder = join(__dirname, '..', 'data', 'private');
+const storage = multer.diskStorage({
+    destination(req, file, cb) {
+        cb(null, uploadFolder);
+    },
+
+    filename(req, file, cb) {
+        const uniqueName = Date.now() + '-' + randomUUID();
+
+        cb(null, uniqueName);
+    }
+});
+const upload = multer({
+    storage,
+    limits: {
+        fileSize: 1024 * 1024 * 1024 // 1024 MB
+    }
+})
 
 const deserializeContent = (content) => {
     return {
@@ -18,6 +41,10 @@ const deserializeContent = (content) => {
         tag: content.subarray(HEADER.length + 16, HEADER.length + 32),
         ciphertext: content.subarray(HEADER.length + 32)
     };
+}
+
+const privateIdPath = (id) => {
+    return join("private", "output", id);
 }
 
 const tryDecryptFile = (password, content) => {
@@ -125,19 +152,41 @@ export const privateRoute = (app) => {
         tryReadAndServeFile(join("interpages", "admin_override.html"), res);
     });
 
-    app.post("/protect/*filename", (req, res) => {
-        const filename = join("private", joinArr(req.params.filename));
+    app.get("/delete", (req, res) => {
+        return tryReadAndServeFile(join("interpages", "delete_private.html"), res);
+    })
+
+    app.post("/delete", (req, res) => {
+        console.log(req.body);
+        const { fileId } = req.body;
+
+        const rPath = privateIdPath(fileId);
+
+        if (!isFileExist(rPath)) {
+            return handleNotFound(res);
+        }
+
+        unlinkSync(getDataPath(rPath));
+        return res.redirect("/protect");
+    })
+
+    app.post("/protect", upload.single('file'), (req, res) => {
         const { password } = req.body;
+
+        const file = req.file;
+        
+        if (!file) {
+            return handleBadRequest(res);
+        }
+
+        // const fileData = readFileSync(join("private", file.filename));
+        // console.log(fileData);
 
         if (password === undefined || password.length < 8) {
             return handleForbidden(res);
         }
 
-        if (!isFileExist(filename)) {
-            return handleNotFound(res);
-        }
-
-        const { status, content } = tryReadFileSync(filename);
+        const { status, content } = tryReadFileSync(join("private", file.filename));
 
         if (status != 200) {
             return handleStatus(res, status);
@@ -147,7 +196,9 @@ export const privateRoute = (app) => {
             return handleForbidden(res);
         }
 
-        const { success, ciphertext } = encryptFile(password, content);
+        const paddedContent = extname(file.originalname) + ";" + content;
+
+        const { success, ciphertext } = encryptFile(password, paddedContent);
 
         if (!success) {
             return handleServerError(res);
@@ -156,22 +207,20 @@ export const privateRoute = (app) => {
         let newFilename;
         do {
             newFilename = randomUUID();
-        } while (isFileExist(join("private", newFilename)));
+        } while (isFileExist(privateIdPath(newFilename)));
 
-        writeFile(getDataPath(join("private", "output", newFilename)), ciphertext, (err) => {
+        writeFile(getDataPath(privateIdPath(newFilename)), ciphertext, (err) => {
             if (err) {
                 return handleServerError(res);
             }
         });
 
+        unlinkSync(file.path);
+
         return res.redirect(`/private/${newFilename}`);
     });
 
-    app.get("/protect/*filename", (req, res) => {
-        if (!isFileExist(join("private", joinArr(req.params.filename)))) {
-            return handleNotFound(res);
-        }
-
+    app.get("/protect", (req, res) => {
         return tryReadAndServeFile(join("interpages", "protect_private.html"), res);
     });
 
@@ -185,7 +234,7 @@ export const privateRoute = (app) => {
 
     app.post("/private/:filename", (req, res) => {
         const filename = req.params.filename;
-        const relativePath = join("private", "output", filename);
+        const relativePath = privateIdPath(filename);
         const { password } = req.body;
 
         if (password === undefined) {
@@ -203,19 +252,23 @@ export const privateRoute = (app) => {
         }
         
         const { success, plaintext } = tryDecryptFile(password, content);
-        
+
         if (!success) {
             return handleForbidden(res);
         }
+        
+        const sep = plaintext.indexOf(";");
+        const filetype = plaintext.slice(0, sep);
+        const unpaddedContent = plaintext.slice(sep + 1);
 
         setCookie(res, filename, 5000, password, Date.now().toString(), filename.replaceAll("-", ""));
 
-        return serveContent(res, plaintext, "html");
+        return serveContent(res, unpaddedContent, filetype);
     });
 
     app.get("/private/:filename", (req, res) => {
         const filename = req.params.filename;
-        const locations = [join("private", filename), join("private", "output", filename)];
+        const locations = [join("private", filename), privateIdPath(filename)];
         const exists = locations.map(x => isFileExist(x));
 
         if (!exists[0] && !exists[1]) {

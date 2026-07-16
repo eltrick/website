@@ -28,7 +28,7 @@ input {
     text-align: center;
 }
 
-input[type=password] {
+input[type=text], input[type=password] {
     height: 50%;
     width: 75%;
     font-size: 300%;
@@ -44,5 +44,23 @@ input[type=submit] {
 }
 
 input[type=submit]:hover {
+    font-style: italic;
+}
+
+input[type=file] {
+    font-size: 150%;
+}
+
+input[type=file]::file-selector-button {
+    font-family: vcrosdmono;
+    font-weight: bold;
+    
+    background-color: #000;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+}
+
+input[type=file]::file-selector-button:hover {
     font-style: italic;
 }
