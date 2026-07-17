@@ -7,6 +7,7 @@ import { COST, BITLEN, CONTEXT_CRYPT } from './enums.js';
 import { fileURLToPath } from 'node:url';
 import multer from 'multer';
 import { unlink, unlinkSync } from 'node:fs';
+import { customLog } from './custom.js';
 
 const HEADER = hexStringToBuf(utf8ToHex("ltrkE!"));
 const OVERRIDE_HASH = process.env.OVERRIDE_HASH;
@@ -179,14 +180,14 @@ export const privateRoute = (app) => {
 
         unlink(getDataPath(rPath), (err) => {
             if (err) {
-                console.log(`Cannot delete data file ${rPath}`);
+                customLog(`Cannot delete data file ${rPath}`);
                 return handleServerError(res);
             }
         })
 
         unlink(deleteKeyfilePath, (err) => {
             if (err) {
-                console.log(`Cannot delete key file ${deleteKeyfilePath}`);
+                customLog(`Cannot delete key file ${deleteKeyfilePath}`);
                 return handleServerError(res);
             }
         });
@@ -236,14 +237,14 @@ export const privateRoute = (app) => {
 
         writeFile(getDataPath(newDeleteKeyfileName), deleteKeyHash, (err) => {
             if (err) {
-                console.log(`Cannot write to new delete key file ${newDeleteKeyfileName}`);
+                customLog(`Cannot write to new delete key file ${newDeleteKeyfileName}`);
                 return handleServerError(res);
             }
         })
 
         writeFile(getDataPath(newFileName), ciphertext, (err) => {
             if (err) {
-                console.log(`Cannot write to new data file ${newFileName}`);
+                customLog(`Cannot write to new data file ${newFileName}`);
                 return handleServerError(res);
             }
         });
@@ -251,7 +252,7 @@ export const privateRoute = (app) => {
 
         unlink(file.path, (err) => {
             if (err) {
-                console.log(`Cannot delete original file ${file.originalname}`);
+                customLog(`Cannot delete original file ${file.originalname}`);
             }
         })
 
@@ -262,7 +263,7 @@ export const privateRoute = (app) => {
         return tryReadAndServeFile(join("interpages", "protect_private.html"), res);
     });
 
-    app.get("/private/output/:filename", (req, res) => {
+    app.get("/private/*wah/:filename", (req, res) => {
         if (!checkOverride(req)) {
             return res.redirect(`/private/${req.params.filename}`);
         }

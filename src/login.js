@@ -2,6 +2,7 @@ import { compare, hash as _hash } from "bcryptjs";
 import { MongoClient } from "mongodb";
 import { join } from 'path';
 import { __dirname, tryReadAndServeFile } from './index.js';
+import { customLog } from './custom.js';
 
 const saltRounds = 10;
 
@@ -116,7 +117,7 @@ export default (app) => {
                 await createAccount(username, password, res);
             }
         } catch (exception) {
-            console.log(exception);
+            customLog(exception);
             res.status(500).send(JSON.stringify({
                 value: false,
                 message: "Something has gone terribly wrong."

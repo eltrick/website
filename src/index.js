@@ -5,6 +5,7 @@ import { existsSync, readFile, readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'node:url';
 import { lookup } from 'mime-types';
+import { customLog } from './custom.js';
 
 import { hashInput, setCookie, tryGetCookie, tryDestroyCookie } from './secure.js';
 import { privateRoute } from './private.js';
@@ -191,5 +192,5 @@ app.get('*foo', (req, res) => {
 const PORT = process.env.PORT;
 app.listen(PORT, () => {
     // console.log(Buffer.from([241, 172, 244, 205, 161, 194, 62, 123, 77, 9, 97, 161, 186, 41, 131, 238]).toString("hex"))
-    console.log(`Server running on port ${PORT}`);
+    customLog(`Server running on port ${PORT}`);
 });
