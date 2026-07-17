@@ -49,13 +49,13 @@ export const diversifyKeccakKey = (divInput, context, bitlen, cost) => {
     return hexStringToBuf(preinput);
 };
 
-export const hashInput = (data) => {
+export const hashInput = (data, mode = 'hex') => {
     const engine = createHash('SHA3-512');
 
     if (typeof(data) == "string") {
-        return engine.update(data, 'utf-8').digest('hex');
+        return engine.update(data, 'utf-8').digest(mode);
     } else {
-        return engine.update(data).digest('hex');
+        return engine.update(data).digest(mode);
     }
 }
 

@@ -6,7 +6,7 @@ import { fstat, readFileSync, writeFile } from 'fs';
 import { COST, BITLEN, CONTEXT_CRYPT } from './enums.js';
 import { fileURLToPath } from 'node:url';
 import multer from 'multer';
-import { unlinkSync } from 'node:fs';
+import { unlink, unlinkSync } from 'node:fs';
 
 const HEADER = hexStringToBuf(utf8ToHex("ltrkE!"));
 const OVERRIDE_HASH = process.env.OVERRIDE_HASH;
@@ -43,8 +43,12 @@ const deserializeContent = (content) => {
     };
 }
 
+const privateIdDeleteKeyPath = (id) => {
+    return join("private", "deleteKey", id.toLowerCase());
+}
+
 const privateIdPath = (id) => {
-    return join("private", "output", id);
+    return join("private", "output", id.toLowerCase());
 }
 
 const tryDecryptFile = (password, content) => {
@@ -157,8 +161,7 @@ export const privateRoute = (app) => {
     })
 
     app.post("/delete", (req, res) => {
-        console.log(req.body);
-        const { fileId } = req.body;
+        const { fileId, deletePassword } = req.body;
 
         const rPath = privateIdPath(fileId);
 
@@ -166,21 +169,39 @@ export const privateRoute = (app) => {
             return handleNotFound(res);
         }
 
-        unlinkSync(getDataPath(rPath));
+        const deleteKeyfilePath = getDataPath(privateIdDeleteKeyPath(fileId));
+        const expectedDeleteKeyHash = readFileSync(deleteKeyfilePath);
+        const calculatedDeleteKeyHash = hashInput(deletePassword, null);
+
+        if (!expectedDeleteKeyHash.equals(calculatedDeleteKeyHash)) {
+            return handleForbidden(res);
+        }
+
+        unlink(getDataPath(rPath), (err) => {
+            if (err) {
+                console.log(`Cannot delete data file ${rPath}`);
+                return handleServerError(res);
+            }
+        })
+
+        unlink(deleteKeyfilePath, (err) => {
+            if (err) {
+                console.log(`Cannot delete key file ${deleteKeyfilePath}`);
+                return handleServerError(res);
+            }
+        });
+
         return res.redirect("/protect");
     })
 
     app.post("/protect", upload.single('file'), (req, res) => {
-        const { password } = req.body;
+        const { password, deletePassword } = req.body;
 
         const file = req.file;
         
         if (!file) {
             return handleBadRequest(res);
         }
-
-        // const fileData = readFileSync(join("private", file.filename));
-        // console.log(fileData);
 
         if (password === undefined || password.length < 8) {
             return handleForbidden(res);
@@ -204,20 +225,37 @@ export const privateRoute = (app) => {
             return handleServerError(res);
         }
 
-        let newFilename;
+        let newFileId, newFileName;
         do {
-            newFilename = randomUUID();
-        } while (isFileExist(privateIdPath(newFilename)));
+            newFileId = randomUUID();
+            newFileName = privateIdPath(newFileId);
+        } while (isFileExist(newFileName));
 
-        writeFile(getDataPath(privateIdPath(newFilename)), ciphertext, (err) => {
+        const newDeleteKeyfileName = privateIdDeleteKeyPath(newFileId);
+        const deleteKeyHash = hashInput(deletePassword, null);
+
+        writeFile(getDataPath(newDeleteKeyfileName), deleteKeyHash, (err) => {
             if (err) {
+                console.log(`Cannot write to new delete key file ${newDeleteKeyfileName}`);
+                return handleServerError(res);
+            }
+        })
+
+        writeFile(getDataPath(newFileName), ciphertext, (err) => {
+            if (err) {
+                console.log(`Cannot write to new data file ${newFileName}`);
                 return handleServerError(res);
             }
         });
 
-        unlinkSync(file.path);
 
-        return res.redirect(`/private/${newFilename}`);
+        unlink(file.path, (err) => {
+            if (err) {
+                console.log(`Cannot delete original file ${file.originalname}`);
+            }
+        })
+
+        return res.redirect(`/private/${newFileId}`);
     });
 
     app.get("/protect", (req, res) => {
