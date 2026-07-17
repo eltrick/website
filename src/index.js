@@ -26,7 +26,7 @@ export const httpStatuses = {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const expectedHash = process.env.HASH;
+const puzzleSolutionHash = process.env.PUZZLE_SOLUTION_HASH;
 
 const defaultExtension = 'application/octet-stream';
 
@@ -154,13 +154,13 @@ const handleNormal = (req, res) => {
 };
 
 app.get('/completed/:file', (req, res) => {
-    const { success, plaintext } = tryGetCookie(req, 'checksum', expectedHash);
+    const { success, plaintext } = tryGetCookie(req, 'checksum', puzzleSolutionHash);
     if (!success) {
         return handleWrongChecksum(res);
     }
 
     const [pwd, expiry] = plaintext.toString().split('.');
-    if (hashInput(pwd.toUpperCase()) != expectedHash || Date.now() > parseInt(expiry)) {
+    if (hashInput(pwd.toUpperCase()) != puzzleSolutionHash || Date.now() > parseInt(expiry)) {
         return handleWrongChecksum(res);
     }
 
@@ -174,14 +174,14 @@ app.post('/check_answer', (req, res) => {
     }
 
     const inputHash = hashInput(password);
-    if (inputHash !== expectedHash) {
+    if (inputHash !== puzzleSolutionHash) {
         return handleForbidden(res);
     }
 
     const plaintext = [password.toLowerCase(), (Date.now() + 14400000).toString()].join('.');
     const aad = Date.now().toString();
 
-    setCookie(res, 'checksum', 14400000, plaintext, aad, expectedHash);
+    setCookie(res, 'checksum', 14400000, plaintext, aad, puzzleSolutionHash);
     res.redirect('/completed/index.html');
 });
 
