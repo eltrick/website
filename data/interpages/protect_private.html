@@ -8,14 +8,26 @@
     <title>Protect Content</title>
 </head>
 <body>
-    <h1>Protect this file with a password</h1>
+    <h1>Upload this file<br>[optionally with a password]</h1>
     <div id="password_div">
         <form method="POST" action="/protect" id="form" enctype="multipart/form-data" accept-charset="utf-8" style="text-align:center; margin:32px">
             <input type="file" name="file" id="file">
             <input type="password" name="password" placeholder="Password" size="50" /><br>
             <input type="password" name="deletePassword" placeholder="Deletion Password" size="50" /><br>
+            <label for="expiry">Expiry:</label>
+            <input type="datetime-local" name="expiry" id="expiry"><br>
             <input type="submit" name="action" value="Submit" />
         </form>
     </div>
+    <script>
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = (today.getMonth() + 1).toString().padStart(2, '0');
+        const day = today.getDate().toString().padStart(2, '0');
+        const hour = today.getHours().toString().padStart(2, '0');
+        const minute = today.getMinutes().toString().padStart(2, '0');
+
+        document.getElementById('expiry').setAttribute('min', `${year}-${month}-${day}T${hour}:${minute}`);
+    </script>
 </body>
 </html>

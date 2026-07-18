@@ -160,7 +160,7 @@ app.get('/completed/:file', (req, res) => {
     }
 
     const [pwd, expiry] = plaintext.toString().split('.');
-    if (hashInput(pwd.toUpperCase()) != puzzleSolutionHash || Date.now() > parseInt(expiry)) {
+    if (hashInput(pwd) != puzzleSolutionHash || Date.now() > parseInt(expiry)) {
         return handleWrongChecksum(res);
     }
 
@@ -178,7 +178,7 @@ app.post('/check_answer', (req, res) => {
         return handleForbidden(res);
     }
 
-    const plaintext = [password.toLowerCase(), (Date.now() + 14400000).toString()].join('.');
+    const plaintext = [password.toUpperCase(), (Date.now() + 14400000).toString()].join('.');
     const aad = Date.now().toString();
 
     setCookie(res, 'checksum', 14400000, plaintext, aad, puzzleSolutionHash);

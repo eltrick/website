@@ -8,5 +8,7 @@ data/private/deleteKey
 data/private/deleteKey/*
 data/private/output
 data/private/output/*
+data/private/expiry/
+data/private/expiry/*
 data/unlisted/test
 data/unlisted/test/*

@@ -1,14 +1,14 @@
 {
-  "name": "test_site",
+  "name": "website",
   "version": "0.1.0",
   "description": "private files",
-  "homepage": "https://github.com/Eltrick/test_site#readme",
+  "homepage": "https://github.com/Eltrick/website#readme",
   "bugs": {
-    "url": "https://github.com/Eltrick/test_site/issues"
+    "url": "https://github.com/Eltrick/website/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Eltrick/test_site.git"
+    "url": "git+https://github.com/Eltrick/website.git"
   },
   "license": "ISC",
   "author": "",
@@ -28,6 +28,7 @@
     "mime-types": "^3.0.2",
     "mongodb": "^6.20.0",
     "multer": "^2.2.0",
+    "node-cron": "^4.6.0",
     "path-to-regexp": "^8.4.2",
     "qs": "^6.15.3"
   }

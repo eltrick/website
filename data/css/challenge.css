@@ -24,6 +24,14 @@
     margin-top: 14%;
 }
 
+label {
+    font-size: 150%;
+}
+
+input[type=date], input[type=datetime-local] {
+    font-size: 150%;
+}
+
 input {
     text-align: center;
 }

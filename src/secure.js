@@ -4,7 +4,7 @@ import { COST, BITLEN, CONTEXT_COOKIE } from './enums.js';
 
 const { kmac256 } = jssha3;
 
-const hexRequirement = /^[0-9a-f]+$/i;
+const hexRequirement = /^[0-9a-f]*$/i;
 
 const ALGO = "aes-256-gcm";
 

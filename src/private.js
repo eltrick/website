@@ -6,14 +6,20 @@ import { fstat, readFileSync, writeFile } from 'fs';
 import { COST, BITLEN, CONTEXT_CRYPT } from './enums.js';
 import { fileURLToPath } from 'node:url';
 import multer from 'multer';
-import { unlink, unlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, readdir, readFile, unlink, unlinkSync } from 'node:fs';
 import { customLog } from './custom.js';
+import { schedule } from 'node-cron';
+import { basename } from 'node:path';
 
 const HEADER = hexStringToBuf(utf8ToHex("ltrkE!"));
 const OVERRIDE_HASH = process.env.OVERRIDE_HASH;
 
 const COOKIE_NAME = 'override';
 const ADDED_COST = 3;
+
+const deleteKeyFolder = join("private", "deleteKey");
+const outputFolder = join("private", "output");
+const expiryStorageFolder = join("private", "expiry");
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const uploadFolder = join(__dirname, '..', 'data', 'private');
@@ -31,9 +37,9 @@ const storage = multer.diskStorage({
 const upload = multer({
     storage,
     limits: {
-        fileSize: 1024 * 1024 * 1024 // 1024 MB
+        fileSize: 128 * 1024 * 1024 // 128 MB
     }
-})
+});
 
 const deserializeContent = (content) => {
     return {
@@ -44,12 +50,43 @@ const deserializeContent = (content) => {
     };
 }
 
+const separateContent = (data) => {
+    const sep = data.indexOf(";");
+    const filetype = data.slice(0, sep);
+    const unpaddedContent = data.slice(sep + 1);
+
+    return { plaintext: unpaddedContent, filetype: filetype };
+}
+
+const deserializeDeleteKeyFormat = (data) => {
+    return {
+        nonce: data.subarray(0, 16),
+        hash: data.subarray(16)
+    }
+}
+
 const privateIdDeleteKeyPath = (id) => {
-    return join("private", "deleteKey", id.toLowerCase());
+    if (!existsSync(getDataPath(deleteKeyFolder))) {
+        mkdirSync(getDataPath(deleteKeyFolder));
+    }
+
+    return join(deleteKeyFolder, id.toLowerCase());
 }
 
 const privateIdPath = (id) => {
-    return join("private", "output", id.toLowerCase());
+    if (!existsSync(getDataPath(outputFolder))) {
+        mkdirSync(getDataPath(outputFolder));
+    }
+
+    return join(outputFolder, id.toLowerCase());
+}
+
+const privateExpiryPath = (id) => {
+    if (!existsSync(getDataPath(expiryStorageFolder))) {
+        mkdirSync(getDataPath(expiryStorageFolder));
+    }
+
+    return join(expiryStorageFolder, id.toLowerCase());
 }
 
 const tryDecryptFile = (password, content) => {
@@ -170,12 +207,24 @@ export const privateRoute = (app) => {
             return handleNotFound(res);
         }
 
-        const deleteKeyfilePath = getDataPath(privateIdDeleteKeyPath(fileId));
-        const expectedDeleteKeyHash = readFileSync(deleteKeyfilePath);
-        const calculatedDeleteKeyHash = hashInput(deletePassword, null);
+        const deleteKeyfilePath = privateIdDeleteKeyPath(fileId);
+        const hashFormatContent = deserializeDeleteKeyFormat(readFileSync(getDataPath(deleteKeyfilePath)));
+        const deleteKeyNonce = hashFormatContent.nonce;
+        const expectedDeleteKeyHash = hashFormatContent.hash;
+        const calculatedDeleteKeyHash = hashInput(Buffer.concat([deleteKeyNonce, Buffer.from(deletePassword)]), null);
 
         if (!expectedDeleteKeyHash.equals(calculatedDeleteKeyHash)) {
             return handleForbidden(res);
+        }
+
+        const expiryPath = privateExpiryPath(fileId);
+        if (isFileExist(expiryPath)) {
+            unlink(getDataPath(expiryPath), (err) => {
+                if (err) {
+                    customLog(`Cannot delete expiry file ${expiryPath}`);
+                    return handleServerError(res);
+                }
+            });
         }
 
         unlink(getDataPath(rPath), (err) => {
@@ -183,9 +232,9 @@ export const privateRoute = (app) => {
                 customLog(`Cannot delete data file ${rPath}`);
                 return handleServerError(res);
             }
-        })
+        });
 
-        unlink(deleteKeyfilePath, (err) => {
+        unlink(getDataPath(deleteKeyfilePath), (err) => {
             if (err) {
                 customLog(`Cannot delete key file ${deleteKeyfilePath}`);
                 return handleServerError(res);
@@ -196,16 +245,12 @@ export const privateRoute = (app) => {
     })
 
     app.post("/protect", upload.single('file'), (req, res) => {
-        const { password, deletePassword } = req.body;
+        const { password, deletePassword, expiry } = req.body;
 
         const file = req.file;
         
         if (!file) {
             return handleBadRequest(res);
-        }
-
-        if (password === undefined || password.length < 8) {
-            return handleForbidden(res);
         }
 
         const { status, content } = tryReadFileSync(join("private", file.filename));
@@ -214,7 +259,7 @@ export const privateRoute = (app) => {
             return handleStatus(res, status);
         }
 
-        if (content.subarray(0, HEADER.length).compare(HEADER) == 0) {
+        if (content.subarray(0, HEADER.length).equals(HEADER)) {
             return handleForbidden(res);
         }
 
@@ -223,6 +268,7 @@ export const privateRoute = (app) => {
         const { success, ciphertext } = encryptFile(password, paddedContent);
 
         if (!success) {
+            customLog(`Cannot encrypt file ${file.filename}`);
             return handleServerError(res);
         }
 
@@ -233,14 +279,32 @@ export const privateRoute = (app) => {
         } while (isFileExist(newFileName));
 
         const newDeleteKeyfileName = privateIdDeleteKeyPath(newFileId);
-        const deleteKeyHash = hashInput(deletePassword, null);
+        const deleteKeyNonce = randomBytes(16);
+        const deleteKeyHash = hashInput(Buffer.concat([deleteKeyNonce, Buffer.from(deletePassword)]), null);
 
-        writeFile(getDataPath(newDeleteKeyfileName), deleteKeyHash, (err) => {
+        if (expiry !== '') {
+            const newExpiryFileName = privateExpiryPath(newFileId);
+
+            const encryptedExpiry = encryptFile(newFileId, expiry);
+            if (!encryptedExpiry.success) {
+                customLog(`Cannot encrypt expiry for some reason.`);
+                return handleServerError(res);
+            }
+
+            writeFile(getDataPath(newExpiryFileName), encryptedExpiry.ciphertext, (err) => {
+                if (err) {
+                    customLog(`Cannot write to expiry file ${newExpiryFileName}`);
+                    return handleServerError(res);
+                }
+            });
+        }
+
+        writeFile(getDataPath(newDeleteKeyfileName), Buffer.concat([deleteKeyNonce, deleteKeyHash]), (err) => {
             if (err) {
                 customLog(`Cannot write to new delete key file ${newDeleteKeyfileName}`);
                 return handleServerError(res);
             }
-        })
+        });
 
         writeFile(getDataPath(newFileName), ciphertext, (err) => {
             if (err) {
@@ -249,12 +313,11 @@ export const privateRoute = (app) => {
             }
         });
 
-
         unlink(file.path, (err) => {
             if (err) {
                 customLog(`Cannot delete original file ${file.originalname}`);
             }
-        })
+        });
 
         return res.redirect(`/private/${newFileId}`);
     });
@@ -296,13 +359,11 @@ export const privateRoute = (app) => {
             return handleForbidden(res);
         }
         
-        const sep = plaintext.indexOf(";");
-        const filetype = plaintext.slice(0, sep);
-        const unpaddedContent = plaintext.slice(sep + 1);
+        const realContent = separateContent(plaintext);
 
         setCookie(res, filename, 5000, password, Date.now().toString(), filename.replaceAll("-", ""));
 
-        return serveContent(res, unpaddedContent, filetype);
+        return serveContent(res, realContent.plaintext, realContent.filetype);
     });
 
     app.get("/private/:filename", (req, res) => {
@@ -346,19 +407,25 @@ export const privateRoute = (app) => {
             return serveContent(res, cachedDecrypt.plaintext);
         }
 
-        if (canOverride) {
-            const innerReadSecond = tryReadFileSync(locations[1]);
-            if (innerReadSecond.status != 200) {
-                return handleStatus(res, innerReadSecond.status);
-            }
+        if (readSecond.status != 200) {
+            return handleStatus(res, readSecond.status);
+        }
 
-            const cachedDecrypt = tryDecryptCached(req, filename, innerReadSecond.content);
+        if (canOverride) {
+            const cachedDecrypt = tryDecryptCached(req, filename, readSecond.content);
 
             if (cachedDecrypt.success) {
                 return serveContent(res, cachedDecrypt.plaintext);
             }
 
-            return serveContent(res, innerReadSecond.content);
+            return serveContent(res, readSecond.content);
+        }
+
+        const finalDecrypt = tryDecryptFile('', readSecond.content);
+        if (finalDecrypt.success) {
+            const realContent = separateContent(finalDecrypt.plaintext);
+
+            return serveContent(res, realContent.plaintext, realContent.filetype);
         }
 
         return tryReadAndServeFile(join("interpages", "view_private.html"), res);
@@ -370,5 +437,62 @@ export const privateRoute = (app) => {
         }
 
         return tryReadAndServeFile(req.url, res);
+    });
+
+    schedule('* * * * *', async () => {
+        const currentDate = new Date();
+
+        readdir(getDataPath(expiryStorageFolder), (err1, files) => {
+            if (err1) {
+                customLog(`Cannot get files in expiry directory`);
+                return;
+            }
+
+            if (files === undefined) {
+                return;
+            }
+
+            files.forEach(expiryId => {
+                readFile(getDataPath(privateExpiryPath(expiryId)), (err2, data) => {
+                    if (err2) {
+                        customLog(`Cannot read expiry file ${expiryId}`);
+                        return;
+                    }
+
+                    const expiryPlain = tryDecryptFile(expiryId, data);
+                    if (!expiryPlain.success) {
+                        customLog(`Cannot decrypt expiry file ${expiryId}`);
+                        return;
+                    }
+
+                    const expiryDate = new Date(expiryPlain.plaintext);
+                    if (currentDate.getTime() >= expiryDate.getTime()) {
+                        const encFilePath = privateIdPath(expiryId);
+                        unlink(getDataPath(encFilePath), (err3) => {
+                            if (err3) {
+                                customLog(`Cannot delete encrypted file ${encFilePath}`);
+                                return;
+                            }
+                        });
+
+                        const deleteKeyPath = privateIdDeleteKeyPath(expiryId);
+                        unlink(getDataPath(deleteKeyPath), (err3) => {
+                            if (err3) {
+                                customLog(`Cannot delete deletion key file ${deleteKeyPath}`);
+                                return;
+                            }
+                        });
+
+                        const expiryPath = privateExpiryPath(expiryId);
+                        unlink(getDataPath(expiryPath), (err3) => {
+                            if (err3) {
+                                customLog(`Cannot delete expiry file ${expiryPath}`);
+                                return;
+                            }
+                        });
+                    }
+                });
+            });
+        });
     });
 }
